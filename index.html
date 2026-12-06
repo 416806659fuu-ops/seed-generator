@@ -1,6 +1,1493 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>種ジェネレーター</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;700&display=swap">
-<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#f3f2f2;font-family:"Noto Sans JP",sans-serif;color:#201e1d}
-h1{font:600 22px "IBM Plex Mono","Noto Sans JP",monospace;margin:0 0 10px}a{display:flex;align-items:center;justify-content:center;width:260px;height:52px;border-radius:26px;background:#201e1d;color:#f3f2f2;text-decoration:none;font-weight:700}a.l{background:transparent;color:#201e1d;border:1.5px solid #201e1d}</style>
-<script>if(matchMedia("(max-width: 700px)").matches&&!location.hash)location.replace("sp.html")</script></head>
-<body><h1>種ジェネレーター</h1><a href="sp.html">スマホ版</a><a class="l" href="pc.html">パソコン版</a><a class="l" href="garden.html">種の庭</a></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-b797ad02-10da-4586-840a-5580f3b31d75/styles.css">
+<script src="_ds/modernist-b797ad02-10da-4586-840a-5580f3b31d75/_ds_bundle.js"></script>
+<script src="lib/lite.umd.js"></script>
+<script src="lib/seedpack_png.js?v=2"></script>
+<script src="lib/seedvault.js"></script>
+<script src="lib/tf.min.js"></script>
+<script src="lib/coco-ssd.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body),"Noto Sans JP", "Noto Sans SC",sans-serif;}
+a{color:var(--color-text);} a:hover{color:var(--color-accent);}
+</style>
+</helmet>
+<div style="height:calc(100vh - 52px);display:flex;flex-direction:column;font-family:var(--font-body),'Noto Sans JP', 'Noto Sans SC',sans-serif;">
+
+
+  <div style="flex:1;display:flex;flex-wrap:wrap;align-items:stretch;">
+
+
+    <main style="flex:1 1 0;min-width:320px;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+      <div ref="{{ wrapRef }}" style="position:relative;width:{{ stageW }}px;height:{{ stageH }}px;overflow:hidden;">
+        <div onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:absolute;left:0;top:0;width:1600px;height:936px;transform-origin:0 0;transform:scale({{ scale }});background:var(--color-bg);box-sizing:border-box;">
+          <div ref="{{ plantRef }}" style="position:absolute;left:760px;top:123px;width:552px;height:872px;overflow:hidden;transform-origin:0 0;transform:scale(0.7971);border-radius:38px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 34px rgba(30,30,25,.14);"><canvas width="276" height="436" style="position:absolute;left:0;top:0;width:552px;height:872px;"></canvas><canvas width="276" height="436" style="position:absolute;left:0;top:0;width:552px;height:872px;filter:blur(20px);"></canvas><canvas width="276" height="436" style="position:absolute;left:0;top:0;width:552px;height:872px;filter:blur(12px);"></canvas><canvas width="276" height="436" style="position:absolute;left:0;top:0;width:552px;height:872px;filter:blur(16px);"></canvas><canvas width="276" height="436" style="position:absolute;left:0;top:0;width:552px;height:872px;filter:blur(28px);"></canvas><canvas width="276" height="436" style="position:absolute;left:0;top:0;width:552px;height:872px;filter:blur(1px);"></canvas><canvas width="276" height="436" style="position:absolute;left:0;top:0;width:552px;height:872px;filter:blur(2px);"></canvas><canvas width="276" height="436" style="position:absolute;left:0;top:0;width:552px;height:872px;filter:blur(2px);"></canvas><canvas width="276" height="436" style="position:absolute;left:0;top:0;width:552px;height:872px;filter:blur(9px);"></canvas><canvas width="552" height="872" style="position:absolute;left:0;top:0;width:552px;height:872px;"></canvas></div>
+
+
+
+          <div style="position:absolute;left:40px;top:90px;width:480px;height:760px;border-radius:30px;background:#fbfbf9;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 28px rgba(30,30,25,.12);"></div>
+          <div style="position:absolute;left:40px;top:90px;width:480px;height:760px;display:{{ emptyDisp }};align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--color-neutral-700);">{{ emptyText }}</div>
+          <div style="position:absolute;left:40px;top:90px;width:480px;height:760px;display:{{ progDisp }};align-items:center;justify-content:center;background:rgba(251,251,249,.7);border-radius:30px;z-index:20;">
+            <svg width="64" height="64" viewBox="0 0 64 64" style="display:block;">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(32,30,29,.12)" stroke-width="5"></circle>
+              <circle cx="32" cy="32" r="26" fill="none" stroke="#201e1d" stroke-width="5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="{{ progOff }}" transform="rotate(-90 32 32)" style="transition:stroke-dashoffset .3s;"></circle>
+            </svg>
+          </div>
+          <div style="position:absolute;left:40px;top:862px;width:480px;font-size:13px;color:var(--color-accent);font-weight:700;display:{{ noteDisp }};">{{ progText }}</div>
+          <div style="position:absolute;left:40px;top:90px;width:480px;height:760px;border-radius:30px;overflow:hidden;">
+          <sc-for list="{{ cells }}" as="c" hint-placeholder-count="8">
+            <div style="position:absolute;left:{{ c.x }}px;top:{{ c.y }}px;width:{{ c.w }}px;height:{{ c.h }}px;overflow:hidden;border-radius:10px;background:var(--color-surface);opacity:{{ c.op }};transform:scale({{ c.sc }});transition:opacity .2s,transform {{ c.tr }};">
+              <div style="width:100%;height:100%;background-image:{{ c.bgi }};background-size:{{ c.bs }};background-position:{{ c.bp }};filter:{{ photoFilter }};"></div>
+              <div style="position:absolute;left:0;top:0;padding:2px 7px;background:#fbfbf9;border-radius:0 0 8px 0;font-size:11px;font-weight:700;line-height:14px;">{{ c.label }}</div>
+            </div>
+          </sc-for>
+          </div>
+
+
+          <canvas ref="{{ overRef }}" width="1600" height="1000" style="position:absolute;left:0;top:0;width:1600px;height:1000px;pointer-events:none;"></canvas>
+          <div style="position:absolute;left:1290px;top:123px;width:200px;display:flex;flex-direction:column;gap:4px;font:500 12px 'IBM Plex Mono','Noto Sans JP','Noto Sans SC',monospace;line-height:1.5;">
+            <span style="font-size:11px;color:#8d8a84;letter-spacing:.06em;">記録の保存</span>
+            <span style="font-weight:700;font-size:14px;color:{{ saveCol }};">{{ saveTitle }}</span>
+            <span style="color:#605d5d;">{{ saveSub }}</span>
+            <button onClick="{{ newRecord }}" style="align-self:flex-start;margin-top:10px;height:36px;padding:0 18px;border-radius:18px;border:1.5px solid var(--color-text);background:{{ newBg }};color:{{ newFg }};font:600 13px 'IBM Plex Mono','Noto Sans JP','Noto Sans SC',monospace;cursor:pointer;">＋ 新しい記録</button>
+            <span style="color:#8d8a84;font-size:11px;">{{ recHint }}</span>
+          </div>
+          <div style="position:absolute;left:760px;top:884px;width:440px;font:500 12px 'IBM Plex Mono','Noto Sans JP',monospace;color:#8d8a84;">植物にマウス：その活動を見る ・ クリック：固定 ・ 左右ドラッグ：視点 ・ 上下／ホイール：ズーム ・ ダブルクリック：戻す</div>
+          <canvas ref="{{ tlRef }}" width="2880" height="128" style="position:absolute;left:40px;top:14px;width:1440px;height:64px;cursor:pointer;touch-action:none;"></canvas>
+
+          <div style="position:absolute;left:1290px;top:300px;width:190px;height:190px;border-radius:30px;background:#fbfbf9;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 28px rgba(30,30,25,.12);overflow:hidden;will-change:transform;">
+            <canvas ref="{{ seedRef }}" width="380" height="380" style="position:absolute;left:0;top:0;width:190px;height:190px;touch-action:none;cursor:grab;"></canvas>
+            <div style="position:absolute;left:18px;top:15px;font:500 11px 'IBM Plex Mono',monospace;line-height:1.35;color:var(--color-text);pointer-events:none;">seed pack<br><span style="color:#8d8a84;">{{ packDate }}</span></div>
+          </div>
+          <button onClick="{{ save }}" style="position:absolute;left:1290px;top:508px;height:38px;padding:0 22px;border-radius:19px;font:600 14px "IBM Plex Mono","Noto Sans JP", "Noto Sans SC",monospace;cursor:pointer;letter-spacing:.02em;border:0;background:var(--color-text);color:#f3f2f2;">保存</button>
+          <button onClick="{{ saveLog }}" style="position:absolute;left:860px;top:836px;height:38px;padding:0 18px;border-radius:19px;font:600 13px 'IBM Plex Mono','Noto Sans JP','Noto Sans SC',monospace;cursor:pointer;border:1.5px solid var(--color-text);background:transparent;color:var(--color-text);">認識ログ</button>
+          <button onClick="{{ savePlant }}" style="position:absolute;left:760px;top:836px;height:38px;padding:0 22px;border-radius:19px;font:600 14px "IBM Plex Mono","Noto Sans JP", "Noto Sans SC",monospace;cursor:pointer;letter-spacing:.02em;border:0;background:var(--color-text);color:#f3f2f2;">保存</button>
+          <svg width="30" height="30" viewBox="0 0 64 64" style="position:absolute;left:490px;top:870px;display:{{ recogDisp }};"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(32,30,29,.12)" stroke-width="7"></circle><circle cx="32" cy="32" r="26" fill="none" stroke="#201e1d" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="{{ recogOff }}" transform="rotate(-90 32 32)" style="transition:stroke-dashoffset .3s;"></circle></svg>
+          <button onClick="{{ clear }}" style="position:absolute;left:40px;top:866px;height:38px;padding:0 22px;border-radius:19px;font:600 14px "IBM Plex Mono","Noto Sans JP", "Noto Sans SC",monospace;cursor:pointer;letter-spacing:.02em;border:1.5px solid var(--color-text);background:transparent;color:var(--color-text);">この記録を消す</button>
+          <div style="position:absolute;left:200px;top:877px;font:500 12px 'IBM Plex Mono','Noto Sans JP', 'Noto Sans SC',monospace;color:#8d8a84;display:{{ hintDisp }};">長押しで1枚削除 ・ ← → で記録を移動</div>
+          <button onClick="{{ gyro }}" style="position:absolute;left:1386px;top:508px;display:{{ gyroDisp }};height:38px;padding:0 22px;border-radius:19px;font:600 14px "IBM Plex Mono","Noto Sans JP", "Noto Sans SC",monospace;cursor:pointer;letter-spacing:.02em;border:1.5px solid var(--color-text);background:transparent;color:var(--color-text);">重力</button>
+
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<div id="startOv" style="position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(243,242,242,.95);font-family:'Noto Sans JP',sans-serif;">
+  <div style="font:600 20px 'IBM Plex Mono','Noto Sans JP',monospace;color:#201e1d;">種ジェネレーター</div>
+  <div style="display:flex;flex-direction:column;gap:6px;width:280px;">
+    <span style="font:500 12px 'Noto Sans JP';color:#605d5d;">ニックネーム</span>
+    <input id="stName" type="text" maxlength="16" placeholder="なまえ" style="height:44px;border-radius:12px;border:1.5px solid #201e1d;background:#fbfbf9;padding:0 14px;font:500 16px 'Noto Sans JP',sans-serif;color:#201e1d;outline:none;">
+    <i id="stDot" style="width:12px;height:12px;border-radius:50%;margin-top:2px;"></i>
+    <span style="font:500 12px 'Noto Sans JP';color:#605d5d;margin-top:10px;">写真を見せる番号（6 けた）</span>
+    <span style="display:flex;gap:8px;"><input id="stPin" type="text" inputmode="numeric" maxlength="6" placeholder="123456" style="height:44px;border-radius:12px;border:1.5px solid #201e1d;background:#fbfbf9;padding:0 14px;font:500 16px 'Noto Sans JP',sans-serif;color:#201e1d;outline:none;flex:1;min-width:0;letter-spacing:.2em;font-family:'IBM Plex Mono',monospace;"><span id="stRand" style="display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #201e1d;font:600 12px 'Noto Sans JP';cursor:pointer;">ランダム</span></span>
+  </div>
+  <div id="stGo" style="display:inline-flex;align-items:center;height:44px;padding:0 28px;border-radius:22px;background:#201e1d;color:#f3f2f2;font:600 14px 'Noto Sans JP';cursor:pointer;">はじめる</div>
+</div>
+<script src="liflora_versions.js" data-actions="0"></script>
+<script type="text/x-dc" data-dc-script data-props="{&quot;cycle&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:10,&quot;max&quot;:90,&quot;step&quot;:5,&quot;unit&quot;:&quot;s&quot;,&quot;default&quot;:30,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;动态&quot;},&quot;boxColor&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;accent&quot;,&quot;blue&quot;,&quot;ink&quot;],&quot;default&quot;:&quot;accent&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;画面&quot;},&quot;links&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;all&quot;,&quot;hover&quot;],&quot;default&quot;:&quot;all&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;画面&quot;},&quot;photosBW&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;画面&quot;},&quot;grain&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;画面&quot;}}">
+const INK = '#201e1d';
+// 予設活動表（植物生成公式表 v2 第 1 節，12/01 決定）：short＝連線に書く名前
+const ACTS = {
+  hike: { name: 'クライミング・登山・ハイキング', short: '登山・クライミング', form: '高山の低木' },
+  snow: { name: 'スキー・雪上', short: 'スキー', form: '針葉樹' },
+  ball: { name: '球技', short: '球技', form: '竹' },
+  move: { name: '移動・開拓（ラン・自転車・散歩）', short: '移動・開拓', form: '放射状の叢生草' },
+  water: { name: '水辺・海・水泳', short: '水辺', form: '藻' },
+  cook: { name: '料理', short: '料理', form: 'ほふく茎の草' },
+  party: { name: '食事会・パーティー', short: '食事会', form: 'アジサイ型の花' },
+  study: { name: '勉強・読書', short: '勉強', form: 'コケ' },
+  craft: { name: '手しごと・創作', short: '創作', form: 'シダ' },
+  animal: { name: '自然とすごす（動物・植物・空）', short: '自然とすごす', form: '花の咲く植物' },
+  scene: { name: '場面のみ', short: '場面', form: '草' },
+  other: { name: '未分類', short: '未分類', form: '草' }
+};
+ACTS.climb = ACTS.hike; // v2.0 の記録用：クライミングは登山と同じ株
+const LEGACY_ACT = { ride: 'move', food: 'party', nature: 'scene', sea: 'scene', climb: 'hike' }; // v1 の示例データ用
+// ===== v2.1：一つの活動 → 一株。一回の記録 → 一つの生長節（植物状態設定 v2，12/02 修正） =====
+const SHOW_SKY_LINES = false;
+const MAIN_ACTS = ['hike', 'snow', 'ball', 'move', 'water', 'cook', 'party', 'study', 'craft', 'animal']; // 活動そのもの。「場面」「未分類」は同じ日の時刻が近い活動に入る
+// 示例＝骑行的三次记录（示例活动照片对照组／骑行不同状态对照组，12/02）。时间轴的原点：不保存、不能删
+const SAMPLE_SETS = [
+  { rec: 'sample-1', name: '第一次骑行', dir: 'samples/ride3/1_first', files: ['IMG_4799.jpeg', 'IMG_4806.jpeg', 'IMG_4822.jpeg', 'IMG_8140.jpeg'] },
+  { rec: 'sample-2', name: '两人骑行', dir: 'samples/ride3/2_two', files: ['IMG_1106.jpeg', 'IMG_1131.jpeg', 'IMG_1139.jpeg', 'IMG_1158.jpeg', 'IMG_1189.jpeg', 'IMG_5777.jpeg', 'IMG_5778.jpeg', 'IMG_5823.jpeg', 'IMG_5825.jpeg', 'IMG_5830.jpeg'] },
+  { rec: 'sample-3', name: '三人骑行', dir: 'samples/ride3/3_three', files: ['IMG_3716.jpeg', 'IMG_3721.jpeg', 'IMG_3730.jpeg', 'IMG_3733.jpeg', 'IMG_3760.jpeg', 'IMG_3762.jpeg', 'IMG_3770.jpeg', 'IMG_3773.jpeg', 'IMG_7475.jpeg'] }
+];
+const isSampleRec = r => typeof r === 'string' && r.startsWith('sample');
+const SAMPLE10 = ['IMG_3716.jpeg', 'IMG_3718.jpeg', 'IMG_3729.jpeg', 'IMG_3730.jpeg', 'IMG_3731.jpeg', 'IMG_3732.jpeg', 'IMG_3758.jpeg', 'IMG_3770.jpeg', 'IMG_3777.jpeg', 'IMG_7474.jpeg']; // 江戸川サイクリング（samples/ride）
+const V2 = { nearPerson: .012, novelTH: .35, hlMin: 3, hlRatio: 2 }; // しきい値（実験で調整）
+const FRUIT_N = 5;                                   // #10 累計 5 回ごとに実
+const DAY = 864e5, TAU = 21 * DAY;                   // #14 最近の関心：21 日で 1/e に減る重み
+const DORMANT_MIN = 14 * DAY;                         // #11 休眠：前回から 14 日以上 かつ 自分の平均間隔 ×3 以上
+const SAT = { '晴れ': 1.3, '夕暮れ': 1, 'くもり': .68, '夜': .48 }; // #6 天気 → 色の鮮やかさ
+const leafKOf = min => min < 30 ? 1 : min < 120 ? 2 : min < 300 ? 3 : 4; // #1 持続時間 → 一つの節の葉の数
+const dayKey = ms => { const d = new Date(ms); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }; // 一日＝一回の記録
+function seedBase(mem, an) { const cnt = new Map(); mem.forEach(i => { const b = an[i].base; cnt.set(b, (cnt.get(b) || 0) + 1); }); return [...cnt].sort((a, b) => b[1] - a[1])[0][0]; }
+function gridDist(a, b) { let s = 0; for (let q = 0; q < a.grid.length; q++) { const u = a.grid[q].c, v = b.grid[q].c; s += Math.hypot(u[0] - v[0], u[1] - v[1], u[2] - v[2]); } return Math.min(1, s / a.grid.length / 441 * 2.5); }
+function sceneDist(a, b) { const g = gridDist(a, b); return a.clip && b.clip ? .5 * g + .5 * (a.clip.scene !== b.clip.scene ? 1 : 0) : g; }
+// 一回の記録の中の一つの活動（＝一つの節）の状態
+function activityFactors(mem, items, an, dateOf) {
+  const ts = mem.map(dateOf), durationMin = (ts[ts.length - 1] - ts[0]) / 60000;
+  const leafK = leafKOf(durationMin);
+  const peopleMax = Math.max(0, ...mem.map(i => an[i].ppl || 0)), level = peopleMax <= 1 ? '一人' : peopleMax <= 4 ? '朋友' : '大型聚会', branchK = Math.min(5, Math.max(1, peopleMax)); // #3 人数 → 枝の倍数＝人数（1〜5）。12/04
+  const novel = mem.map((i, k) => k ? Math.min(...mem.slice(0, k).map(j => sceneDist(an[i], an[j]))) : null), newIdx = mem.filter((i, k) => novel[k] != null && novel[k] > V2.novelTH);
+  const sceneIdx = newIdx.length ? [mem[0], ...newIdx] : []; // #4 場面の変化 → 最初の場面＋新しい場面の色で葉の色が移り変わる
+  const W10 = 600000, meanPer = mem.length / Math.max(1, durationMin / 10), hls = [];
+  ts.forEach((t0, k) => { const n = ts.filter(t => t >= t0 && t - t0 <= W10).length; if (n >= V2.hlMin && n >= V2.hlRatio * meanPer) hls.push({ k, n }); });
+  const highlights = []; hls.forEach(h => { const last = highlights[highlights.length - 1]; if (last && ts[h.k] - last.end <= W10) { last.end = ts[h.k] + W10; last.n = Math.max(last.n, h.n); } else highlights.push({ start: ts[h.k], end: ts[h.k] + W10, n: h.n }); });
+  highlights.forEach(h => { h.strength = +(h.n / meanPer).toFixed(2); h.time = fmt(new Date(h.start).getHours() * 60 + new Date(h.start).getMinutes()); });
+  const hlPhoto = highlights.length ? mem[ts.findIndex(t => t >= highlights[0].start)] : null;
+  const med = v => { const s = v.filter(q => q != null).sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
+  const EV = med(mem.map(i => items[i].ev)); // 記録のみ（室内・屋外は状態に使わない：12/02）
+  const votes = {}; mem.forEach(i => { const w = an[i].sky ? weatherOf(an[i]) : null; if (w) votes[w] = (votes[w] || 0) + 1; }); const weather = (Object.entries(votes).sort((a, b) => b[1] - a[1])[0] || ['くもり'])[0];
+  return { durationMin: +durationMin.toFixed(1), leafK, peopleMax, level, branchK, novel: novel.map(d => d == null ? null : +d.toFixed(3)), newCount: newIdx.length, sceneIdx, highlights: highlights.map(h => ({ time: h.time, n: h.n, strength: h.strength })), hlPhoto, EV: EV != null ? +EV.toFixed(1) : null, weather, sat: SAT[weather] ?? .8 };
+}
+const satC = (h, k) => k === 1 ? h : tone(h, k, 0, 1);                                    // 鮮やかさだけ変える
+const fadeC = (h, f) => f ? mix(tone(h, 1 - .7 * f, 0, 1), '#596068', .34 * f) : h;      // 休眠：くすんで暗く
+const SAMPLE = [['p2', '13:48', 'nature'], ['p3', '13:52', 'ride'], ['p4', '15:08', 'food'], ['p5', '16:32', 'ride'], ['p7', '17:21', 'sea'], ['p8', '17:27', 'ride']] // 初回の読み込みを軽くするため 6 枚に
+  .map(r => ({ src: 'photos_v2/' + r[0] + '.jpg', name: r[0], time: r[1], act: r[2] }));
+const h2r = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const r2h = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+const mix = (a, b, t) => { const x = h2r(a), y = h2r(b); return r2h(x.map((v, i) => v + (y[i] - v) * t)); };
+const rgba = (h, a) => { const [r, g, b] = h2r(h); return `rgba(${r},${g},${b},${a})`; };
+const hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; if (!d) return [0, 0, l]; const s = d / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [(h * 60 + 360) % 360, s, l]; };
+const tone = (hex, k, lo, hi) => { const [h, s, l] = hsl(h2r(hex)), S = Math.min(1, s * k), L = Math.min(hi, Math.max(lo, l)); const C = (1 - Math.abs(2 * L - 1)) * S, X = C * (1 - Math.abs((h / 60) % 2 - 1)), m = L - C / 2; const [r, g, b] = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X]; return r2h([(r + m) * 255, (g + m) * 255, (b + m) * 255]); };
+const lum = c => 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
+const rng = s => { let a = s >>> 0 || 1; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const fmt = v => { v = ((Math.round(v) % 1440) + 1440) % 1440; return String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0'); };
+const mixB = (a, b, t) => a.map((c, i) => mix(c, b[i], t));
+const ease = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+const SKY_N = 5;
+
+// k-means（按亮度百分位初始化）。点是 [r,g,b, ...附加值]，附加值只求平均不参与距离
+function kmeans(px, k) {
+  const sorted = px.slice().sort((a, b) => lum(a) - lum(b));
+  let C = Array.from({ length: k }, (_, i) => sorted[Math.floor((i + .5) / k * (sorted.length - 1))].slice(0, 3));
+  let S;
+  for (let it = 0; it < 10; it++) {
+    S = C.map(() => new Array(px[0].length + 1).fill(0));
+    px.forEach(p => { let bi = 0, bd = 1e9; C.forEach((c, i) => { const dd = (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 + (p[2] - c[2]) ** 2; if (dd < bd) { bd = dd; bi = i; } }); const s = S[bi]; p.forEach((v, q) => s[q] += v); s[p.length]++; });
+    C = C.map((c, i) => S[i][px[0].length] ? S[i].slice(0, 3).map(v => v / S[i][px[0].length]) : c);
+  }
+  return C.map((c, i) => { const n = S[i][px[0].length]; return { c, n, extra: n ? S[i].slice(3, px[0].length).map(v => v / n) : [] }; });
+}
+
+function analyze(img) {
+  const W = 64, H = Math.max(8, Math.round(64 * img.naturalHeight / img.naturalWidth));
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(img, 0, 0, W, H);
+  const d = x.getImageData(0, 0, W, H).data, px = [], grid = [];
+  for (let i = 0; i < d.length; i += 4) px.push([d[i], d[i + 1], d[i + 2]]);
+  const KM = kmeans(px, 5), C = KM.map(o => o.c).sort((a, b) => lum(a) - lum(b));
+  // 基础色调：照片里面积最大的颜色（太暗、太亮的不算）
+  const baseC = (KM.filter(o => lum(o.c) > 45 && lum(o.c) < 235).sort((a, b) => b.n - a.n)[0] || KM.sort((a, b) => b.n - a.n)[0]).c;
+  let ai = 0, best = -1; C.forEach((c, i) => { const [, s, l] = hsl(c); const sc = s * (1 - Math.abs(l - 0.55) * 1.3); if (sc > best) { best = sc; ai = i; } });
+  for (let gy = 0; gy < 12; gy++) for (let gx = 0; gx < 12; gx++) { const X = Math.floor((gx + .5) / 12 * W), Y = Math.floor((gy + .5) / 12 * H), k = (Y * W + X) * 4; grid.push({ u: (gx + .5) / 12, v: (gy + .5) / 12, c: [d[k], d[k + 1], d[k + 2]] }); }
+  // 天空 5 色：画面上半部分里，去掉太暗、过曝和植物绿的像素 → 5 色 k-means → 按在画面里的高度从上到下排
+  const sp = [];
+  for (let r = 0; r < Math.floor(H * .5); r++) for (let q = 0; q < W; q++) {
+    const p = px[r * W + q], L = lum(p); if (L > 248 || L < 45) continue;
+    const [h, sa] = hsl(p); if (h > 60 && h < 170 && sa > .12) continue;
+    sp.push([p[0], p[1], p[2], r / H, q / W]);
+  }
+  let sky = null, skyPos = null;
+  if (sp.length > W * H * .5 * .06) {
+    let cl = kmeans(sp, SKY_N).filter(o => o.n > 0).sort((a, b) => a.extra[0] - b.extra[0]);
+    while (cl.length < SKY_N) cl.push(cl[cl.length - 1]);
+    sky = cl.map(o => r2h(o.c));
+    const big = cl.slice().sort((a, b) => b.n - a.n)[0];
+    skyPos = { v: big.extra[0], u: big.extra[1] };
+  }
+  // 照片指纹：用像素算一个种子，同一张照片永远长出同一株，不同照片各不相同
+  let hash = 2166136261; for (let i = 0; i < d.length; i += 3) { hash ^= d[i]; hash = Math.imul(hash, 16777619); }
+  return { hash: hash >>> 0, base: r2h(baseC), pal: C.map(r2h), sky, skyPos, acc: r2h(C[ai]), accRGB: C[ai], grid, iw: img.naturalWidth, ih: img.naturalHeight };
+}
+
+// 一张照片 → 一株：花色只从这张照片里取
+function flowerColors(a) {
+  if (a.obj && a.objPal && Math.max(...a.objPal.map(c => hsl(h2r(c))[1])) < .16) {
+    const light = a.objPal.slice().sort((x, y) => lum(h2r(y)) - lum(h2r(x)));
+    return [tone(light[0], 1, .78, .92), tone(light[1], 1, .68, .85), tone(light[2], 1, .6, .8)];
+  }
+  const cols = a.obj && a.objPal ? [a.objAcc].concat(a.objPal) : [a.acc].concat(a.pal);
+  const ranked = cols.map(c => { const [h, s, l] = hsl(h2r(c)), cool = h >= 170 && h <= 260 ? .25 : 1; return { c, s: s * (1 - Math.abs(l - .55)) * cool }; }).filter(o => o.s > .02).sort((x, y) => y.s - x.s).map(o => o.c);
+  const uniq = []; ranked.forEach(c => { if (!uniq.some(u => h2r(u).reduce((s, v, q) => s + (v - h2r(c)[q]) ** 2, 0) < 900)) uniq.push(c); });
+  let cl = (uniq.length ? uniq : [a.acc]).slice(0, 5).map(c => tone(c, 1.8, .5, .62));
+  while (cl.length < 3) cl.push(mix(cl[0], '#ffffff', .25 + cl.length * .1));
+  return cl;
+}
+function pickHue(pal, lo, hi, fb) { let b = null, bs = -1; pal.map(h2r).forEach(c => { const [h, s, l] = hsl(c); if (h >= lo && h <= hi && l > .2 && l < .75 && s > bs) { bs = s; b = c; } }); return b ? tone(r2h(b), 1.3, .45, .62) : fb; }
+
+// 物体识别（COCO-SSD，在浏览器里运行）：活动 → 要找的物体
+const ACT_OBJ = { // 道具（COCO-SSD）→ 活動
+  snow: ['skis', 'snowboard'], ball: ['sports ball', 'tennis racket', 'baseball bat', 'baseball glove', 'frisbee'], water: ['surfboard', 'boat'],
+  move: ['bicycle', 'motorcycle', 'skateboard'], study: ['book', 'laptop', 'keyboard', 'mouse'], cook: ['knife', 'oven', 'microwave', 'toaster', 'sink', 'refrigerator'],
+  party: ['pizza', 'sandwich', 'cake', 'donut', 'hot dog', 'wine glass', 'bowl', 'dining table', 'cup'],
+  animal: ['bird', 'cat', 'dog', 'horse', 'sheep', 'cow', 'bear', 'zebra', 'giraffe', 'elephant']
+};
+const CLIP_ACT = [['people rock climbing on a climbing wall', 'hike'], ['people hiking on a mountain trail', 'hike'], ['people skiing or snowboarding', 'snow'], ['people playing a ball game', 'ball'], ['riding a bicycle', 'move'], ['people running or walking outdoors', 'move'], ['people swimming or at the beach', 'water'], ['cooking in a kitchen', 'cook'], ['friends eating together at a table', 'party'], ['studying or reading a book', 'study'], ['painting, crafting or playing a musical instrument', 'craft'], ['a pet or an animal', 'animal'], ['flowers or plants up close', 'animal'], ['looking up at the sky', 'animal'], ['a landscape with no particular activity', 'scene']];
+// 活動の判定：①写真の中で一番大きい道具 → ②なければ CLIP の活動文（確率 0.3 以上）→ ③どれでもなければ「場面」（時刻が近い活動に入る）
+function decideActV2(preds, ct, ppl) {
+  const cand = preds.filter(p => p.score >= .4).map(p => { const act = Object.keys(ACT_OBJ).find(k => ACT_OBJ[k].includes(p.class)); return act ? { act, cls: p.class, area: p.bbox[2] * p.bbox[3] } : null; }).filter(Boolean).sort((a, b) => b.area - a.area);
+  if (cand.length) { let { act, cls } = cand[0]; if (act === 'party' && ppl < 2 && cand.some(c => c.act === 'cook')) { act = 'cook'; cls = cand.find(c => c.act === 'cook').cls; } return { act, why: OBJ_ZH[cls] || cls }; }
+  if (ct && ct.act && ct.act !== 'scene' && ct.actP > .3) return { act: ct.act, why: 'CLIP' };
+  return { act: 'scene', why: ct ? ct.scene : '' };
+}
+const OBJ = {
+  ride: ['bicycle', 'motorcycle'],
+  animal: ['bird', 'cat', 'dog', 'horse', 'sheep', 'cow', 'bear', 'zebra', 'giraffe', 'elephant'],
+  food: ['pizza', 'sandwich', 'cake', 'donut', 'hot dog', 'bowl', 'cup', 'bottle', 'wine glass', 'banana', 'apple', 'orange', 'broccoli', 'carrot', 'dining table']
+};
+const OBJ_ZH_V2 = { skis: 'スキー板', snowboard: 'スノーボード', 'sports ball': 'ボール', 'tennis racket': 'ラケット', 'baseball bat': 'バット', 'baseball glove': 'グローブ', frisbee: 'フリスビー', surfboard: 'サーフボード', boat: 'ボート', skateboard: 'スケートボード', book: '本', laptop: 'パソコン', keyboard: 'キーボード', mouse: 'マウス', knife: '包丁', oven: 'オーブン', microwave: '電子レンジ', toaster: 'トースター', sink: 'シンク', refrigerator: '冷蔵庫', 'dining table': 'テーブル' };
+const OBJ_ZH = { person: '人', bicycle: '自転車', motorcycle: 'バイク', bird: '鳥', cat: '猫', dog: '犬', horse: '馬', sheep: '羊', cow: '牛', bear: 'クマ', zebra: 'シマウマ', giraffe: 'キリン', elephant: 'ゾウ', pizza: 'ピザ', sandwich: 'サンドイッチ', cake: 'ケーキ', donut: 'ドーナツ', 'hot dog': 'ホットドッグ', bowl: 'お椀', cup: 'カップ', bottle: 'ボトル', 'wine glass': 'グラス' };
+Object.assign(OBJ_ZH, OBJ_ZH_V2);
+let detP = null;
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // web 版：iOS は軽量モデル・CLIP なし
+const getDetector = () => detP || (detP = (window.cocoSsd ? cocoSsd.load(IOS ? { base: 'lite_mobilenet_v2', modelUrl: 'models/coco-ssd-lite/model.json' } : { base: 'mobilenet_v2', modelUrl: 'models/coco-ssd/model.json' }) : Promise.reject()).catch(() => null));
+// 小物体（远处的自行车、树上的鸟）整张图里容易漏：整张 + 2×2 重叠切块各识别一次，再合并
+async function detectTiled(det, img) {
+  const W = img.naturalWidth, H = img.naturalHeight, out = [];
+  const tiles = [[0, 0, W, H]];
+  for (let gy = 0; gy < 2; gy++) for (let gx = 0; gx < 2; gx++) tiles.push([gx * W * .4, gy * H * .4, W * .6, H * .6]);
+  const wanted = Object.values(ACT_OBJ).flat();
+  for (const [ti, [tx, ty, tw, th]] of tiles.entries()) {
+    if (ti === 1 && out.some(p => wanted.includes(p.class))) break; // 整张就找到了，不用切块
+    const c = document.createElement('canvas'), k = Math.min(1, 640 / Math.max(tw, th)); c.width = Math.round(tw * k); c.height = Math.round(th * k);
+    c.getContext('2d').drawImage(img, tx, ty, tw, th, 0, 0, c.width, c.height);
+    let ps = []; try { ps = await det.detect(c, 20, .3); } catch (e) {}
+    ps.forEach(p => out.push({ ...p, tile: ti, bbox: [tx + p.bbox[0] / k, ty + p.bbox[1] / k, p.bbox[2] / k, p.bbox[3] / k] }));
+  }
+  return out;
+}
+// 场景识别（MobileNet / ImageNet 类别）：海、山・草原
+const SCENE_K = { sea: ['seashore', 'sandbar', 'breakwater', 'promontory', 'pier', 'dock'], nature: ['alp', 'valley', 'volcano', 'cliff', 'lakeside', 'mountain', 'hay', 'rapeseed', 'daisy', 'geyser', 'yellow lady'] };
+let sceneP = null;
+const getScene = async () => null; // MobileNet 已由 CLIP 代替
+async function classifyScene(net, img) {
+  if (!net) return null;
+  let r = []; try { r = await net.classify(img, 5); } catch (e) { return null; }
+  const sum = k => r.filter(o => SCENE_K[k].some(w => o.className.toLowerCase().includes(w))).reduce((a, o) => a + o.probability, 0);
+  const sea = sum('sea'), nat = sum('nature');
+  return sea > .15 && sea >= nat ? 'sea' : nat > .15 ? 'nature' : null;
+}
+// CLIP（零样本图像分类，浏览器本地运行）：比 MobileNet 更准地认出场景和天气；第一次要下载约 90MB 模型，之后浏览器会缓存
+const CLIP_SCENE = [['the sea', '海', 'sea'], ['a river bank', '川辺', 'nature'], ['a pond or lake', '池', 'nature'], ['a grassy field', '草地', 'nature'], ['mountains', '山', 'nature'], ['a forest', '林', 'nature'], ['a park', '公園', 'nature'], ['a city street', '街', null], ['a bicycle', '自転車', 'ride'], ['a bird', '鳥', 'animal'], ['an animal', '動物', 'animal'], ['food on a table', '食べ物', 'food'], ['a picnic', 'ピクニック', 'food']];
+const CLIP_WEATHER = [['a clear blue sky', '晴れ'], ['a cloudy overcast sky', 'くもり'], ['a sunset sky', '夕暮れ'], ['a night sky', '夜']];
+let clipP = null;
+// 模型和运行库都放在本地文件夹 app/lib、app/models（不再从网上下载）
+const getClip = () => IOS ? Promise.resolve(null) : clipP || (clipP = import('./lib/transformers/transformers.min.js').then(T => { T.env.allowRemoteModels = true; T.env.allowLocalModels = false; // web 版：CLIP は Hugging Face から読む（147MB は GitHub に置けない） T.env.backends.onnx.wasm.wasmPaths = new URL('lib/transformers/', location.href).href; return T.pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch32', { dtype: 'q8' }); }).catch(e => { console.warn('CLIP', e); return null; }));
+window.getClip = () => getClip();
+// 天气：CLIP 分不清晴和阴，所以先看照片天空的颜色——天空是饱和的蓝就是「晴」；暖色的天空或 CLIP 很确定是黄昏/夜时用那个；其余为「阴」
+// 天气：只看照片天空的颜色（上面 3 色）
+function weatherOf(a) {
+  const sk = (a.sky || []).slice(0, 3).map(h => hsl(h2r(h))); if (!sk.length) return '';
+  const L = sk.reduce((t, x) => t + x[2], 0) / sk.length;
+  const all5 = (a.sky || []).map(h => hsl(h2r(h))), blue = sk.filter(([h, s, l]) => h >= 190 && h <= 235 && s > .22 && l > .35 && l < .9).length, warm = all5.filter(([h, s, l]) => (h < 50 || h > 330) && s > .25 && l > .5).length; // 暖色看全部 5 色（夕阳常在天空下部）
+  if (L < .28) return '夜';
+  if (warm >= 1) return '夕暮れ';
+  if (blue >= 2) return '晴れ';
+  return 'くもり';
+}
+async function clipTags(clf, img) {
+  if (!clf) return null;
+  const c = document.createElement('canvas'), k = 336 / Math.max(img.naturalWidth, img.naturalHeight); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  const url = c.toDataURL('image/jpeg', .9);
+  try {
+    const sc = await clf(url, CLIP_SCENE.map(x => 'a photo of ' + x[0]));
+    const s0 = CLIP_SCENE.find(x => 'a photo of ' + x[0] === sc[0].label);
+    const ac = await clf(url, CLIP_ACT.map(x => 'a photo of ' + x[0])), a0 = CLIP_ACT.find(x => 'a photo of ' + x[0] === ac[0].label);
+    return { scene: s0[1], sceneAct: s0[2], sceneP: sc[0].score, act: a0 ? a0[1] : null, actP: ac[0].score };
+  } catch (e) { console.warn(e); return null; }
+}
+const best = (preds, list) => preds.filter(p => list.includes(p.class)).sort((x, y) => y.score - x.score)[0];
+// 没有预设活动的照片：按识别结果定活动
+function decideAct(preds, scene) {
+  if (best(preds, OBJ.ride)) return 'ride';
+  if (best(preds, OBJ.animal)) return 'animal';
+  if (best(preds, OBJ.food)) return 'food';
+  if (scene === 'sea') return 'sea';
+  if (scene === 'nature') return best(preds, ['person']) ? 'hike' : 'nature';
+  return 'other';
+}
+// 连线要连到的物体
+const TARGET = Object.fromEntries(Object.entries(ACT_OBJ).map(([k, v]) => [k, [v, ['person']]]));
+function pickObject(preds, act) {
+  for (const list of TARGET[act] || []) { const c = best(preds, list); if (c) return { cls: c.class, score: c.score, bbox: c.bbox }; }
+  return null;
+}
+function objColors(img, bb) {
+  const c = document.createElement('canvas'); c.width = c.height = 40; const x = c.getContext('2d');
+  x.drawImage(img, bb[0], bb[1], Math.max(1, bb[2]), Math.max(1, bb[3]), 0, 0, 40, 40);
+  const d = x.getImageData(0, 0, 40, 40).data, px = []; for (let i = 0; i < d.length; i += 4) px.push([d[i], d[i + 1], d[i + 2]]);
+  const C = kmeans(px, 4).map(o => o.c).sort((a, b) => lum(a) - lum(b));
+  let ai = 0, best = -1; C.forEach((c, i) => { const [, s, l] = hsl(c); const sc = s * (1 - Math.abs(l - 0.55) * 1.3) + .001 * l; if (sc > best) { best = sc; ai = i; } });
+  return { objPal: C.map(r2h), objAcc: r2h(C[ai]) };
+}
+
+// 导出用的模糊：浏览器支持 ctx.filter 就用它，否则（Safari）用逐级缩小再放大
+const CAN_FILTER = (() => { try { const x = document.createElement('canvas').getContext('2d'); x.filter = 'blur(2px)'; return x.filter === 'blur(2px)'; } catch (e) { return false; } })();
+function softBlur(src, sigma) {
+  const out = document.createElement('canvas'); out.width = src.width; out.height = src.height; const o = out.getContext('2d');
+  if (CAN_FILTER) { o.filter = `blur(${sigma}px)`; o.drawImage(src, 0, 0); return out; }
+  let cur = src, w = src.width, h = src.height; const steps = [];
+  let f = 1; while (f * 2 <= sigma * 1.2) { f *= 2; w = Math.max(1, Math.round(src.width / f)); h = Math.max(1, Math.round(src.height / f)); const t = document.createElement('canvas'); t.width = w; t.height = h; const x = t.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cur, 0, 0, w, h); steps.push(t); cur = t; }
+  for (let i = steps.length - 2; i >= 0; i--) { const t = steps[i], x = t.getContext('2d'); x.clearRect(0, 0, t.width, t.height); x.drawImage(cur, 0, 0, t.width, t.height); cur = t; }
+  o.imageSmoothingQuality = 'high'; o.drawImage(cur, 0, 0, out.width, out.height); return out;
+}
+
+// ===== 植物形态的 f：活动 → L-system（公式出自 ABOP, Prusinkiewicz & Lindenmayer 1990） =====
+// 模块写成数组：['F'] 或带参数 ['A', d]。P('F[+X]') 把字符串拆成单字符模块
+const P = s => Array.from(s).map(c => [c]);
+function derive(axiom, rules, n, cap = 90000) {
+  let s = axiom;
+  for (let i = 0; i < n; i++) {
+    const o = [];
+    for (const m of s) { const r = rules[m[0]]; const out = r ? r(m) : null; if (out) for (const x of out) o.push(x); else o.push(m); }
+    if (o.length > cap) break;
+    s = o;
+  }
+  return s;
+}
+// 随机 L-system（ABOP 1.7 节）：每次改写都可能镜像、或少长一个侧枝 → 每株的拓扑结构都不同
+function vary(str, R, drop = .3, flip = .3) {
+  let s = str;
+  if (R() < flip) s = s.replace(/[+-]/g, c => c === '+' ? '-' : '+');
+  if (R() < drop) {
+    const gs = []; let dep = 0, st = -1;
+    for (let i = 0; i < s.length; i++) { if (s[i] === '[') { if (!dep) st = i; dep++; } else if (s[i] === ']') { dep--; if (!dep) gs.push([st, i]); } }
+    if (gs.length > 1) { const [a, b] = gs[Math.floor(R() * gs.length)]; s = s.slice(0, a) + s.slice(b + 1); }
+  }
+  return P(s);
+}
+const v3 = {
+  add: (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k],
+  rot: (v, ax, an) => { const c = Math.cos(an), s = Math.sin(an), d = v[0] * ax[0] + v[1] * ax[1] + v[2] * ax[2]; const cr = [ax[1] * v[2] - ax[2] * v[1], ax[2] * v[0] - ax[0] * v[2], ax[0] * v[1] - ax[1] * v[0]]; return [0, 1, 2].map(i => v[i] * c + cr[i] * s + ax[i] * d * (1 - c)); }
+};
+// v2.1：一つの節を作るときの状態（make の中から読む）。leafK＝節ごとの葉の数（持続時間）、branchK＝枝の倍数（人数）
+const GROW0 = { leafK: 1, branchK: 1, R: () => .5 };
+let GROW = GROW0;
+// 人数 → 枝を増やす：小枝（中に F を持つ枝が 1 段以下、長さが全体の 2% 以上）を、少し角度を変えて k 倍にする。主軸と大枝はそのまま → 植物本来の形は壊さない
+function densify(mods, k, R) {
+  const n = mods.length, match = new Int32Array(n).fill(-1), st = [];
+  for (let i = 0; i < n; i++) { const c = mods[i][0]; if (c === '[') st.push(i); else if (c === ']' && st.length) match[st.pop()] = i; }
+  let total = 0; for (const m of mods) if (m[0] === 'F') total += m.length > 1 ? m[1] : 1;
+  const info = new Map();
+  const grp = i => { if (info.has(i)) return info.get(i); let F = 0, fd = -1;
+    for (let q = i + 1; q < match[i]; q++) { const c = mods[q][0]; if (c === 'F') F += mods[q].length > 1 ? mods[q][1] : 1; else if (c === '[' && match[q] > 0) { const g = grp(q); F += g.F; if (g.F > 0) fd = Math.max(fd, g.fd); q = match[q]; } }
+    const r = { F, fd: fd + 1 }; info.set(i, r); return r; };
+  const out = [];
+  for (let q = 0; q < n; q++) {
+    const m = mods[q];
+    if (m[0] === '[' && match[q] > 0) { const g = grp(q); if (g.F >= total * .02 && g.fd <= 1) { const body = mods.slice(q + 1, match[q]); out.push(['['], ...body, [']']); for (let c = 1; c < k; c++) out.push(['['], ['~', (c % 2 ? 1 : -1) * (.2 + R() * .12) * Math.ceil(c / 2)], ...body, [']']); q = match[q]; continue; } }
+    out.push(m);
+  }
+  return out;
+}
+// 海龟解释：F 前进画线 / f 前进不画 / + − 左右转 / & ∧ 俯仰 / \ / 翻滚 / | 掉头 / [ ] 分枝 / ! 变细 / ' 换色 / { } 叶片多边形 / Q 之后的多边形算花 / ~(角度) 平面内转（枝を増やすとき）
+function turtle(mods, deltaDeg, opt = {}) {
+  if (GROW.branchK > 1) mods = densify(mods, GROW.branchK, GROW.R);
+  const Rj = opt.R || (() => .5), J = a => a * (1 + (Rj() - .5) * .4);
+  const d = deltaDeg * Math.PI / 180, segs = [], polys = [], apex = [], st = [];
+  let s = { p: [0, 0, 0], H: [0, 1, 0], L: [-1, 0, 0], U: [0, 0, 1], w: 1, ci: 0, fl: false, dep: 0 }, poly = null;
+  const turn = (ax, an, a, b) => { s[a] = v3.rot(s[a], s[ax], an); s[b] = v3.rot(s[b], s[ax], an); };
+  for (const m of mods) {
+    const c = m[0];
+    if (c === 'F' || c === 'f') {
+      const len = (m.length > 1 ? m[1] : 1) * (poly ? 1 : 1 + (Rj() - .5) * .3), q = v3.add(s.p, s.H, len);
+      if (poly) poly.push(q); else if (c === 'F') segs.push({ a: s.p, b: q, w: s.w, dep: s.dep });
+      s.p = q;
+    }
+    else if (c === '+') turn('U', poly ? d : J(d), 'H', 'L'); else if (c === '-') turn('U', poly ? -d : -J(d), 'H', 'L');
+    else if (c === '~') turn('U', m[1], 'H', 'L');
+    else if (c === '&') turn('L', poly ? d : J(d), 'H', 'U'); else if (c === '^') turn('L', poly ? -d : -J(d), 'H', 'U');
+    else if (c === '\\') turn('H', J(d), 'L', 'U'); else if (c === '/') turn('H', -J(d), 'L', 'U');
+    else if (c === '|') turn('U', Math.PI, 'H', 'L');
+    else if (c === '!') s.w *= .72; else if (c === "'") s.ci++; else if (c === 'Q') s.fl = true;
+    else if (c === '[') { st.push(s); s = { ...s, dep: s.dep + 1 }; }
+    else if (c === ']') { s = st.pop() || s; }
+    else if (c === '{') poly = [s.p];
+    else if (c === '}') { if (poly && poly.length > 2) polys.push({ pts: poly, fl: s.fl, ci: s.ci }); poly = null; }
+    else if (opt.apex && opt.apex.includes(c)) apex.push({ p: s.p, H: s.H });
+  }
+  return { segs, polys, apex, cells: [] };
+}
+// 藻类：Anabaena catenula 的细胞分裂（式 1.1），三条丝沿着波浪排开
+function anabaena(R) {
+  // 每条丝从一个细胞开始分裂；每一代每个细胞有 12% 的机会这一代不分裂（随机延迟），所以每条丝长度和排列都不同
+  const cells = [], RULE = { ar: ['al', 'br'], al: ['bl', 'ar'], br: ['ar'], bl: ['al'] }, nf = 2 + Math.floor(R() * 3) + (GROW.leafK - 1); // v2.1：持続時間 → 糸の本数
+  for (let k = 0; k < nf; k++) {
+    let s = ['ar']; const gen = 8 + Math.floor(R() * 4);
+    for (let i = 0; i < gen; i++) s = s.flatMap(c => R() < .88 ? RULE[c] : [c]);
+    let y = 0; const lean = (R() - .5) * .6 + (k - (nf - 1) / 2) * .22, ph = R() * 6, amp = 1.5 + R() * 2;
+    s.forEach(c => { const len = c[0] === 'a' ? 1.7 : 1.05; const yy = y + len / 2; cells.push({ x: Math.sin(yy * .09 + ph) * amp * Math.min(1, yy / 30) + lean * yy * .35, y: yy, len, a: c[0] === 'a', k }); y += len + .12; });
+  }
+  return { segs: [], polys: [], apex: [], cells };
+}
+// 每张照片都从公理（ω）开始重新推导：照片指纹 → 随机数 → 迭代次数、分枝角度、每次改写的随机变化都由这张照片决定
+const nOf = (R, n) => n - (R() < .5 ? 1 : 0);
+const LSYS = {
+  // 山・草原 → 蕨类：图 5.11 复叶（参数 L-system，D 顶端延迟，R 节间伸长率）；D 每张照片取 1–3
+  nature: { name: '山・草原', form: 'シダ', src: 'ABOP 图 5.11', tip: 'leaflet', make: R => {
+    const D = Math.max(1, 1 + Math.floor(R() * 3) - (GROW.branchK - 1)), RR = [1.5, 1.25, 1.16][D - 1], n = [13, 19, 25][D - 1] - Math.floor(R() * 3);
+    const A = m => m[1] > 0 ? [['A', m[1] - 1]] : R() < .12 ? [['F', 1], ['['], ['+'], ['A', D], [']'], ['F', 1], ['A', 0]] : [['F', 1], ['['], ['+'], ['A', D], [']'], ['['], ['-'], ['A', D], [']'], ['F', 1], ['A', 0]];
+    return turtle(derive([['A', 0]], { A, F: m => [['F', m[1] * RR]] }, n), 45 * (.8 + R() * .4), { apex: 'A', R }); } },
+  // 徒步 → 灌木：图 1.25
+  hike: { name: 'ハイキング', form: '低木', src: 'ABOP 图 1.25', view: true, make: R => turtle(derive(P('A'), { A: () => vary("[&FL!A]/////'[&FL!A]///////'[&FL!A]", R, .3, 0), F: () => P('S/////F'), S: () => P('FL'), L: () => P("['''^^{-f+f+f-|-f+f+f}]") }, nOf(R, 5)), 22.5 * (.8 + R() * .4), { R }) },
+  // 海 → 藻类：式 1.1 Anabaena catenula
+  sea: { name: '海', form: '藻', src: 'ABOP 式 1.1', make: R => anabaena(R) },
+  // 动物 → 开花植物：图 1.26
+  animal: { name: '動物', form: '花の咲く植物', src: 'ABOP 图 1.26', view: true, make: R => turtle(derive(P('P'), { P: () => vary('I+[P+K]--//[--L]I[++L]-[PK]++PK', R, .25, .3), I: () => P('FS[//&&L][//^^L]FS'), S: () => P('SFS'), L: () => P("['{+f-ff-f+|+f-ff-f}]"), K: () => P("[Q&&&D'/W////W////W////W////W]"), D: () => P('FF'), W: () => P("['^F][{&&&&-f+f|-f+f}]") }, nOf(R, 5)), 18 * (.8 + R() * .4), { R }) },
+  // 饮食 → 香草（迷迭香代用）：图 1.24e
+  food: { name: '食事', form: 'ハーブ', src: 'ABOP 图 1.24e', tip: 'bud', needles: true, make: R => turtle(derive(P('X'), { X: () => vary('F[+X][-X]FX', R, .25, .2), F: () => P('FF') }, nOf(R, 6)), 25.7 * (.8 + R() * .4), { apex: 'X', R }) },
+  // 骑行 → 倾斜的草本：图 1.24f
+  ride: { name: 'サイクリング', form: '傾いた草', src: 'ABOP 图 1.24f', tip: 'bud', make: R => turtle(derive(P('X'), { X: () => vary('F-[[X]+X]+F[+FX]-X', R, .3, .25), F: () => P('FF') }, nOf(R, 5)), 22.5 * (.8 + R() * .4), { apex: 'X', R }) },
+  // 未分类：图 1.24d
+  other: { name: '未分類', form: '草', src: 'ABOP 图 1.24d', tip: 'bud', make: R => turtle(derive(P('X'), { X: () => vary('F[+X]F[-X]+X', R, .3, .3), F: () => P('FF') }, nOf(R, 6)), 20 * (.8 + R() * .4), { apex: 'X', R }) }
+};
+// v2.0：予設活動表の植物。新しい 5 種は ABOP の書き方で作った簡単な規則
+Object.assign(LSYS, {
+  // クライミング → つる植物：左右に小さく振れながら上へ、節ごとに葉
+  climb: { name: 'クライミング', form: 'つる植物', src: 'v2 vine', tip: 'bud', make: R => turtle(derive(P('A'), { A: () => vary('F+[--L]F-[++L]A', R, .15, .2), L: () => P("['{+f-ff-f+|+f-ff-f}]") }, nOf(R, 9)), 16 * (.8 + R() * .4), { apex: 'A', R }) },
+  // 球技 → 竹：まっすぐな稈、節ごとに左右へ葉
+  ball: { name: '球技', form: '竹', src: 'v2 bamboo', tip: 'leaflet', make: R => turtle(derive(P('A'), { A: () => vary('FF[++L][--L]A', R, .1, .3), L: () => P("['{+f-ff-f+|+f-ff-f}]") }, nOf(R, 8)), 28 * (.8 + R() * .4), { apex: 'A', R }) },
+  // スキー → 針葉樹：下の枝ほど早く出て長い（三角形）、針葉
+  snow: { name: 'スキー・雪上', form: '針葉樹', src: 'v2 conifer', needles: true, make: R => turtle(derive(P('A'), { A: () => vary('FF[+B][-B]A', R, .1, .1), B: () => P('FB') }, nOf(R, 9)), 58 * (.9 + R() * .2), { R }) },
+  // 食事会 → アジサイ型：茎の先で何度も分かれ、小さな花が集まる
+  party: { name: '食事会・パーティー', form: 'アジサイ型の花', src: 'v2 umbel', tip: 'bud', budR: 3.2, make: R => turtle(derive(P('SSA'), { S: () => P('F[++L][--L]'), A: () => vary('F[+A][A][-A]', R, .2, .2), L: () => P("['{+f-ff-f+|+f-ff-f}]") }, nOf(R, 5)), 20 * (.8 + R() * .4), { apex: 'A', R }) },
+  // 勉強 → コケ：横に這うマットから短い芽が立つ（低く広い）
+  study: { name: '勉強・読書', form: 'コケ', src: 'v2 moss', tip: 'leaflet', maxW: .9, make: R => turtle(derive(P('+A'), { A: () => vary('F[-FT]F[-FFT]A', R, .2, .1) }, nOf(R, 12)), 90, { apex: 'T', R }) },
+  // 移動・開拓 → ほふく茎の草（イチゴ型）：根元から葉柄が扇形に広がり、三出複葉。花茎の先に五弁花。匍匐茎と子株は活動の「新しい場面」の数（frame で描く）
+  move: { name: '移動・開拓', form: 'ほふく茎の草', src: 'v2 stolon (strawberry)', maxW: .85, make: R => turtle(derive(P('C'), { C: () => vary('[++P][+P][P][-P][--P][+++K][---K]', R, .2, .15), P: () => P('FFFFL'), L: () => P('[+++E][E][---E]'), E: () => P('[{+f-ff-f+|+f-ff-f}]'), K: () => P('FFFFF[QW+++W+++W+++W+++W]'), W: () => P('{-f+f+f-|-f+f+f}') }, 4), 24 * (.85 + R() * .3), { R }) },
+  cook: LSYS.food, water: LSYS.sea, craft: LSYS.nature, scene: LSYS.other
+});
+// ===== 12/01 図鑑の決定を導入（植物与种子图鉴_v2.pdf）=====
+const _rep = (n, m) => Array.from({ length: n }, () => [m]);
+const turnN = (c, n) => _rep(n, c);
+// 細長い披針形の葉（δ＝10°）
+const BLADE = (s = .6) => [['['], ['{'], ['+'], ['f', s], ['-'], ['-'], ['f', s], ..._rep(16, '-'), ['f', s], ['-'], ['-'], ['f', s], ['}'], [']']];
+// 竹（パラメータ L-system，δ＝10°）：節間が上ほど長く、各節に節環、上部 4 節だけ側枝。稈の先の新芽（Q）＝高光があれば道具の色
+LSYS.ball = { name: '球技', form: '竹', src: 'v2 bamboo', maxW: .5, make: R => {
+  const N = 9 + Math.floor(R() * 3);
+  const rules = {
+    A: m => { const i = m[1]; if (i >= N) return [['['], ['Q'], ...turnN('+', 6), ...BLADE(.7), [']'], ['['], ['Q'], ...turnN('-', 6), ...BLADE(.7), [']'], ['['], ['Q'], ...BLADE(.8), [']']];
+      const out = [['F', .7 + .08 * i], ['['], ...turnN('+', 9), ['F', .1], [']'], ['['], ...turnN('-', 9), ['F', .1], [']']];
+      if (i >= N - 4) out.push(['['], ...turnN(i % 2 ? '+' : '-', 4), ['!'], ['B', 2], [']']);
+      return out.concat([['A', i + 1]]); },
+    B: m => m[1] > 0 ? [['F', .5], ['['], ...turnN('+', 8), ...BLADE(), [']'], ['['], ...turnN('-', 6), ...BLADE(), [']'], ['B', m[1] - 1]] : [['['], ...turnN('+', 10), ...BLADE(), [']'], ['['], ...turnN('+', 5), ...BLADE(), [']'], ['['], ...turnN('-', 5), ...BLADE(), [']']]
+  };
+  return turtle(derive([['A', 0]], rules, N + 6), 10, { R }); } };
+// 放射状の叢生草（移動・開拓）：一点から 15 本の短い茎葉体が扇形に広がる低い円座＋2 本の短い柄
+const _straw = LSYS.move;
+LSYS.move = { name: '移動・開拓', form: '放射状の叢生草', src: 'v2 radial tuft', tip: 'bud', budR: 2.4, maxW: .9, make: R => {
+  const shoots = []; for (let j = -7; j <= 7; j++) shoots.push(['['], ...turnN(j < 0 ? '-' : '+', Math.abs(j)), ['S', Math.round(10 - .8 * Math.abs(j))], [']']);
+  const rules = {
+    C: () => [...shoots, ['['], ['-'], ['-'], ['K'], [']'], ['['], ['+'], ['+'], ['+'], ['K'], [']']],
+    S: m => m[1] > 0 ? [['F', .08], ['['], ...turnN('+', 5), ...BLADE(.09), [']'], ['['], ...turnN('-', 5), ...BLADE(.09), [']'], [R() < .5 ? '+' : '-'], ['S', m[1] - 1]] : [],
+    K: () => [['!'], ['!'], ['F', .3], ['F', .3], ['F', .3], ['F', .3], ['Z']]
+  };
+  return turtle(derive([['C']], rules, 12), 10, { apex: 'Z', R }); } };
+// コケ（葉なし，δ＝10°）：地面に沿う茎の各節から芽が立つ（中が高い円座）。節ごとの芽の数＝持続時間（leafK）
+LSYS.study = { name: '勉強・読書', form: 'コケ', src: 'v2 moss (leafless)', tip: 'leaflet', maxW: .9, bodyStem: true, make: R => {
+  const N = 16, K = GROW.leafK, rules = {
+    A: m => { const i = m[1]; if (i >= N) return []; const h = Math.ceil(5 * Math.sin(Math.PI * i / N)) + 1, out = [['F', .12]];
+      for (let j = 0; j < K; j++) out.push(['['], ...turnN('-', 9 + (j ? (j % 2 ? 2 : -2) * Math.ceil(j / 2) : 0)), [R() < .5 ? '+' : '-'], ['S', Math.max(1, h - j)], [']']);
+      if (i === 5 || i === 11) out.push(['['], ...turnN('-', 9), ['!'], ['!'], ['F', .15], ['F', .15], ['F', .15], ['F', .15], ['T'], [']']);
+      return out.concat([['A', i + 1]]); },
+    S: m => m[1] > 0 ? [['F', .07], [R() < .5 ? '+' : '-'], ['S', m[1] - 1]] : [['T']]
+  };
+  return turtle(derive([...turnN('+', 9), ['A', 0]], rules, N + 8), 10, { apex: 'T', R }); } };
+LSYS.cook = { ..._straw, name: '料理', form: 'ほふく茎の草' };   // 料理 → 匍匐茎植物（イチゴ型）
+LSYS.climb = LSYS.hike;                                           // クライミング＋登山 → 高山の低木
+// 長期の伸び方：up＝前の節の先から上へ / side＝地面に沿って横へ（stolon＝匍匐茎でつなぐ）。uH＝一つの節の高さ（画面高さ比）
+const GROWTH = { hike: ['up', .42], snow: ['up', .5], ball: ['up', .55], move: ['side', .2], water: ['up', .36], cook: ['side', .24, true], party: ['side', .4], study: ['side', .12], craft: ['up', .42], animal: ['up', .42], other: ['up', .36] };
+Object.entries(GROWTH).forEach(([k, [g, h, sto]]) => { LSYS[k] = { ...LSYS[k], grow: g, uH: h, stolon: !!sto }; });
+Object.assign(LSYS, { climb: LSYS.hike, water: LSYS.water, craft: LSYS.craft, scene: LSYS.other });
+// ===== v2.1：一株＝その活動の全記録。記録一回ごとに一つの節（unit）を、前の節の先（up）か横（side）に足していく =====
+// p = { act, U: [節…], fade }。節 U = { rs, leafK, branchK, spacing, bloom, cl, leafCol, stemCol, sceneCols, sat, fruit, fruitCol }
+// 返り値：茎・葉・花の 3 枚の画像と、根元の位置（ax, ay）、各節の「頭」（連線の終点）
+// ===== v2.3.3：公式で育つ植物 =====
+// 一つの活動＝一株。記録が一回増えるたびに、同じ株の全体が一段「育つ」（パラメータ L-system の導出を一歩進める）。
+//   A(k) → I(a)・[葉 × leafK]・[側枝 × branchK]・A(k+1)      … 記録 k が新しい節を足す
+// a＝その部分が生まれてから経った記録の数（再生中は小数）。形はすべて次の式で決まる：
+//   節間・茎の長さ  l(a) = Lmax・(1 − e^(−a/τ))     … 生まれたばかりは短く、古い節ほど長い（やがて飽和）
+//   葉・花の大きさ  s(a) = Smax・a / (a + 0.6)
+//   側枝           a > D で芽が出て、その後は記録一回ごとに brate 節ずつ伸びる（古い枝ほど長い）
+//   茎の太さ       w(a) = 0.45 + 0.3・√a
+const GF = {
+  l: (a, M, tau) => a <= 0 ? 0 : M * (1 - Math.exp(-a / tau)),
+  s: (a, M) => a <= 0 ? 0 : M * a / (a + .6),
+  w: a => .45 + .3 * Math.sqrt(Math.max(0, a))
+};
+// 決まった乱数：同じ株・同じ部分 → いつも同じ値（記録が増えても前の形が変わらない）
+const hr = (...xs) => { let h = 2166136261; for (const x of xs) { h ^= (x * 2654435761) >>> 0; h = Math.imul(h, 16777619); h ^= h >>> 13; } return (h >>> 0) / 4294967296; };
+const SHAPE = {
+  oval: [[0, 0], [.2, .2], [.55, .27], [.85, .15], [1, 0], [.85, -.15], [.55, -.27], [.2, -.2]],
+  round: [[0, 0], [.15, .3], [.5, .42], [.85, .3], [1, 0], [.85, -.3], [.5, -.42], [.15, -.3]],
+  blade: [[0, 0], [.25, .08], [.7, .06], [1, 0], [.7, -.06], [.25, -.08]],
+  pinna: [[0, 0], [.3, .2], [1, 0], [.3, -.2]]
+};
+// 3D の亀（H＝進む向き，L＝左，U＝上）。u＝いま描いている部分が生まれた記録（色・葉の数はその記録から）
+function T3() {
+  let s = { p: [0, 0, 0], H: [0, 1, 0], L: [-1, 0, 0], U: [0, 0, 1], u: 0 }; const st = [];
+  const g = { segs: [], polys: [], apex: [], cells: [], flw: [], heads: [] };
+  const rot = (ax, deg, a, b) => { const an = deg * Math.PI / 180; s[a] = v3.rot(s[a], s[ax], an); s[b] = v3.rot(s[b], s[ax], an); };
+  const nrm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+  const t = {
+    g, get s() { return s; },
+    u(u) { s.u = u; return t; },
+    at(p) { s.p = p; return t; },
+    F(len, w, dep = 0) { if (len <= 0) return t; const q = v3.add(s.p, s.H, len); g.segs.push({ a: s.p, b: q, w, dep, u: s.u }); s.p = q; return t; },
+    f(len) { s.p = v3.add(s.p, s.H, len); return t; },
+    yaw(d) { rot('U', d, 'H', 'L'); return t; }, pitch(d) { rot('L', d, 'H', 'U'); return t; }, roll(d) { rot('H', d, 'L', 'U'); return t; },
+    bend(e) { if (!e) return t; const H = nrm(v3.add(s.H, [0, 1, 0], e)), d = s.L[0] * H[0] + s.L[1] * H[1] + s.L[2] * H[2], L = nrm(v3.add(s.L, H, -d)); s.H = H; s.L = L; s.U = [H[1] * L[2] - H[2] * L[1], H[2] * L[0] - H[0] * L[2], H[0] * L[1] - H[1] * L[0]]; return t; },
+    push() { st.push({ ...s }); return t; }, pop() { s = st.pop(); return t; },
+    leaf(shape, size, ci = 0) { if (size > .3) g.polys.push({ pts: shape.map(([x, y]) => v3.add(v3.add(s.p, s.H, x * size), s.L, y * size)), fl: false, ci, u: s.u }); return t; },
+    tip() { g.apex.push({ p: s.p, H: s.H, u: s.u }); return t; },
+    flower(r, n) { if (r > .5) g.flw.push({ p: s.p, r, n, u: s.u }); return t; },
+    head() { g.heads[s.u] = s.p; return t; }
+  };
+  return t;
+}
+// 種ごとの係数（px）。habit：axis＝主軸が上へ伸びる / clump＝根元から新しい茎葉が増える / mat＝地面を這う / algae＝細胞分裂
+const SPEC = {
+  hike:   { habit: 'axis', per: 3, L: 13, tau: 1.2, phy: 137.5, leaf: 'oval', ls: 13, la: 50, nb: 1, ba: 48, D: .4, bL: 10, brate: 2, bmax: 8, sub: true, trop: .12, btrop: .04, wob: 18 },
+  snow:   { habit: 'axis', per: 3, L: 15, tau: 1.4, phy: 137.5, leaf: null, nb: 2, ba: 82, D: .15, bL: 11, brate: 2.5, bmax: 12, trop: .5, btrop: -.03, wob: 3 },
+  ball:   { habit: 'axis', per: 2, L: 26, tau: 1.2, phy: 180, leaf: 'blade', ls: 22, la: 58, nb: 1, ba: 40, D: 1.2, bL: 9, brate: 2, bmax: 4, trop: .5, btrop: .1, wob: 3, rings: true },
+  animal: { habit: 'axis', per: 3, L: 15, tau: 1.5, phy: 137.5, leaf: 'oval', ls: 17, la: 55, nb: 1, ba: 38, D: .9, bL: 9, brate: 1.5, bmax: 4, trop: .25, btrop: .15, wob: 14, axil: true, top: true, fr: 6 },
+  move:   { habit: 'clump', shoot: 'tuft', ns: 5, L: 70, tau: 1.4, tilt: 24, tiltJ: 26, curl: 2.5, leaf: 'blade', ls: 10 },
+  craft:  { habit: 'clump', shoot: 'frond', ns: 2, L: 72, tau: 1.5, tilt: 24, tiltJ: 20, leaf: 'pinna', ls: 13 },
+  other:  { habit: 'clump', shoot: 'grass', ns: 4, L: 62, tau: 1.3, tilt: 18, tiltJ: 26, curl: 6, leaf: 'blade' },
+  cook:   { habit: 'clump', shoot: 'tri', ns: 3, L: 36, tau: 1.2, tilt: 42, tiltJ: 26, leaf: 'round', ls: 11, fr: 5 },
+  party:  { habit: 'clump', shoot: 'umbel', ns: 1, L: 80, tau: 1.5, tilt: 12, tiltJ: 18, leaf: 'oval', ls: 14, ur: 17 },
+  study:  { habit: 'mat', L: 42, sh: 34, tau: 1.5 },
+  water:  { habit: 'algae', cell: 3 }
+};
+Object.assign(SPEC, { climb: SPEC.hike, scene: SPEC.other, nature: SPEC.craft, sea: SPEC.water, ride: SPEC.move, food: SPEC.party });
+// 主軸型：記録一回 → per 個の節。古い節ほど節間・葉・側枝が大きい
+function gAxis(t, P, U, A, seed) {
+  let last = -1, phy = 0;
+  U.forEach((Uk, k) => {
+    const a0 = A[k]; if (a0 <= 0) return; last = k; t.u(k);
+    const K = Uk.leafK || 1, nb = Math.round((P.nb || 0) * (Uk.branchK || 1));
+    for (let j = 0; j < P.per; j++) {
+      const a = a0 - j / P.per; if (a <= 0) break; const id = k * 8 + j;
+      t.yaw((hr(seed, id, 1) - .5) * P.wob).pitch((hr(seed, id, 2) - .5) * P.wob);
+      t.F(GF.l(a, P.L * (Uk.spacing || 1), P.tau), GF.w(a)).bend(P.trop);
+      if (P.rings) t.push().roll(90).pitch(90).F(1.6, .5, 1).pop().push().roll(-90).pitch(90).F(1.6, .5, 1).pop();
+      phy += P.phy;
+      if (P.leaf) for (let q = 0; q < K; q++) t.push().roll(phy + q * 360 / K).pitch(P.la + (hr(seed, id, q, 3) - .5) * 16).leaf(SHAPE[P.leaf], GF.s(a, P.ls)).pop();
+      for (let q = 0; q < nb; q++) if (a > P.D) { t.push().roll(phy + 90 + q * 360 / nb + (hr(seed, id, q, 4) - .5) * 30).pitch(P.ba); gBranch(t, P, a - P.D, seed, id * 16 + q, 1, K); t.pop(); }
+      if (P.axil && Uk.bloom && j === 1) t.push().roll(phy + 200).pitch(P.ba).F(GF.l(a, 10, 1), .35, 1).flower(GF.s(a, P.fr), 5).pop();
+    }
+    t.head();
+  });
+  if (last < 0) return;
+  t.u(last).tip(); if (P.top && U[last].bloom) t.flower(GF.s(A[last], P.fr * 1.35), 6);
+}
+function gBranch(t, P, age, seed, id, d, K) {
+  const m = Math.min(P.bmax, Math.ceil(age * P.brate));
+  for (let j = 0; j < m; j++) {
+    const a = age - j / P.brate; if (a <= 0) break;
+    t.yaw((hr(seed, id, j, 5) - .5) * 20).F(GF.l(a, P.bL, P.tau), Math.max(.3, GF.w(a) * .6), d).bend(P.btrop);
+    if (P.leaf) for (let q = 0; q < K; q++) t.push().roll(j * 180 + q * 50 + 90).pitch(P.la).leaf(SHAPE[P.leaf], GF.s(a, P.ls * .8)).pop();
+    if (P.sub && d < 2 && a > 1.2 && j % 2 === 0) { t.push().roll(j * 137.5 + 60).pitch(P.ba * .8); gBranch(t, P, a - 1.2, seed, id * 31 + j, d + 1, K); t.pop(); }
+  }
+  t.tip();
+}
+// 叢生型：記録一回 → 根元から ns×branchK 本の新しい茎葉。古い茎葉ほど長く大きい
+function gClump(t, P, U, A, seed) {
+  let n = 0;
+  U.forEach((Uk, k) => {
+    const a = A[k]; if (a <= 0) return; t.u(k);
+    const ns = Math.max(1, Math.round(P.ns * (Uk.branchK || 1)));
+    for (let j = 0; j < ns; j++, n++) {
+      const id = k * 16 + j;
+      t.push().roll(n * 137.5 + hr(seed, id, 4) * 20).pitch(P.tilt + (hr(seed, id, 5) - .5) * P.tiltJ);
+      SHOOT[P.shoot](t, P, a, Uk, seed, id);
+      if (!j) t.head();
+      t.pop();
+    }
+  });
+}
+const SHOOT = {
+  // 放射状の叢生草：細い茎が外へ曲がり、節ごとに小さな葉（leafK 枚）
+  tuft(t, P, a, Uk, seed, id) { const m = 3 + Math.floor(4 * Math.min(a, 2.5)), l = GF.l(a, P.L, P.tau) / m, K = Uk.leafK || 1;
+    for (let j = 0; j < m; j++) { t.F(l, Math.max(.35, .7 - j * .05), 1).pitch(P.curl);
+      for (let q = 0; q < K; q++) t.push().roll(90 + q * 180 / K + j * 60).pitch(55).leaf(SHAPE.blade, P.ls * (1 - j / m * .5) * Math.min(1, a)).pop(); }
+    t.tip(); },
+  // シダ：若い葉はぜんまいのように巻き、記録が増えるとほどける（巻き角 = 38°・e^(−1.6a)）
+  frond(t, P, a, Uk, seed, id) { const m = 12, l = GF.l(a, P.L, P.tau) / m, c = 38 * Math.exp(-1.6 * a), K = Uk.leafK || 1;
+    t.F(l * 2, .7, 1);
+    for (let j = 0; j < m; j++) { t.F(l, .5, 1).pitch(c + 3);
+      const s = GF.s(a, P.ls) * (1 - j / m * .75);
+      for (let q = 0; q < K; q++) [-1, 1].forEach(sd => t.push().roll(90).yaw(sd * (62 + q * 14)).leaf(SHAPE.pinna, s).pop()); }
+    t.tip(); },
+  // 草：細長い葉が曲がりながら伸びる
+  grass(t, P, a, Uk, seed, id) { const m = 6, l = GF.l(a, P.L, P.tau) / m;
+    if (Uk.bloom) t.push().pitch(-P.tilt * .6).F(GF.l(a, P.L * 1.1, P.tau), .4, 1).tip().pop();
+    for (let j = 0; j < m; j++) { t.push().roll(90).leaf(SHAPE.blade, l * 1.35).pop(); t.f(l).pitch(P.curl * (1 + j * .3)); } },
+  // ほふく茎の草（イチゴ型）：長い葉柄の先に三出複葉。花のある記録は花茎も
+  tri(t, P, a, Uk, seed, id) { const K = Uk.leafK || 1;
+    for (let q = 0; q < K; q++) { t.push().roll(q * 70).pitch(q * 10).F(GF.l(a, P.L, P.tau), .5, 1).bend(-.15);
+      [-38, 0, 38].forEach(y => t.push().roll(90).yaw(y).leaf(SHAPE.round, GF.s(a, P.ls)).pop()); t.pop(); }
+    if (Uk.bloom) t.push().roll(180).pitch(-12).F(GF.l(a, P.L * .8, P.tau), .4, 1).flower(GF.s(a, P.fr), 5).pop(); },
+  // アジサイ型：まっすぐな茎に対生の葉、先に小花の集まり（小花の数 = 5 + 6・min(a, 3)）
+  umbel(t, P, a, Uk, seed, id) { const l = GF.l(a, P.L, P.tau), K = Uk.leafK || 1;
+    for (let j = 0; j < 3; j++) { t.F(l / 3, GF.w(a) * .8, 1).bend(.3); for (let q = 0; q < K; q++) [-1, 1].forEach(sd => t.push().roll(90 * sd + j * 90 + q * 30).pitch(60).leaf(SHAPE.oval, GF.s(a, P.ls) * (1 - j * .2)).pop()); }
+    t.tip(); const n = Math.round(5 + 6 * Math.min(a, 3)), r = GF.s(a, P.ur);
+    for (let i = 0; i < n; i++) t.push().roll(i * 137.5).pitch(70 * Math.sqrt((i + .5) / n)).f(r).flower(2.6, 4).pop(); }
+};
+// コケ：地面を這う茎が記録ごとに左右へ伸び、節に leafK 本の芽が立つ（芽の高さも a で伸びる）
+function gMat(t, P, U, A, seed) {
+  let xR = 0, xL = 0, n = 0;
+  U.forEach((Uk, k) => {
+    const a = A[k]; if (a <= 0) return; t.u(k);
+    const side = k % 2 ? -1 : 1, len = GF.l(a, P.L, P.tau), x0 = side > 0 ? xR : xL, x1 = x0 + side * len;
+    t.at([x0, 0, 0]).push().yaw(-90 * side).F(len, .9, 0).pop();
+    if (side > 0) xR = x1; else xL = x1;
+    const K = Math.max(1, Math.round((Uk.leafK || 1) * 2 * (Uk.branchK || 1)));
+    for (let q = 0; q < K; q++, n++) { const x = x0 + side * len * (q + .5) / K, z = (hr(seed, n, 6) - .5) * 14, h = GF.l(a, P.sh, P.tau) * (.6 + .4 * hr(seed, n, 7));
+      t.push().at([x, 0, z]).yaw((hr(seed, n, 8) - .5) * 30); for (let j = 0; j < 4; j++) t.F(h / 4, .6, 1).yaw((hr(seed, n, j, 9) - .5) * 24);
+      t.tip(); if (!q) t.head(); t.pop(); }
+  });
+}
+// 藻（Anabaena catenula，式 1.1）：記録ごとに leafK 本の糸が生まれ、糸はどれも記録一回で約 1.6 世代ずつ分裂し続ける
+function gAlgae(g, P, U, A, seed) {
+  const RULE = { ar: ['al', 'br'], al: ['bl', 'ar'], br: ['ar'], bl: ['al'] }; let fi = 0;
+  const lastU = A.reduce((m, a, k) => a > 0 ? k : m, 0);
+  U.forEach((Uk, k) => {
+    const a = A[k]; if (a <= 0) return;
+    const K = (k ? 0 : 1) + (Uk.leafK || 1);
+    for (let j = 0; j < K; j++, fi++) {
+      const R = rng((seed ^ Math.imul(fi + 1, 2654435761)) >>> 0), G = Math.min(8, Math.floor(3 + 1.25 * a));
+      let s = [{ c: 'ar', u: k }];
+      for (let i = 0; i < G; i++) { const uu = Math.min(lastU, k + Math.floor(Math.max(0, i - 2) / 1.6)); s = s.flatMap(x => R() < .88 ? RULE[x.c].map((c, q) => ({ c, u: q ? uu : x.u })) : [x]); }
+      const lean = (fi % 2 ? 1 : -1) * Math.ceil(fi / 2) * .2 + (hr(seed, fi, 10) - .5) * .25, ph = hr(seed, fi, 11) * 6, amp = 4 + hr(seed, fi, 12) * 6, sc = P.cell;
+      let y = 0;
+      s.forEach((x, i) => { const len = (x.c[0] === 'a' ? 1.7 : 1.05) * sc, yy = y + len / 2; g.cells.push({ x: Math.sin(yy * .03 + ph) * amp * Math.min(1, yy / 90) + lean * yy, y: yy, r: len * .5, a: x.c[0] === 'a', k: fi, u: x.u }); if (!j && i === s.length - 1) g.heads[k] = [g.cells[g.cells.length - 1].x, yy, 0]; y += len + .36; });
+    }
+  });
+}
+// 株全体の形：p.U の各節に age（記録の数）が入っている。無ければ「最新の記録まで」とみなす
+function develop(p) {
+  const P = SPEC[p.act] || SPEC.other, U = p.U, A = U.map((u, k) => u.age != null ? u.age : U.length - k), seed = U[0].rs >>> 0, t = T3();
+  if (P.habit === 'axis') gAxis(t, P, U, A, seed);
+  else if (P.habit === 'clump') gClump(t, P, U, A, seed);
+  else if (P.habit === 'mat') gMat(t, P, U, A, seed);
+  else gAlgae(t.g, P, U, A, seed);
+  return { ...t.g, P, A };
+}
+// 描画：develop() の 3D の形を、株ごとの決まった向き（yaw）で横から見た 2D にして、茎・葉・花の 3 枚に描く
+const GPX = 2.6; // 1 単位 → px
+function buildPlant(p) {
+  const def = LSYS[p.act] || LSYS.other, geo = develop(p), P = geo.P;
+  const segs = [], polys = [], tips = [], cells = [], heads = [], fruits = [], roots = [[0, 0]];
+  const yaw = P.habit === 'algae' ? 0 : hr(p.U[0].rs >>> 0, 7) * Math.PI * 2, cy = Math.cos(yaw), sy = Math.sin(yaw), pr = q => [(q[0] * cy + q[2] * sy) * GPX, q[1] * GPX];
+  geo.segs.forEach(sg => segs.push({ a: pr(sg.a), b: pr(sg.b), w: sg.w, dep: sg.dep, u: sg.u }));
+  geo.polys.forEach(q => polys.push({ pts: q.pts.map(pr), fl: q.fl, ci: q.ci, u: q.u }));
+  geo.apex.forEach(a => { const hd = pr(a.H); tips.push({ p: pr(a.p), ang: Math.atan2(-hd[1], hd[0]), u: a.u }); });
+  geo.cells.forEach(c => cells.push({ p: [c.x * GPX, c.y * GPX], r: c.r * GPX, a: c.a, k: c.k, u: c.u }));
+  const flw = geo.flw.map(f => ({ p: pr(f.p), r: f.r * GPX, n: f.n, u: f.u }));
+  p.U.forEach((U, u) => { heads[u] = geo.heads[u] ? pr(geo.heads[u]) : [0, 10]; if (U.fruit && geo.A[u] > 0) fruits.push({ p: heads[u], col: U.fruitCol, u }); });
+  // 全体の範囲 → 画像の大きさ（大きすぎるときは縮小して描き、k で記録）
+  let X0 = Infinity, X1 = -Infinity, Y1 = 10; const acc = ([x, y]) => { X0 = Math.min(X0, x); X1 = Math.max(X1, x); Y1 = Math.max(Y1, y); };
+  segs.forEach(s => { acc(s.a); acc(s.b); }); polys.forEach(q => q.pts.forEach(acc)); flw.forEach(f => { acc([f.p[0] - f.r, f.p[1] + f.r]); acc([f.p[0] + f.r, f.p[1] + f.r]); }); tips.forEach(t => acc(t.p)); cells.forEach(c => acc(c.p)); heads.forEach(acc); roots.forEach(acc);
+  if (!isFinite(X0)) { X0 = -10; X1 = 10; }
+  const pad = 12, k = Math.min(1, 1800 / Math.max(X1 - X0 + pad * 2, Y1 + pad * 2)), cw = Math.ceil((X1 - X0 + pad * 2) * k), ch = Math.ceil((Y1 + pad * 2) * k);
+  const C = q => [(q[0] - X0 + pad) * k, (Y1 - q[1] + pad) * k];
+  const mk = () => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; const x = c.getContext('2d'); x.lineCap = x.lineJoin = 'round'; return [c, x]; };
+  const [stem, sx] = mk(), [leaf, lx] = mk(), [flower, fx] = mk();
+  // 節ごとの色：天気（鮮やかさ）→ 休眠（くすみ）の順にかける
+  const col = p.U.map(U => {
+    const f = h => fadeC(satC(h, U.sat || 1), p.fade || 0), lf = f(U.leafCol), sc = (U.sceneCols || []).map(f);
+    const grad = t => { if (!sc.length) return lf; const q = Math.max(0, Math.min(1, t)) * (sc.length - 1), i = Math.floor(q), j = Math.min(sc.length - 1, i + 1); return mix(lf, mix(sc[i], sc[j], q - i), .6); };
+    return { leaf: lf, stem: f(U.stemCol), cl: U.cl.map(f), bud: f(mix(U.leafCol, '#eef3e6', .3)), bloom: U.bloom, grad };
+  });
+  const nLeaf = p.U.map((_, u) => polys.filter(q => q.u === u && !q.fl).length), nSeg = p.U.map((_, u) => segs.filter(s => s.u === u).length), nTip = p.U.map((_, u) => tips.filter(t => t.u === u).length);
+  const iLeaf = p.U.map(() => 0), iSeg = p.U.map(() => 0), iTip = p.U.map(() => 0);
+  const spread = (K, a) => Array.from({ length: K }, (_, j) => (j - (K - 1) / 2) * a);
+  if (false) { sx.lineWidth = 1.2 * k; roots.slice(1).forEach((r, j) => { sx.strokeStyle = rgba(col[j + 1].stem, .85); const a = C(roots[0]), b = C(r); sx.beginPath(); sx.moveTo(a[0], a[1] - 1); sx.quadraticCurveTo((a[0] + b[0]) / 2, a[1] - 10 * k, b[0], b[1] - 1); sx.stroke(); }); }
+  // 茎（コケは茎そのものが体：葉の色）
+  segs.forEach(s => { const c = col[s.u], a = C(s.a), b = C(s.b), t = nSeg[s.u] > 1 ? iSeg[s.u]++ / (nSeg[s.u] - 1) : 0; sx.strokeStyle = rgba(def.bodyStem ? c.grad(t) : c.stem, .9); sx.lineWidth = Math.max(.55, 2.2 * s.w * Math.pow(.8, s.dep)) * k; sx.beginPath(); sx.moveTo(a[0], a[1]); sx.lineTo(b[0], b[1]); sx.stroke(); });
+  // 針葉：一段おきに両側へ、持続時間の分だけ本数を増やす
+  if (def.needles) { lx.lineWidth = .9 * k; segs.forEach((s, i) => { if (i % 2) return; const c = col[s.u], K = p.U[s.u].leafK || 1, a = C(s.a), b = C(s.b), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; lx.strokeStyle = rgba(c.grad(nSeg[s.u] > 1 ? i / segs.length : 0), .9);
+    spread(K, .35).forEach(o => [-1, 1].forEach(sg => { const an = Math.atan2(dy, dx) + sg * (Math.PI / 2 - .5 + o), L = 3.4 * k; lx.beginPath(); lx.moveTo(b[0], b[1]); lx.lineTo(b[0] + Math.cos(an) * L, b[1] + Math.sin(an) * L); lx.stroke(); })); }); }
+  // 葉（持続時間 → 同じ位置に K 枚を扇形に）と花びら
+  polys.forEach(q => {
+    const c = col[q.u], pts = q.pts.map(C);
+    if (q.fl) { fx.fillStyle = rgba(c.bloom ? c.cl[q.ci % c.cl.length] : c.bud, .95); fx.beginPath(); pts.forEach((v, i) => i ? fx.lineTo(v[0], v[1]) : fx.moveTo(v[0], v[1])); fx.closePath(); fx.fill(); return; }
+    const t = nLeaf[q.u] > 1 ? iLeaf[q.u]++ / (nLeaf[q.u] - 1) : 0, base = q.ci ? mix(c.grad(t), c.cl[q.ci % c.cl.length], .4) : c.grad(t);
+    lx.fillStyle = rgba(base, .85);
+    [0].forEach(o => { const cs = Math.cos(o), sn = Math.sin(o), [bx, by] = pts[0]; lx.beginPath(); pts.forEach((v, i) => { const X = bx + (v[0] - bx) * cs - (v[1] - by) * sn, Y = by + (v[0] - bx) * sn + (v[1] - by) * cs; i ? lx.lineTo(X, Y) : lx.moveTo(X, Y); }); lx.closePath(); lx.fill(); });
+  });
+  // 枝先：小葉 / つぼみ・花
+  tips.forEach(tp => { const c = col[tp.u], [x, y] = C(tp.p), i = iTip[tp.u]++;
+    if (def.tip === 'leaflet') { lx.fillStyle = rgba(mix(c.grad(nTip[tp.u] > 1 ? i / (nTip[tp.u] - 1) : 0), c.cl[0], .45), .9); [0].forEach(o => { lx.save(); lx.translate(x, y); lx.rotate(tp.ang + o); lx.beginPath(); lx.ellipse(1.5 * k, 0, 3.2 * k, 1.3 * k, 0, 0, Math.PI * 2); lx.fill(); lx.restore(); }); }
+    else { fx.fillStyle = rgba(c.bloom ? c.cl[i % c.cl.length] : c.bud, .95); fx.beginPath(); fx.arc(x, y, (def.budR || 1.6) * k, 0, Math.PI * 2); fx.fill(); } });
+  // 花：中心のまわりに n 枚の花びら（花のない記録はつぼみの色）
+  flw.forEach(f => { const c = col[f.u], [x, y] = C(f.p), r = f.r * k; for (let i = 0; i < f.n; i++) { const an = i / f.n * Math.PI * 2 + f.u; fx.fillStyle = rgba(c.bloom ? c.cl[i % c.cl.length] : c.bud, .95); fx.beginPath(); fx.ellipse(x + Math.cos(an) * r * .5, y + Math.sin(an) * r * .5, r * .55, r * .32, an, 0, Math.PI * 2); fx.fill(); } if (f.r > 2.4) { fx.fillStyle = rgba(c.bloom ? mix(c.cl[0], '#fff3c4', .6) : c.leaf, 1); fx.beginPath(); fx.arc(x, y, r * .22, 0, Math.PI * 2); fx.fill(); } });
+  // 藻の細胞
+  cells.forEach(cc => { const c = col[cc.u], [x, y] = C(cc.p), r = cc.r * k, ctx = cc.a ? fx : lx; ctx.fillStyle = cc.a ? rgba(c.bloom ? c.cl[cc.k % c.cl.length] : c.bud, .9) : rgba(c.grad((cc.k % 4) / 3), .9); ctx.beginPath(); ctx.ellipse(x, y, Math.max(2.4 * k, r * 1.3), Math.max(1.6 * k, r * 1.05), 0, 0, Math.PI * 2); ctx.fill(); });
+  // 実（累計 5 回ごと）：その節の頭に、これまでの花色を混ぜた色
+  fruits.forEach(fr => { const [x, y] = C(fr.p), r = 4.6 * k, c = fadeC(fr.col, p.fade || 0); fx.fillStyle = c; fx.beginPath(); fx.arc(x, y - r * .4, r, 0, Math.PI * 2); fx.fill(); fx.fillStyle = 'rgba(255,255,255,.55)'; fx.beginPath(); fx.arc(x - r * .35, y - r * .8, r * .3, 0, Math.PI * 2); fx.fill(); });
+  const [ax, ay] = C([0, 0]);
+  return { stem, leaf, flower, ax, ay, w: cw, h: ch, k, heads: heads.map(C) };
+}
+// ===== v2.3.4：地面の方块（600×600）＋ 弧形の滑轨カメラ。植物は 3D の形をそのまま投影して描く =====
+// カメラ：方块の中心から半径 577 の円弧（135°）の上、高さ 1000。視線は垂直から 30° → いつも方块の中心を向く
+const RIG = { size: 600, H: 300, tilt: 65 * Math.PI / 180, arc: 135 * Math.PI / 180, F: 690, CY: .8, maxH: 700, zMin: 1, zMax: 1.7, phi0: 9 * Math.PI / 180, zoom0: 1.7 };
+RIG.R = RIG.H * Math.tan(RIG.tilt);
+function rigCam(phi, zoom) {
+  const C = [RIG.R * Math.sin(phi), RIG.H, RIG.R * Math.cos(phi)], l = Math.hypot(...C), f = C.map(x => -x / l);
+  const rl = Math.hypot(f[2], f[0]), r = [-f[2] / rl, 0, f[0] / rl];
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  return { C, f, r, u, F: RIG.F * zoom, cx: 276 / 2, cy: 436 * RIG.CY };
+}
+// 世界座標 → 画面 [X, Y, 奥行き z]
+function rigProj(cam, x, y, z) {
+  const v = [x - cam.C[0], y - cam.C[1], z - cam.C[2]], d = Math.max(1, v[0] * cam.f[0] + v[1] * cam.f[1] + v[2] * cam.f[2]);
+  return [cam.cx + (v[0] * cam.r[0] + v[2] * cam.r[2]) * cam.F / d, cam.cy - (v[0] * cam.u[0] + v[1] * cam.u[1] + v[2] * cam.u[2]) * cam.F / d, d];
+}
+// 一株の 3D の形と色（記録が変わったときだけ作り直す）。prims.stem / leaf / flower に、描くものを色つきで入れる
+function plant3D(p) {
+  const def = LSYS[p.act] || LSYS.other, geo = develop(p), P = geo.P;
+  const yaw = hr(p.U[0].rs >>> 0, 7) * Math.PI * 2, cy = Math.cos(yaw), sy = Math.sin(yaw);
+  let top = 1; const raw = q => [q[0] * cy + q[2] * sy, q[1], -q[0] * sy + q[2] * cy];
+  geo.segs.forEach(s => top = Math.max(top, s.b[1])); geo.polys.forEach(q => q.pts.forEach(v => top = Math.max(top, v[1]))); geo.cells.forEach(c => top = Math.max(top, c.y));
+  const S = Math.min(GPX, RIG.maxH / top), W = q => raw(q).map(x => x * S); // 高さは最大 800
+  const col = p.U.map(U => {
+    const f = h => fadeC(satC(h, U.sat || 1), p.fade || 0), lf = f(U.leafCol), sc = (U.sceneCols || []).map(f);
+    const grad = t => { if (!sc.length) return lf; const q = Math.max(0, Math.min(1, t)) * (sc.length - 1), i = Math.floor(q), j = Math.min(sc.length - 1, i + 1); return mix(lf, mix(sc[i], sc[j], q - i), .6); };
+    return { leaf: lf, stem: f(U.stemCol), cl: U.cl.map(f), bud: f(mix(U.leafCol, '#eef3e6', .3)), bloom: U.bloom, grad };
+  });
+  const cnt = (arr, u) => arr.filter(o => o.u === u).length, nL = p.U.map((_, u) => cnt(geo.polys, u)), nS = p.U.map((_, u) => cnt(geo.segs, u)), iL = p.U.map(() => 0), iS = p.U.map(() => 0);
+  const stem = [], leaf = [], flower = [];
+  geo.segs.forEach(s => { const c = col[s.u], t = nS[s.u] > 1 ? iS[s.u]++ / (nS[s.u] - 1) : 0; stem.push({ k: 'L', a: W(s.a), b: W(s.b), w: Math.max(.5, 2.2 * s.w * Math.pow(.8, s.dep)), c: rgba(def.bodyStem ? c.grad(t) : c.stem, .9) }); });
+  if (def.needles) geo.segs.forEach((s, i) => { if (i % 2) return; const c = col[s.u], K = p.U[s.u].leafK || 1, a = W(s.a), b = W(s.b), d = v3.add(b, a, -1), l = Math.hypot(...d) || 1, n1 = [-d[2] / l, 0, d[0] / l];
+    for (let q = 0; q < K; q++) [-1, 1].forEach(sg => { const an = sg * (1.1 + q * .3), e = v3.add(v3.add([0, 0, 0], d, Math.cos(an) * 3.4 / l), n1, Math.sin(an) * 3.4); leaf.push({ k: 'L', a: b, b: v3.add(b, e), w: .8, c: rgba(c.grad(i / geo.segs.length), .9) }); }); });
+  geo.polys.forEach(q => { const c = col[q.u], t = nL[q.u] > 1 ? iL[q.u]++ / (nL[q.u] - 1) : 0; leaf.push({ k: 'P', pts: q.pts.map(W), c: rgba(q.ci ? mix(c.grad(t), c.cl[q.ci % c.cl.length], .4) : c.grad(t), .85) }); });
+  geo.apex.forEach((a, i) => { const c = col[a.u]; if (def.tip === 'leaflet') leaf.push({ k: 'D', p: W(a.p), r: 2.4, c: rgba(mix(c.grad(.5), c.cl[0], .45), .9) }); else flower.push({ k: 'D', p: W(a.p), r: def.budR || 1.8, c: rgba(c.bloom ? c.cl[i % c.cl.length] : c.bud, .95) }); });
+  geo.flw.forEach(f => { const c = col[f.u]; flower.push({ k: 'FL', p: W(f.p), r: f.r * S, n: f.n, cols: c.bloom ? c.cl : [c.bud], mid: c.bloom ? mix(c.cl[0], '#fff3c4', .6) : c.leaf, ph: f.u }); });
+  geo.cells.forEach(cc => { const c = col[cc.u], p3 = W([cc.x, cc.y, 0]); (cc.a ? flower : leaf).push({ k: 'D', p: p3, r: Math.max(1.4, cc.r * S * 1.2), c: cc.a ? rgba(c.bloom ? c.cl[cc.k % c.cl.length] : c.bud, .9) : rgba(c.grad((cc.k % 4) / 3), .9) }); });
+  const heads = p.U.map((U, u) => geo.heads[u] ? W(geo.heads[u]) : [0, 10, 0]);
+  p.U.forEach((U, u) => { if (U.fruit && geo.A[u] > 0) flower.push({ k: 'FR', p: heads[u], r: 4.6, c: fadeC(U.fruitCol, p.fade || 0) }); });
+  return { prims: { stem, leaf, flower }, heads, top: top * S };
+}
+// 一株を描く：x0/z0＝方块の中の位置。描き先は { leaf, stem, flower } の 3 枚
+function drawPlant3D(L, g, cam, al) {
+  if (al < .01) return;
+  const P = (q) => rigProj(cam, q[0] + g.gx, q[1], q[2] + g.gz);
+  ['leaf', 'stem', 'flower'].forEach(k => {
+    const x = L[k]; x.save(); x.globalAlpha = al;
+    g.sp.prims[k].forEach(o => {
+      if (o.k === 'L') { const a = P(o.a), b = P(o.b); x.strokeStyle = o.c; x.lineWidth = Math.max(.3, o.w * cam.F / a[2]); x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }
+      else if (o.k === 'P') { x.fillStyle = o.c; x.beginPath(); o.pts.forEach((v, i) => { const q = P(v); i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); }); x.closePath(); x.fill(); }
+      else if (o.k === 'D') { const q = P(o.p); x.fillStyle = o.c; x.beginPath(); x.arc(q[0], q[1], Math.max(.4, o.r * cam.F / q[2]), 0, Math.PI * 2); x.fill(); }
+      else if (o.k === 'FL') { const q = P(o.p), r = o.r * cam.F / q[2]; for (let i = 0; i < o.n; i++) { const an = i / o.n * Math.PI * 2 + o.ph; x.fillStyle = rgba(o.cols[i % o.cols.length], .95); x.beginPath(); x.ellipse(q[0] + Math.cos(an) * r * .5, q[1] + Math.sin(an) * r * .5, r * .55, r * .32, an, 0, Math.PI * 2); x.fill(); } if (r > 1.2) { x.fillStyle = o.mid; x.beginPath(); x.arc(q[0], q[1], r * .22, 0, Math.PI * 2); x.fill(); } }
+      else if (o.k === 'FR') { const q = P(o.p), r = o.r * cam.F / q[2]; x.fillStyle = o.c; x.beginPath(); x.arc(q[0], q[1] - r * .4, r, 0, Math.PI * 2); x.fill(); x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.arc(q[0] - r * .35, q[1] - r * .8, r * .3, 0, Math.PI * 2); x.fill(); }
+    });
+    x.restore();
+  });
+}
+// 方块の中の決まった場所：その活動が初めて出てきた順に、中心から黄金角でらせん状に（時間軸を動かしても場所は変わらない）
+const slotXZ = i => { if (!i) return [0, 0]; const r = Math.min(100, 50 * Math.sqrt(i)), a = i * 137.508 * Math.PI / 180 + 2.2; return [r * Math.cos(a), r * Math.sin(a)]; };
+// 旧い呼び出し（plantFromSeed など）用：一株一節として W×H の画像に描く
+function plantSprite(g, W, H) {
+  const sp = buildPlant({ act: g.act, fade: 0, U: [{ rs: g.rs, leafK: 1, branchK: 1, spacing: 1, bloom: g.bloom !== false, cl: g.cl, leafCol: g.leafCol, stemCol: g.stemCol, sceneCols: [], sat: 1 }] });
+  const sc = Math.min(g.H / (sp.ay / sp.k), W * .9 / (sp.w / sp.k)) / sp.k, out = {};
+  ['stem', 'leaf', 'flower'].forEach(n => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.translate(g.x, H + 4); x.scale(sc, sc); x.drawImage(sp[n], -sp.ax, -sp.ay); out[n] = c; });
+  const h = sp.heads[0] || [sp.ax, 0];
+  return { ...out, hx: g.x + (h[0] - sp.ax) * sc, hy: H + 4 + (h[1] - sp.ay) * sc, baseX: g.x, baseY: H + 4 };
+}
+
+// ===== 种子：每株一颗平面轮廓的种子，形状来自它的植物种类，颜色来自那张照片 =====
+// 形状画在以 (0,0) 为中心、半径约 r 的范围里；R 是这张照片的随机数，所以同一种类每颗也不一样
+function blobPath(ctx, pts) { // 闭合的平滑曲线（经过各点中点的二次曲线）
+  const n = pts.length; ctx.moveTo((pts[n - 1][0] + pts[0][0]) / 2, (pts[n - 1][1] + pts[0][1]) / 2);
+  for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n]; ctx.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+  ctx.closePath();
+}
+const SEED_SHAPE = {
+  // 蕨类：边缘起伏的长叶
+  nature: (c, r, R) => { const k = 7 + Math.floor(R() * 4), pts = []; for (let i = 0; i < k * 2; i++) { const a = i / (k * 2) * Math.PI * 2, w = i % 2 ? .78 : 1; pts.push([Math.cos(a) * r * .62 * w, Math.sin(a) * r * w]); } blobPath(c, pts); },
+  // 灌木：几个圆聚成一团（像树冠）
+  hike: (c, r, R) => { const k = 4 + Math.floor(R() * 3); c.moveTo(r * .55, 0); c.arc(0, 0, r * .55, 0, Math.PI * 2); for (let i = 0; i < k; i++) { const a = i / k * Math.PI * 2 + R(), d = r * .5, rr = r * (.36 + R() * .12); c.moveTo(Math.cos(a) * d + rr, Math.sin(a) * d); c.arc(Math.cos(a) * d, Math.sin(a) * d, rr, 0, Math.PI * 2); } },
+  // 藻类：一串圆珠
+  sea: (c, r, R) => { const k = 3 + Math.floor(R() * 2); for (let i = 0; i < k; i++) { const y = (i - (k - 1) / 2) * r * .62, x = Math.sin(i * 1.7 + R()) * r * .18, rr = r * (.34 + (i % 2) * .08); c.moveTo(x + rr, y); c.arc(x, y, rr, 0, Math.PI * 2); } },
+  // 开花植物：四瓣（或五瓣）的花形
+  animal: (c, r, R) => { const k = R() < .6 ? 4 : 5, pts = []; for (let i = 0; i < k * 2; i++) { const a = i / (k * 2) * Math.PI * 2, w = i % 2 ? .52 : 1.08; pts.push([Math.cos(a) * r * w, Math.sin(a) * r * w]); } blobPath(c, pts); },
+  // 香草：一根细枝两侧长着椭圆小叶
+  food: (c, r, R) => { c.rect(-r * .09, -r, r * .18, r * 2); const k = 3 + Math.floor(R() * 2); for (let i = 0; i < k; i++) { const y = -r * .75 + i * r * 1.5 / (k - 1 || 1), s = i % 2 ? 1 : -1; c.moveTo(s * r * .1, y); c.ellipse(s * r * .38, y - r * .12, r * .32, r * .17, s * -.5, 0, Math.PI * 2); } },
+  // 倾斜的草本：水滴 / 瓶形
+  ride: (c, r, R) => { const t = .25 + R() * .2; c.moveTo(0, -r); c.bezierCurveTo(r * t, -r * .4, r * .78, r * .2, r * .62, r * .7); c.quadraticCurveTo(0, r * 1.15, -r * .62, r * .7); c.bezierCurveTo(-r * .78, r * .2, -r * t, -r * .4, 0, -r); c.closePath(); },
+  // 未分类：一颗圆滚滚的种子
+  other: (c, r, R) => { const pts = []; for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; pts.push([Math.cos(a) * r * (.82 + R() * .2), Math.sin(a) * r * (.9 + R() * .2)]); } blobPath(c, pts); }
+};
+Object.assign(SEED_SHAPE, {
+  move: SEED_SHAPE.ride, cook: SEED_SHAPE.food, party: SEED_SHAPE.animal, water: SEED_SHAPE.sea, craft: SEED_SHAPE.nature, scene: SEED_SHAPE.other,
+  snow: (c, r, R) => { c.moveTo(0, -r); c.lineTo(r * .7, r * .8); c.lineTo(-r * .7, r * .8); c.closePath(); },                 // 針葉樹：三角
+  ball: (c, r, R) => { c.roundRect(-r * .28, -r, r * .56, r * 2, r * .28); },                                                   // 竹：細長いカプセル
+  climb: (c, r, R) => { c.arc(0, 0, r * .8, -.4, Math.PI + .4); c.arc(0, r * .1, r * .45, Math.PI + .4, -.4, true); c.closePath(); }, // つる：三日月
+  study: (c, r, R) => { c.ellipse(0, 0, r, r * .45, 0, 0, Math.PI * 2); }                                                        // コケ：平たい楕円
+});
+Object.assign(SEED_SHAPE, { // 12/01 図鑑
+  climb: SEED_SHAPE.hike, cook: SEED_SHAPE.ride,
+  move: (c, r, R) => { for (let i = 0; i < 6; i++) { const a = -Math.PI * (.15 + .7 * i / 5), x = Math.cos(a) * r * .55, y = Math.sin(a) * r * .35 + r * .25, rr = r * (.22 + R() * .1); c.moveTo(x + rr, y); c.arc(x, y, rr, 0, Math.PI * 2); } c.rect(-r * .7, r * .2, r * 1.4, r * .35); }, // 叢生草：円座
+  ball: (c, r) => { c.roundRect(-r * .22, -r, r * .44, r * 2, r * .22); c.rect(-r * .34, -r * .2, r * .68, r * .1); c.rect(-r * .34, r * .45, r * .68, r * .1); } // 竹：節環のあるカプセル
+});
+// 种子颜色：花色压平成扁平的色块（参考图那种不透明、略带粉彩的颜色）
+const seedColor = col => col; // 直接用照片的基础色调，不再加工
+
+class SeedBox {
+  constructor(cv) {
+    this.cv = cv; this.ctx = cv.getContext('2d'); this.W = cv.width; this.H = cv.height; this.seeds = []; this.g = [0, 1]; this.drag = null; this.sensor = false; this.off = [0, 0]; this.ov = [0, 0]; this.rot = 0; this.rv = 0; this.pv = [0, 0]; this.po = [0, 0];
+    window.addEventListener('deviceorientation', e => { if (e.gamma == null) return; this.sensor = true; const gx = Math.sin((e.gamma || 0) * Math.PI / 180), gy = Math.sin((e.beta || 0) * Math.PI / 180); this.g = [gx, Math.max(-1, Math.min(1, gy))]; });
+    window.addEventListener('devicemotion', e => { const a = e.acceleration; if (!a || a.x == null) return; const k = Math.hypot(a.x, a.y); if (k > 6) this.kick(-a.x * .6, a.y * .6); });
+  }
+  // 每株一颗；已有的种子保留位置，新的从上方落下
+  set(plants) {
+    const old = new Map(this.seeds.map(s => [s.key, s])), out = [];
+    plants.forEach((p, k) => {
+      const key = p.rs + '|' + p.act, o = old.get(key); if (o) { o.col = seedColor(p.base); o.i = p.i; out.push(o); return; }
+      const R = rng(p.rs ^ 0x9e3779b9), r = (17 + R() * 8) * 2 * Math.min(1, Math.sqrt(8 / Math.max(8, plants.length)));
+      out.push({ key, i: p.i, act: p.act, R: p.rs, r, col: seedColor(p.base), x: 50 + R() * (this.W - 100), y: -r * 2 - k * 50, vx: (R() - .5) * 2, vy: 0, a0: (R() - .5) * .5, a: 0 }); out[out.length - 1].a = out[out.length - 1].a0;
+    });
+    this.seeds = out;
+  }
+  kick(dx, dy) { this.seeds.forEach(s => { s.vx += dx * (.6 + Math.random() * .8); s.vy += dy * (.6 + Math.random() * .8); }); }
+  // 时间步长按真实时间算（不受帧率影响）；不自由旋转：只随横向速度轻轻倾斜，停下后回正
+  step() {
+    const now = performance.now(), dt = Math.min(2, ((now - (this.t || now)) / 16.67) || 1); this.t = now;
+    const gw = this.sensor ? this.g : [0, 1], g = [gw[0] * Math.cos(-this.rot) - gw[1] * Math.sin(-this.rot), gw[0] * Math.sin(-this.rot) + gw[1] * Math.cos(-this.rot)], G = .9 * .8 * dt, W = this.W, H = this.H, air = Math.pow(.982, dt), tt = now / 1000; // 浮力 0.2g：有效重力只剩 0.8g，空气阻力更大
+    // 包本身的运动：放手后像弹簧一样回到原位；包的加速度反向作用在种子上（惯性）
+    if (!this.cardDrag) { this.ov = this.ov.map((v, i) => (v - this.off[i] * .09 * dt) * Math.pow(.8, dt)); this.off = this.off.map((o, i) => o + this.ov[i] * dt); this.rv = (this.rv - this.rot * .09 * dt) * Math.pow(.8, dt); this.rot += this.rv * dt; }
+    const v = this.off.map((o, i) => (o - this.po[i]) / dt), acc = v.map((x, i) => x - this.pv[i]); this.po = this.off.slice(); this.pv = v;
+    const cr = Math.cos(-this.rot), sr = Math.sin(-this.rot), la = [acc[0] * cr - acc[1] * sr, acc[0] * sr + acc[1] * cr];
+    if (Math.hypot(la[0], la[1]) > .05) for (const s of this.seeds) { s.vx -= la[0] * 2.2; s.vy -= la[1] * 2.2; }
+    if (this.onMove) this.onMove(this.off, this.rot);
+    for (const s of this.seeds) {
+      const d = this.drag && this.drag.s === s;
+      if (d) { // 拖着的种子用弹簧跟手，比直接贴着鼠标柔和
+        const tx = this.drag.px + this.drag.dx, ty = this.drag.py + this.drag.dy;
+        s.vx = (tx - s.x) * .35; s.vy = (ty - s.y) * .35;
+      } else { if (s.ph == null) s.ph = Math.random() * 6.28; s.vx = (s.vx + g[0] * G + Math.sin(tt * .9 + s.ph) * .09 * dt) * air; s.vy = (s.vy + g[1] * G + Math.sin(tt * .7 + s.ph * 1.7) * .14 * dt) * air; }
+      s.x += s.vx * dt; s.y += s.vy * dt;
+      const r = s.r * 1.08; s.ground = false;
+      if (s.x < r) { s.x = r; s.vx = Math.abs(s.vx) * .3; } if (s.x > W - r) { s.x = W - r; s.vx = -Math.abs(s.vx) * .3; }
+      if (s.y < r && s.vy < 0) { s.y = r; s.vy = Math.abs(s.vy) * .3; }
+      if (s.y > H - r) { s.y = H - r; s.vy = s.vy > 2 ? -s.vy * .45 : -.6 - Math.random() * .4; s.vx *= Math.pow(.86, dt); s.ground = true; }
+      // 倾斜角：跟着横向速度，平滑过去
+      const target = s.a0 + Math.max(-.5, Math.min(.5, s.vx * .025));
+      s.a += (target - s.a) * .12;
+    }
+    for (let it = 0; it < 4; it++) for (let i = 0; i < this.seeds.length; i++) for (let j = i + 1; j < this.seeds.length; j++) {
+      const a = this.seeds[i], b = this.seeds[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, min = (a.r + b.r) * .85;
+      if (d >= min) continue;
+      const nx = dx / d, ny = dy / d, ia = this.drag && this.drag.s === a ? 0 : 1, ib = this.drag && this.drag.s === b ? 0 : 1, tot = ia + ib || 1, push = (min - d);
+      a.x -= nx * push * ia / tot; a.y -= ny * push * ia / tot; b.x += nx * push * ib / tot; b.y += ny * push * ib / tot;
+      const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+      if (rv < 0) { const k = rv * .6 / tot; a.vx += k * nx * ia; a.vy += k * ny * ia; b.vx -= k * nx * ib; b.vy -= k * ny * ib; }
+    }
+  }
+  draw(hl) {
+    const c = this.ctx; c.clearRect(0, 0, this.W, this.H);
+    for (const s of this.seeds) {
+      c.save(); c.translate(s.x, s.y); c.rotate(s.a); c.globalAlpha = hl != null && hl !== s.i ? .35 : 1;
+      c.fillStyle = s.col; c.beginPath(); (SEED_SHAPE[s.act] || SEED_SHAPE.other)(c, s.r, rng(s.R)); c.fill('nonzero'); c.restore();
+    }
+  }
+  hit(x, y) { for (let i = this.seeds.length - 1; i >= 0; i--) { const s = this.seeds[i]; if (Math.hypot(x - s.x, y - s.y) < s.r) return s; } return null; }
+}
+
+window.plantSprite = plantSprite; // 调试用
+// 版面（1600×936）：左 照片框｜中 植物｜右 种子包
+const PX = 760, PY = 123, PS = 0.7971 * 2, PACK = { x: 1290, y: 300, s: 190 }; // 种子包底边与植物框对齐，间距 90
+// 照片放进格子时的裁切：以识别到的物体为中心（没有物体就取画面中心），尽量不把物体裁掉
+function cropOffset(cell, dw, dh, a) {
+  let fx = .5, fy = .5;
+  if (a && a.obj) { const [x, y, w, h] = a.obj.bbox; fx = (x + w / 2) / a.iw; fy = (y + h / 2) / a.ih; }
+  const cl = (v, lo) => Math.min(0, Math.max(lo, v));
+  return [cl(cell.w / 2 - fx * dw, cell.w - dw), cl(cell.h / 2 - fy * dh, cell.h - dh)];
+}
+// ===== 种子包（seedpack）编码：之后交流平台等所有展开都读这个格式。规则见「种子包编码规则_v1.md」 =====
+const SEEDPACK_FORMAT = 'seedpack', SEEDPACK_V = 1, LSYS_V = 1;
+const hex8 = n => (n >>> 0).toString(16).padStart(8, '0');
+function fnv(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+const isoLocal = ms => { const d = new Date(ms), z = -d.getTimezoneOffset(), p = n => String(Math.abs(n)).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}${z >= 0 ? '+' : '-'}${p(z / 60 | 0)}:${p(z % 60)}`; };
+async function buildPack(st, m, comp) {
+  const seeds = m.packUnits.map(p => {
+    const it = st.items[p.i], a = st.an[p.i] || {}, ms = it.date || new Date('2026-10-03T' + it.time + ':00').getTime(), ct = a.clip;
+    return {
+      id: hex8(p.rs), t: isoLocal(ms), act: p.act,
+      plant: { rule: (LSYS[p.act] || LSYS.other).src.replace('ABOP 图 ', 'ABOP-fig').replace('ABOP 式 ', 'ABOP-eq'), seed: p.rs >>> 0, h: +(p.H / 330).toFixed(3) },
+      color: { base: a.base || null, flower: p.cl.slice(0, 5), stem: p.stemCol, leaf: p.leafCol },
+      sky: a.sky || null,
+      v2: { node: p.node, photos: p.members.length, durationMin: p.v2.durationMin, leafK: p.v2.leafK, people: p.v2.peopleMax, branchK: p.v2.branchK, newScenes: p.v2.newCount, highlights: p.v2.highlights.length, weather: p.v2.weather },
+      tags: { weather: a.sky ? weatherOf(a) : null, scene: ct ? ct.scene : null, object: a.obj && a.obj.cls !== 'person' ? a.obj.cls : null }
+    };
+  });
+  const times = seeds.map(x => x.t).sort();
+  const body = { day: times[0] ? times[0].slice(0, 10) : null, span: [times[0] || null, times[times.length - 1] || null], seeds };
+  // 种子的主人：第一次使用时在这个浏览器里生成一个随机编号（不需要注册）
+  let owner = null; try { owner = JSON.parse(localStorage.getItem('seedOwner') || 'null'); } catch (e) {}
+  if (!owner) { owner = { id: 'u-' + hex8(Math.random() * 4294967296) , name: null }; try { localStorage.setItem('seedOwner', JSON.stringify(owner)); } catch (e) {} }
+  return { format: SEEDPACK_FORMAT, v: SEEDPACK_V, lsys: LSYS_V, owner, id: 'sp-' + hex8(fnv(seeds.map(x => x.id).join('') + body.day)), created: isoLocal(Date.now()), generator: 'Liflora v2.4.9', sample: !!st.sample, ...body };
+}
+// 短码：pack JSON → deflate → base64url，前缀 SP1.（以后可放进二维码或链接）
+async function packToCode(pack) { const bytes = new TextEncoder().encode(JSON.stringify(pack)), cs = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw')), buf = new Uint8Array(await new Response(cs).arrayBuffer()); let b = ''; buf.forEach(x => b += String.fromCharCode(x)); return 'SP1.' + btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+async function codeToPack(code) { const b = atob(code.replace(/^SP1\./, '').replace(/-/g, '+').replace(/_/g, '/')), u = Uint8Array.from(b, c => c.charCodeAt(0)), ds = new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return JSON.parse(await new Response(ds).text()); }
+// 只用种子包就能重新画出植物（交流平台要用的就是这个）
+function plantFromSeed(sd, x, W, H) { return plantSprite({ act: sd.act, x, H: sd.plant.h * 330, rs: sd.plant.seed, cl: sd.color.flower, stemCol: sd.color.stem, leafCol: sd.color.leaf }, W, H); }
+Object.assign(window, { buildPack, packToCode, codeToPack, plantFromSeed, SeedBox, SEED_SHAPE, seedColor });
+// 端末ごとの持ち主：初めて開いたときに id と色を決めてこの端末に保存。ニックネームは開始画面で入れる
+const OWNER_COLS = ['#d9734e', '#4f86c6', '#d6a833', '#7a9e5a', '#a8679e', '#3f9c96', '#c45b6b', '#7d6fb8'];
+function getOwner() {
+  let o = null; try { o = JSON.parse(localStorage.getItem('seedOwner') || 'null'); } catch (e) {}
+  if (!o) o = { id: 'u-' + (Math.random() * 4294967296 >>> 0).toString(16).padStart(8, '0'), name: null };
+  if (!o.color) o.color = OWNER_COLS[Math.floor(Math.random() * OWNER_COLS.length)];
+  try { localStorage.setItem('seedOwner', JSON.stringify(o)); } catch (e) {}
+  return o;
+}
+(function () { // 開始画面：ニックネームと番号
+  const go = () => { const ov = document.getElementById('startOv'); if (!ov) return setTimeout(go, 100);
+    const me = getOwner(), nm = document.getElementById('stName'), pin = document.getElementById('stPin'), newPin = () => String(Math.floor(Math.random() * 1e6)).padStart(6, '0');
+    nm.value = me.name || ''; pin.value = me.pin || newPin(); document.getElementById('stDot').style.background = me.color;
+    pin.addEventListener('input', () => { pin.value = pin.value.replace(/\D/g, '').slice(0, 6); });
+    document.getElementById('stRand').onclick = () => { pin.value = newPin(); };
+    document.getElementById('stGo').onclick = () => { const o = getOwner(); o.name = nm.value.trim() || null; o.pin = pin.value.length === 6 ? pin.value : newPin(); try { localStorage.setItem('seedOwner', JSON.stringify(o)); } catch (e) {} ov.remove(); };
+  }; go();
+})();
+// ===== v2.2：植物画＝地面の上の小さな植物群を、取景框（カメラ）で見る =====
+// 地面の座標：x＝左右、z＝奥行き（px，一節の高さ ≒ 180）。カメラは中心 (cx, cz) のまわりを yaw で回り、仰角 EL で少し上から見る
+const CAM = { EL: 30 * Math.PI / 180, F: 600, CY: .66 }; // 俯角 30°
+function camProj(v, x, z, h) {
+  const c = Math.cos(v.yaw), sn = Math.sin(v.yaw), x1 = x - v.cx, z1 = z - v.cz, X = x1 * c - z1 * sn, D = x1 * sn + z1 * c, e = CAM.EL, hh = h - v.hT;
+  const depth = v.R + D * Math.cos(e) - hh * Math.sin(e), up = hh * Math.cos(e) + D * Math.sin(e), k = CAM.F / Math.max(1, depth);
+  return [276 / 2 + X * k, 436 * CAM.CY - up * k, depth, k];
+}
+// 記録の保存先：このブラウザの IndexedDB（キー items）
+const DB = {
+  open: () => new Promise((res, rej) => { const r = indexedDB.open('liflora', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }),
+  async get(k) { try { const db = await DB.open(); return await new Promise(res => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); } catch (e) { return null; } },
+  async set(k, v) { try { const db = await DB.open(); await new Promise(res => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = res; tx.onerror = res; }); } catch (e) { console.warn('DB', e); } }
+};
+function makeThumb(img) { const k = Math.min(1, 640 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .78); }
+class Component extends DCLogic {
+  state = { items: [], an: [], gap: 6, seed: 7, scale: 0.6, hp: null, hg: null, sample: false, busy: false, prog: 0, progText: '', T: null }; // T：時間軸の位置（記録の番号。小数は記録と記録の間）
+  wrapRef = el => { this.wrap = el; };
+  plantRef = el => { this.pc = el; this.lc = null;
+    if (!el || el._v) return; el._v = 1; el.style.cursor = 'grab'; el.style.touchAction = 'none';
+    const V = () => this.view = this.view || { phi: RIG.phi0, zoom: RIG.zoom0, vphi: 0 };
+    el.addEventListener('pointerdown', e => { if (e.button) return; e.stopPropagation(); el.setPointerCapture(e.pointerId); el.style.cursor = 'grabbing'; this._vdrag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY }; V().vphi = 0; });
+    el.addEventListener('pointermove', e => { const d = this._vdrag; if (!d) return; const v = V(), k = this.state.scale || 1, dx = (e.clientX - d.x) / k, dy = (e.clientY - d.y) / k; d.x = e.clientX; d.y = e.clientY;
+      const a = -dx * .005, lim = RIG.arc / 2; v.phi = Math.max(-lim, Math.min(lim, v.phi + a)); v.vphi = a; v.zoom = Math.max(RIG.zMin, Math.min(RIG.zMax, v.zoom * Math.exp(-dy * .006))); }); // 横＝滑轨の上を移動、上へ＝ズームイン、下へ＝ズームアウト
+    const up = () => { const d = this._vdrag; if (d && Math.hypot(d.x - d.x0, d.y - d.y0) < 5) { this._pin = this._hov != null ? this._hov : null; this.setState({ hg: this._pin }); } this._vdrag = null; el.style.cursor = 'grab'; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', () => { this._vdrag = null; el.style.cursor = 'grab'; });
+    el.addEventListener('wheel', e => { e.preventDefault(); const v = V(); v.zoom = Math.max(RIG.zMin, Math.min(RIG.zMax, v.zoom * Math.exp(-e.deltaY * .0015))); }, { passive: false });
+    el.addEventListener('dblclick', () => { this.view = { phi: RIG.phi0, zoom: RIG.zoom0, vphi: 0 }; });
+  };
+  overRef = el => { this.oc = el; };
+  // 种子包：拖四个角＝旋转，拖中间＝移动；松手后回到原位（位置和角度都弹回），里面的种子跟着重力和惯性动
+  seedRef = el => {
+    if (!el || this.sb) return; this.sb = new SeedBox(el); this.sbEl = el; const card = el.parentElement, sb = this.sb;
+    card.style.transformOrigin = '50% 50%';
+    sb.onMove = (off, rot) => { card.style.transform = `translate(${off[0]}px, ${off[1]}px) rotate(${rot}rad)`; };
+    const local = e => { const r = card.getBoundingClientRect(), k = this.state.scale || 1, cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = (e.clientX - cx) / k, dy = (e.clientY - cy) / k, c = Math.cos(-sb.rot), s = Math.sin(-sb.rot); return { cx, cy, lx: dx * c - dy * s, ly: dx * s + dy * c }; };
+    const isCorner = p => Math.abs(p.lx) > PACK.s / 2 - 46 && Math.abs(p.ly) > PACK.s / 2 - 46;
+    el.addEventListener('pointerdown', e => {
+      const p = local(e); el.setPointerCapture(e.pointerId);
+      if (isCorner(p)) sb.cardDrag = { mode: 'rot', a0: Math.atan2(e.clientY - p.cy, e.clientX - p.cx), r0: sb.rot };
+      else sb.cardDrag = { mode: 'move', cx: e.clientX, cy: e.clientY, o: sb.off.slice() };
+      el.style.cursor = 'grabbing';
+    });
+    el.addEventListener('pointermove', e => {
+      const d = sb.cardDrag;
+      if (!d) { el.style.cursor = isCorner(local(e)) ? 'alias' : 'grab'; return; }
+      if (d.mode === 'move') { const k = this.state.scale || 1; sb.off = [d.o[0] + (e.clientX - d.cx) / k, d.o[1] + (e.clientY - d.cy) / k]; }
+      else { const p = local(e); sb.rot = d.r0 + Math.atan2(e.clientY - p.cy, e.clientX - p.cx) - d.a0; }
+    });
+    const up = () => { sb.cardDrag = null; el.style.cursor = 'grab'; };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  };
+  gyro = () => { DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') this.setState({ gyroOn: true }); }).catch(() => {}); if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission().catch(() => {}); };
+  componentDidMount() {
+    window.__liflora = this; window.__lf = { RIG, plant3D }; // camera_sim.html 用
+    window.addEventListener('resize', () => this.fit());
+    // 长按照片 0.6 秒 → 删除这一张，剩下的重新排版
+    const board = () => this.wrap && this.wrap.firstElementChild;
+    const cellAt = e => { if (!this.wrap) return null; const r = this.wrap.getBoundingClientRect(), k = this.state.scale, X = (e.clientX - r.left) / k, Y = (e.clientY - r.top) / k; const c = this.model().cells.find(c => X >= c.x && X <= c.x + c.w && Y >= c.y && Y <= c.y + c.h); return c ? c.k : null; };
+    const cancel = () => { clearTimeout(this._pt); this._pt = null; if (this.state.pressK != null) this.setState({ pressK: null }); };
+    document.addEventListener('pointerdown', e => {
+      if (this.state.busy || e.button) return; const k = cellAt(e); if (k == null) return;
+      this._p0 = [e.clientX, e.clientY]; this.setState({ pressK: k });
+      this._pt = setTimeout(() => { this._pt = null; this.setState({ pressK: null }); this.removePhoto(k); if (navigator.vibrate) navigator.vibrate(30); }, 600);
+    });
+    document.addEventListener('pointermove', e => { if (this._pt && Math.hypot(e.clientX - this._p0[0], e.clientY - this._p0[1]) > 8) cancel(); });
+    document.addEventListener('pointerup', cancel); document.addEventListener('pointercancel', cancel);
+    document.addEventListener('contextmenu', e => { if (cellAt(e) != null) e.preventDefault(); });
+    window.__seed = this; window.__log = () => this.logData();
+    document.addEventListener('keydown', e => { if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; if (e.key === 'l' || e.key === 'L') this.saveLog(); if (e.key === 'ArrowLeft') this.step(-1); if (e.key === 'ArrowRight') this.step(1); if (e.key === ' ') { e.preventDefault(); this.togglePlay(); } });
+    this.fit();
+    if (window.ResizeObserver && this.wrap) { this.ro = new ResizeObserver(() => this.fit()); this.ro.observe(this.wrap); }
+    const g = document.createElement('canvas'); g.width = g.height = 256; const gc = g.getContext('2d'), im = gc.createImageData(256, 256);
+    for (let i = 0; i < im.data.length; i += 4) { const w = Math.random() < .5 ? 0 : 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = w; im.data[i + 3] = Math.random() * 44; }
+    gc.putImageData(im, 0, 0); this.grain = g;
+    document.addEventListener('dragover', e => e.preventDefault());
+    document.addEventListener('drop', e => { e.preventDefault(); if (!this._ingesting && !this.state.busy) this.onFiles({ target: { files: e.dataTransfer.files } }); });
+    this.restore();
+    const loop = () => { this.raf = requestAnimationFrame(loop); this.frame(); };
+    loop();
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); this.ro && this.ro.disconnect(); }
+  // 页面锁定为一屏：画板 1600×936 按窗口等比缩放（在 1440×900 的标准网页尺寸下正好铺满），不出现滚动条
+  fit() { if (!this.wrap) return; const s = Math.min(window.innerWidth / 1600, (window.innerHeight - 52) / 936); if (Math.abs(s - this.state.scale) > .001) this.setState({ scale: s }); }
+  setBusy(busy, prog, progText) {
+    this.setState({ busy, prog: prog ?? this.state.prog, progText: progText ?? this.state.progText });
+    if (window.__setBusy) window.__setBusy(busy);
+  }
+  // 投入：replace=true 时替换（示例），否则加到原料区里已有的照片后面，再按拍摄时间重排
+  async ingest(newItems, replace) {
+    if (this._ingesting || !newItems.length) return;
+    this._ingesting = true;
+    const tok = this.tok = Math.random();
+    try {
+    const base = replace ? this.state.items.filter(it => !isSampleRec(it.rec)) : this.state.items; // replace＝サンプル：自分の記録はそのまま、サンプルだけ入れ直す
+    if (!replace && !this.curRec) this.curRec = Date.now(); newItems.forEach(it => { it.rec = replace ? (it.rec || 'sample') : this.curRec; });
+    const total = newItems.length * 2; let done = 0;
+    // 每一步之后让浏览器先画一帧，进度条才会动
+    const yieldFrame = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+    const tick = async text => { if (tok !== this.tok) return; done++; this.setBusy(true, done / total, text); await yieldFrame(); };
+    this.setBusy(true, 0, `写真を読み込み中 0 / ${newItems.length}`); await yieldFrame();
+    const relabel = list => { list.sort((x, y) => x.date - y.date); list.forEach((it, k) => { it.name = 'p' + (k + 1); }); return list; };
+    // 1) 读图 + 取色（快）
+    for (let j = 0; j < newItems.length; j++) {
+      const it = newItems[j];
+      it.img = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = it.src; });
+      if (tok !== this.tok) return;
+      it.an = it.img ? analyze(it.img) : null; if (it.img && !it.thumb) it.thumb = makeThumb(it.img);
+      await tick(`写真を読み込み中 ${j + 1} / ${newItems.length}`);
+    }
+    let all = relabel(base.concat(newItems.filter(it => it.img)));
+    const failed = newItems.filter(it => !it.img).length;
+    if (!this.t0 || replace) this.t0 = performance.now();
+    const newest = Math.max(...newItems.filter(it => it.img).map(it => it.date || 0)); this.stopPlay();
+    this.setState({ items: all, an: all.map(it => it.an), pending: false, busy: false, recog: .02, ...(replace ? {} : { save: { mode: 'saving' } }), T: replace ? this.state.T : { rec: this.curRec } }); // 入れた記録へ移動 // 照片、植物、种子先显示出来
+    // 2) 物体和场景识别（慢，在后台一张一张进行；右下的小圆环显示进度）
+    const det = await getDetector(), net = newItems.some(it => it.act === 'other') ? await getScene() : null;
+    const clf = await getClip();
+    if (tok !== this.tok) return;
+    for (let j = 0; j < newItems.length; j++) {
+      const it = newItems[j];
+      if (det && it.img && it.an) {
+        const preds = await detectTiled(det, it.img);
+        { const iw = it.img.naturalWidth, ih = it.img.naturalHeight; it.an = { ...it.an, ppl: preds.filter(p => p.tile === 0 && p.class === 'person' && p.score >= .5 && p.bbox[2] * p.bbox[3] >= V2.nearPerson * iw * ih).length }; }
+        if (tok !== this.tok) return;
+        const ct = await clipTags(clf, it.img); if (ct) it.an = { ...it.an, clip: ct };
+        if (it.act === 'other') { const d = decideActV2(preds, ct, it.an.ppl || 0); it.act = d.act; it.an = { ...it.an, why: d.why }; }
+        const pick = pickObject(preds, it.act);
+        if (pick) it.an = { ...it.an, obj: pick, ...objColors(it.img, pick.bbox) };
+      }
+      if (tok !== this.tok) return;
+      all = all.slice(); this._spr = null; this.setState({ items: all, an: all.map(it => it.an), recog: (j + 1) / newItems.length }); await yieldFrame();
+    }
+    all = all.slice();
+    this._spr = null;
+    this.setState({ items: all, an: all.map(it => it.an) });
+    this.setState({ recog: 0 });
+    this.setBusy(false, 1, failed ? `${failed} 枚読み込めませんでした（HEIC は Safari で入れるか、JPEG に変換してください）` : '');
+    if (!replace) this.persist();
+    } finally { if (tok === this.tok) this._ingesting = false; }
+  }
+  fileItems = fs => Promise.all(fs.map(async f => {
+    let d = new Date(f.lastModified), ev = null, bv = null;
+    try { if (window.exifr) { const ex = await exifr.parse(f); const x = ex && (ex.DateTimeOriginal || ex.CreateDate); if (x instanceof Date && !isNaN(x)) d = x;
+      if (ex) { const N = ex.FNumber, T = ex.ExposureTime, I = ex.ISO; if (N && T && I) ev = Math.log2(N * N / T) - Math.log2(I / 100); if (typeof ex.BrightnessValue === 'number') bv = ex.BrightnessValue; } } } catch (err) {}
+    return { src: URL.createObjectURL(f), file: f.name, date: d.getTime(), time: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), act: 'other', ev, bv };
+  }));
+  onFiles = async e => {
+    if (this._ingesting || this.state.busy) return;
+    const fs = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name));
+    if (!fs.length) return;
+    this.setBusy(true, 0, '撮影時刻を読み込み中…');
+    const items = await this.fileItems(fs);
+    this.ingest(items, false);
+  };
+  removePhoto(k) {
+    const items = this.state.items.filter((_, i) => i !== k);
+    items.forEach((it, j) => { it.name = 'p' + (j + 1); });
+    this._spr = null;
+    this.setState({ items, an: items.map(it => it.an), hp: null, hg: null });
+    setTimeout(() => this.persist(), 0);
+  }
+  clear = () => {
+    const m = this.model(), r = m.recs[m.sel]; if (!r || this._ingesting || this.state.busy) return;
+    if (isSampleRec(r.rec)) { this.setState({ progText: 'サンプルは時間軸の原点なので消せません' }); setTimeout(() => this.setState({ progText: '' }), 2600); return; }
+    const d = new Date(r.t0); if (!window.confirm(`この記録（${d.getMonth() + 1}/${d.getDate()}・写真 ${r.mem.length} 枚）を消しますか？ ほかの記録は残ります。`)) return;
+    this.stopPlay(); const del = new Set(r.mem), items = this.state.items.filter((_, i) => !del.has(i)); this._spr = null;
+    this.setState({ items, an: items.map(it => it.an), hp: null, hg: null, pending: false, T: Math.max(0, m.sel - 1) }); setTimeout(() => this.persist(), 0);
+  };
+  // 植物画 log の保存：植物の絵だけ（角丸、背景の天空ごと）
+  savePlant = async () => {
+    const st = this.state; if (!st.items.length || !st.an.length) return;
+    const K = 4, Wp = 276 * K, Hp = 436 * K, out = document.createElement('canvas'); out.width = Wp; out.height = Hp;
+    const c = out.getContext('2d'); c.beginPath(); c.roundRect(0, 0, Wp, Hp, 30 * K / 1.6); c.clip();
+    const L = this.layers(), blurs = [0, 5, 3, 4, 10, 1.5, 1, 1, 4]; // 保存用：ぼかしを弱くして、どの株も見えるように（ピントの差を小さく）
+    ['base', 'leaf', 'stem', 'flower', 'glow', 'leafS', 'stemS', 'flowerS', 'glowS'].forEach((k, j) => {
+      const src = L[k].canvas, tmp = document.createElement('canvas'), pad = 40; tmp.width = 276 + pad * 2; tmp.height = 436 + pad * 2;
+      tmp.getContext('2d').drawImage(src, pad, pad);
+      const bl = blurs[j] ? softBlur(tmp, blurs[j] / 2) : tmp;
+      c.drawImage(bl, -pad * K, -pad * K, tmp.width * K, tmp.height * K);
+    });
+    c.drawImage(L.grain.canvas, 0, 0, Wp, Hp);
+    const day = st.items[0] && st.items[0].date ? new Date(st.items[0].date) : new Date(), stamp = day.getFullYear() + String(day.getMonth() + 1).padStart(2, '0') + String(day.getDate()).padStart(2, '0');
+    this.dl(out.toDataURL('image/png'), 'plant_' + stamp + '.png');
+  };
+  // 種パックの保存：種パックの画像（.seedpack.png）だけ
+  save = async () => {
+    const st = this.state, m = this.model(); if (!st.items.length || !st.an.length) return;
+    const pack = await buildPack(st, m, this);
+    // 写真を番号で暗号化して種パックに入れる（番号は種パックには入れない）。物体の位置も記録
+    const photos = {}, own = getOwner();
+    m.packUnits.forEach((p, k) => { const it = st.items[p.i], a = st.an[p.i], sd = pack.seeds[k]; if (!it || !it.img || !sd) return; photos[sd.id] = it.img;
+      const iw = it.img.naturalWidth, ih = it.img.naturalHeight; sd.frame = { aspect: +(iw / ih).toFixed(3) }; if (a && a.obj) sd.frame.obj = a.obj.bbox.map((v, i) => +(v / (i % 2 ? ih : iw)).toFixed(3)); });
+    if (own.pin) await vaultSeal(pack, own.pin, photos);
+    pack.owner = { id: own.id, name: own.name || null, color: own.color };
+    const packPng = await packToPng(pack);
+    this.dl(URL.createObjectURL(packPng), pack.id + '.seedpack.png'); window.__lastPack = pack;
+  };
+  dl(href, name) { const a = document.createElement('a'); a.href = href; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+  loadSample = async () => { if (this._ingesting) return;
+    try { const all = []; for (const S of SAMPLE_SETS) { const files = await Promise.all(S.files.map(async n => { const r = await fetch(S.dir + '/' + n); if (!r.ok) throw n; return new File([await r.blob()], n, { type: 'image/jpeg' }); })); (await this.fileItems(files)).forEach(it => { it.rec = S.rec; all.push(it); }); } this.ingest(all, true); }
+    catch (e) { this.ingest(SAMPLE.map(r => ({ ...r, act: LEGACY_ACT[r.act] || r.act, date: new Date('2026-10-03T' + r.time + ':00').getTime() })), true); } };
+  // 識別ログ（論文用：転化ルールによる差と識別ミスを分ける）。キー L で保存
+  logData = () => { const st = this.state, m = this.model(), ph = i => ({ name: st.items[i].file || st.items[i].name, date: isoLocal(st.items[i].date || 0), act: st.items[i].act, why: st.an[i].why || null, clipAct: st.an[i].clip ? st.an[i].clip.act : null, clipActP: st.an[i].clip && st.an[i].clip.actP != null ? +st.an[i].clip.actP.toFixed(2) : null, ppl: st.an[i].ppl ?? null, scene: st.an[i].clip ? st.an[i].clip.scene : null, obj: st.an[i].obj ? st.an[i].obj.cls : null, ev: st.items[i].ev == null ? null : +st.items[i].ev.toFixed(1), weather: st.an[i].sky ? weatherOf(st.an[i]) : null });
+    return { version: 'v2.4.9', generatedAt: new Date().toISOString(), params: { ...V2, FRUIT_N, TAU_days: TAU / DAY, DORMANT_MIN_days: DORMANT_MIN / DAY, SAT }, T: isoLocal(m.T), records: m.recs.map(r => ({ day: r.key, photos: r.mem.length })), plants: m.plants.map(p => ({ act: p.act, name: (ACTS[p.act] || ACTS.other).name, form: (ACTS[p.act] || ACTS.other).form, nodes: p.U.length, fade: p.fade, idleDays: +(p.idle / DAY).toFixed(1), score: +p.score.toFixed(3), rank: p.rank, z: +p.z.toFixed(2), units: p.U.map(U => { const { sceneIdx, hlPhoto, ...f } = U.f; return { day: m.recs[U.rid].key, rs: U.rs.toString(16), bloom: U.bloom, spacing: +U.spacing.toFixed(2), fruit: U.fruit, ...f, photos: U.mem.map(ph) }; }) })) }; };
+  saveLog = () => this.dl(URL.createObjectURL(new Blob([JSON.stringify(this.logData(), null, 1)], { type: 'application/json' })), 'recognition_log_' + Date.now() + '.json');
+  replay = () => { this.t0 = performance.now(); };
+
+  // ===== 記録の履歴（このブラウザの IndexedDB に保存。写真は縮小版だけ） =====
+  restore = async () => {
+    const saved = await DB.get('items');
+    let purge = false; try { purge = !localStorage.getItem('liflora-purge-1122-1128'); } catch (e) {}
+    if (purge && saved && saved.length) { const keep = saved.filter(s => { const d = new Date(s.date); return isSampleRec(s.rec) || !(d.getMonth() === 10 && (d.getDate() === 22 || d.getDate() === 28)); });
+      if (keep.length !== saved.length) { await DB.set('items', keep); saved.length = 0; keep.forEach(x => saved.push(x)); } try { localStorage.setItem('liflora-purge-1122-1128', '1'); } catch (e) {} }
+    if (saved && saved.length) { const items = saved.filter(s => !isSampleRec(s.rec)).map(s => ({ ...s, src: s.thumb })); this._hist = items; this.curRec = Math.max(0, ...items.map(it => typeof it.rec === 'number' ? it.rec : 0)) || Date.now(); this.t0 = performance.now(); this.setState({ items, an: items.map(it => it.an), T: null }); this.setSaved(items.length); }
+    else this.setState({ save: { mode: 'none' } });
+    this.loadSample(); // サンプルは毎回読み込む（保存しない）
+  };
+  setSaved(n) { setTimeout(() => { const m = this.model(); this.setState({ save: n ? { mode: 'ok', at: Date.now(), nRec: m.recs.filter(r => !isSampleRec(r.rec)).length, nPh: n } : { mode: 'none' } }); }, 0); }
+  // 保存して、読み直して枚数が合えば「保存しました」
+  persist = async () => {
+    const items = this.state.items.filter(it => !isSampleRec(it.rec)); this._hist = items; this.setState({ save: { mode: 'saving' } });
+    const data = items.map(it => ({ file: it.file || it.name, date: it.date, time: it.time, act: it.act, rec: it.rec ?? 0, ev: it.ev ?? null, bv: it.bv ?? null, an: it.an, thumb: it.thumb || null }));
+    await DB.set('items', data); const back = await DB.get('items');
+    if (back && back.length === data.length) this.setSaved(data.length); else this.setState({ save: { mode: 'error' } });
+  };
+  // 新しい記録：これから入れる写真を、前の記録とは別の一回として数える（同じ日でも）
+  newRecord = () => {
+    if (this._ingesting || this.state.busy) return; this.stopPlay(); this.curRec = Date.now();
+    this.setState({ pending: true, T: null, hp: null, hg: null });
+    if (!this._fin) { const f = this._fin = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.multiple = true; f.style.display = 'none'; document.body.appendChild(f); f.addEventListener('change', e => { this.onFiles(e); f.value = ''; }); }
+    this._fin.click();
+  };
+  // ===== 時間軸：T（ミリ秒）までの記録で植物画を描く。null＝最新 =====
+  setT(T, keepPlay) { if (!keepPlay) this.stopPlay(); const m = this._m, old = m ? m.sel : null; this.setState({ T }); setTimeout(() => { if (this._m && this._m.sel !== old) this.t0 = performance.now(); }, 0); }
+  step(d) { const m = this.model(); if (!m.recs.length) return; this.setT(Math.max(0, Math.min(m.recs.length - 1, Math.round(m.pos) + d))); }
+  stopPlay() { clearInterval(this._play); this._play = null; }
+  togglePlay() {
+    if (this._play) return this.stopPlay();
+    const m = this.model(); if (m.recs.length < 2) return;
+    if (m.sel >= m.recs.length - 1) this.setT(0, true);
+    let hold = 6; this._play = setInterval(() => { const mm = this.model(); if (mm.pos >= mm.recs.length - 1 - 1e-6) return this.stopPlay(); if (hold > 0) { hold--; return; } const np = Math.min(mm.recs.length - 1, Math.round((mm.pos + 1 / 16) * 16) / 16); if (Math.abs(np - Math.round(np)) < 1e-6) hold = 10; this.setT(np, true); }, 100);
+  }
+  tlRef = el => {
+    if (!el || this.tl === el) return; this.tl = el;
+    const xOf = e => { const r = el.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 1440; };
+    const go = x => { const m = this._m, G = this._tg; if (!m || !G || m.recs.length < 2) return; let t = G.tOf(x), bd = 12;
+      m.recs.forEach((r, ri) => { const d = Math.abs(G.X(ri) - x); if (d < bd) { bd = d; t = ri; } }); this.setT(t); };
+    el.addEventListener('pointerdown', e => { e.stopPropagation(); const x = xOf(e); if (x < 52) return this.togglePlay(); this._tdrag = true; el.setPointerCapture(e.pointerId); go(x); });
+    el.addEventListener('pointermove', e => { if (this._tdrag) go(xOf(e)); });
+    const up = () => { this._tdrag = false; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  };
+  drawTimeline(m) {
+    if (!this.tl) return; const c = this.tl.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 1440, 64);
+    if (!m.recs.length) return;
+    const n = m.recs.length, x0 = 86, x1 = Math.min(1400, 86 + Math.max(1, n - 1) * 160), one = n < 2, X = q => one ? x0 : x0 + q / (n - 1) * (x1 - x0); // 記録ごとに等間隔
+    this._tg = { X, tOf: x => one ? 0 : Math.max(0, Math.min(1, (x - x0) / (x1 - x0))) * (n - 1) };
+    const font = (w, s) => `${w} ${s}px "IBM Plex Mono","Noto Sans JP",monospace`, md = t => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate(); };
+    // 再生ボタン
+    c.lineWidth = 1.5; c.strokeStyle = INK; c.beginPath(); c.arc(26, 30, 17, 0, Math.PI * 2); c.stroke(); c.fillStyle = INK; c.globalAlpha = one ? .3 : 1;
+    if (this._play) { c.fillRect(20, 23, 4, 14); c.fillRect(28, 23, 4, 14); } else { c.beginPath(); c.moveTo(21, 21); c.lineTo(34, 30); c.lineTo(21, 39); c.closePath(); c.fill(); }
+    c.globalAlpha = 1;
+    // 軸：T までを太く
+    c.strokeStyle = 'rgba(32,30,29,.25)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x0, 30); c.lineTo(x1, 30); c.stroke();
+    const xt = X(m.pos); c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, 30); c.lineTo(xt, 30); c.stroke();
+    // 記録（一日＝一つの点）：上に、その日に育った活動の色
+    let lastLab = -1e9;
+    m.recs.forEach((r, ri) => { const x = X(ri), on = ri === m.sel, past = ri <= m.sel;
+      m.units.filter(u => u.rid === ri).forEach((u, j) => { c.fillStyle = past ? (u.col || INK) : 'rgba(32,30,29,.2)'; c.fillRect(x - 3, 18 - j * 6, 6, 4); });
+      c.fillStyle = past ? INK : '#f3f2f2'; c.strokeStyle = INK; c.lineWidth = 1.5; c.beginPath(); c.arc(x, 30, on ? 6 : 4.5, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (on || x - lastLab > 40) { c.font = font(on ? 600 : 500, 11); c.textAlign = 'center'; c.fillStyle = on ? '#ec3013' : '#8d8a84'; c.fillText(md(r.t1), x, 52); lastLab = x; } });
+    // 記録と記録の間が 14 日以上あいているところ：点線と日数
+    m.recs.forEach((r, ri) => { if (!ri) return; const g = (r.t0 - m.recs[ri - 1].t1) / DAY; if (g < 14) return; const xa = X(ri - 1), xb = X(ri); c.save(); c.fillStyle = '#f3f2f2'; c.fillRect(xa + 9, 27, xb - xa - 18, 6); c.strokeStyle = 'rgba(32,30,29,.45)'; c.setLineDash([3, 4]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(xa + 9, 30); c.lineTo(xb - 9, 30); c.stroke(); c.restore(); c.font = font(500, 10); c.textAlign = 'center'; c.fillStyle = '#8d8a84'; c.fillText(Math.round(g) + ' 日あく', (xa + xb) / 2, 46); c.textAlign = 'start'; });
+    // 現在の位置
+    c.strokeStyle = '#ec3013'; c.lineWidth = 2; c.beginPath(); c.moveTo(xt, 12); c.lineTo(xt, 44); c.stroke();
+    const d = new Date(m.T), lab = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}  記録 ${m.sel + 1} / ${m.recs.length}`;
+    c.font = font(600, 12); c.textAlign = xt > 1200 ? 'right' : 'left'; c.fillStyle = '#ec3013'; c.fillText(lab, xt + (xt > 1200 ? -8 : 8), 10); c.textAlign = 'start';
+  }
+  sprite(p) {
+    const key = [p.act, p.fade, ...p.U.map(U => [U.rs, U.leafK, U.branchK, U.spacing.toFixed(2), U.bloom, U.cl.join(), U.leafCol, U.stemCol, U.sceneCols.join(), U.sat, U.fruit ? U.fruitCol : '', U.age].join(','))].join('|');
+    this._spr = this._spr || new Map(); let s = this._spr.get(key);
+    if (!s) { if (this._spr.size > 160) this._spr.clear(); s = plant3D(p); this._spr.set(key, s); }
+    return s;
+  }
+
+  model() {
+    const { items, an, gap, seed } = this.state, key = [items.length, an.length, an.filter(a => a && a.obj).length, an.filter(a => a && a.ppl != null).length, an.filter(a => a && a.clip).length, items.map(i => i.act).join(''), gap, seed, items[0] && items[0].src, items.map(i => i.date + ':' + i.rec).join(','), JSON.stringify(this.state.T)].join('|');
+    if (this._k === key) return this._m;
+    const R = rng(seed), W = 276, H = 436, G0 = H - 6;
+    const mins = items.map(it => toMin(it.time)), dateOf = i => items[i].date || new Date('2026-10-03T' + items[i].time + ':00').getTime();
+    const idx = items.map((_, i) => i).filter(i => an[i]).sort((a, b) => dateOf(a) - dateOf(b) || a - b);
+    // 記録：同じ日の写真＝一回の記録
+    const rm = new Map(); idx.forEach(i => { const k = dayKey(dateOf(i)), key = (items[i].rec ?? 0) + '|' + k; let r = rm.get(key); if (!r) rm.set(key, r = { key: k, rec: items[i].rec ?? 0, mem: [], t0: dateOf(i) }); r.mem.push(i); r.t1 = dateOf(i); });
+    const recs = [...rm.values()].sort((a, b) => isSampleRec(b.rec) - isSampleRec(a.rec) || a.t0 - b.t0); // サンプルはいつも原点（一番左）
+    // 節：一回の記録の中で、活動ごとにまとめる（場面の写真は同じ日の時刻が近い活動へ）
+    const units = [];
+    recs.forEach((r, ri) => {
+      const main = r.mem.filter(i => MAIN_ACTS.includes(items[i].act)), groups = new Map(), add = (a, i) => { if (!groups.has(a)) groups.set(a, []); groups.get(a).push(i); };
+      if (!main.length) { const cnt = {}; r.mem.forEach(i => cnt[items[i].act] = (cnt[items[i].act] || 0) + 1); const a = Object.entries(cnt).sort((x, y) => y[1] - x[1])[0][0]; r.mem.forEach(i => add(a, i)); }
+      else r.mem.forEach(i => { let a = items[i].act; if (!MAIN_ACTS.includes(a)) { const j = main.slice().sort((x, y) => Math.abs(dateOf(x) - dateOf(i)) - Math.abs(dateOf(y) - dateOf(i)))[0]; a = items[j].act; } add(a, i); });
+      groups.forEach((mem, act) => units.push({ rid: ri, act, mem, t0: dateOf(mem[0]), t1: dateOf(mem[mem.length - 1]) }));
+    });
+    const Tmin = recs.length ? recs[0].t0 : 0, Tmax = recs.length ? recs[recs.length - 1].t1 : 0, nR = recs.length, P0 = this.state.T;
+    let pos = P0 == null ? nR - 1 : typeof P0 === 'object' ? recs.reduce((a, r, ri) => r.rec === P0.rec ? ri : a, nR - 1) : P0; pos = Math.max(0, Math.min(Math.max(0, nR - 1), pos));
+    const sel = Math.floor(pos + 1e-6), fr = pos - sel, T = nR ? recs[sel].t1 + (sel + 1 < nR ? fr * (recs[sel + 1].t1 - recs[sel].t1) : 0) : 0; // 休眠などはこの時刻で判断
+    const allPal = idx.flatMap(i => an[i].pal), stemAll = pickHue(allPal, 190, 250, '#5f8fd6'), leafAll = pickHue(allPal, 70, 170, '#6f9c95');
+    // 各節の状態と色（色の決め方は v2.0 と同じ）
+    units.forEach(u => {
+      const mem = u.mem, f = activityFactors(mem, items, an, dateOf);
+      let rs = 2166136261; mem.map(i => an[i].hash).sort((a, b) => a - b).forEach(v => { rs ^= v; rs = Math.imul(rs, 16777619); }); rs >>>= 0; // 同じ写真の組 → 同じ節
+      const hlA = f.hlPhoto != null ? an[f.hlPhoto] : an[mem[0]], pal = mem.flatMap(i => an[i].pal), leaf0 = pickHue(pal, 70, 170, leafAll);
+      Object.assign(u, { rs, f, leafK: f.leafK, branchK: f.branchK, bloom: f.highlights.length > 0, cl: flowerColors(hlA), leafCol: tone(leaf0, 1.1, .3, .5), stemCol: pickHue(pal, 190, 250, stemAll), sceneCols: f.sceneIdx.map(i => tone(an[i].acc, 1.3, .38, .6)), sat: f.sat, base: seedBase(mem, an) });
+      u.col = u.bloom ? u.cl[0] : u.leafCol;
+    });
+    // 一つの活動 → 一株（T までの節だけ）
+    const gq = Math.round(fr * 8) / 8, Tj = gq > 0 ? recs[sel].t1 : T, byAct = new Map(); units.filter(u => u.rid <= sel || (gq > 0 && u.rid === sel + 1)).forEach(u => { if (!byAct.has(u.act)) byAct.set(u.act, []); byAct.get(u.act).push(u); });
+    let plants = [...byAct].map(([act, usAll]) => {
+      const nF = usAll.filter(u => u.rid <= sel).length, us = nF ? usAll.slice(0, nF) : usAll;
+      const gaps = us.slice(1).map((u, k) => u.t0 - us[k].t0), mean = gaps.length ? gaps.reduce((a, b) => a + b, 0) / gaps.length : null;
+      let fr = null;
+      const U = usAll.map((u, k) => { const x = { ...u, age: u.rid <= sel ? nF - k + (usAll.length > nF ? gq : 0) : gq, spacing: k && mean ? Math.sqrt(Math.max(.5, Math.min(2, gaps[k - 1] / mean))) : 1, fruit: false }; // #9 間隔 → 節間の長さ
+        if (u.bloom) fr = fr ? mix(fr, u.cl[0], .5) : u.cl[0];
+        if ((k + 1) % FRUIT_N === 0) { x.fruit = true; x.fruitCol = fr ? tone(fr, 1.2, .35, .55) : tone(u.leafCol, 1, .25, .4); } // #10 実
+        return x; });
+      const last = us[us.length - 1].t1, thr = Math.max(DORMANT_MIN, mean ? 3 * mean : 0), idle = Tj - last;
+      const fade = idle > thr ? Math.min(1, .45 + .55 * (idle - thr) / thr) : 0; // #11 休眠：暗く・遠く・ぼける（区別の記録は残さない）
+      const score = us.reduce((s, u) => s + Math.exp(-Math.max(0, Tj - u.t1) / TAU), 0); // #14 最近の関心
+      const L = U[Math.max(0, nF - 1)];
+      return { act, U, fade: Math.round(fade * 10) / 10, idle, thr, mean, score, rs: L.rs, base: L.base, cl: L.cl, stemCol: L.stemCol, leafCol: L.leafCol, i: L.mem[0], ph: R() * 6 };
+    }).sort((a, b) => b.score - a.score || a.U[0].t0 - b.U[0].t0);
+    // 方块の中の場所：活動が初めて記録された順（全記録で数える）→ 時間軸を動かしても植物は動かない
+    const firstOrder = []; units.forEach(u => { if (!firstOrder.includes(u.act)) firstOrder.push(u.act); });
+    plants.forEach((p, r) => { p.sp = this.sprite(p); p.rank = r; p.z = 0; [p.gx, p.gz] = slotXZ(firstOrder.indexOf(p.act)); });
+    const view = null;
+    // 選んだ記録の写真 → 株と節
+    const recMem = recs.length ? recs[sel].mem : [], pOf = [], pUnit = [];
+    plants.forEach((p, pi) => { p.members = []; p.U.forEach((U, u) => { if (U.rid === sel) U.mem.forEach(i => { pOf[i] = pi; pUnit[i] = u; p.members.push(i); }); }); });
+    // 拼贴：選んだ記録の写真だけ（時間順）
+    const order = recMem.slice(), n = order.length;
+    let cells = n ? [{ x: 54, y: 104, w: 452, h: 732 }] : [];
+    while (cells.length < n) { let bi = 0; cells.forEach((c, i) => { if (c.w * c.h > cells[bi].w * cells[bi].h) bi = i; }); const c = cells.splice(bi, 1)[0], t = .38 + R() * .24; if (c.w > c.h) cells.push({ ...c, w: c.w * t }, { ...c, x: c.x + c.w * t, w: c.w * (1 - t) }); else cells.push({ ...c, h: c.h * t }, { ...c, y: c.y + c.h * t, h: c.h * (1 - t) }); }
+    cells.sort((a, b) => Math.abs(a.y - b.y) < 1 ? a.x - b.x : a.y - b.y);
+    const boxes = [], skyBoxes = [];
+    cells = cells.map((c, i) => {
+      const k = order[i], g = gap / 2, cell = { k, x: c.x + g, y: c.y + g, w: c.w - gap, h: c.h - gap }, a = an[k];
+      if (a) {
+        const sc = Math.max(cell.w / a.iw, cell.h / a.ih), dw = a.iw * sc, dh = a.ih * sc, [ox, oy] = cropOffset(cell, dw, dh, a), bs = Math.max(14, Math.min(22, Math.min(cell.w, cell.h) * .16));
+        let bp = null, bd = 1e9;
+        a.grid.forEach(gp => { const X = cell.x + ox + gp.u * dw, Y = cell.y + oy + gp.v * dh; if (X < cell.x + 8 || X > cell.x + cell.w - bs - 14 || Y < cell.y + 24 || Y > cell.y + cell.h - bs - 4) return; const dd = gp.c.reduce((s, v, q) => s + (v - a.accRGB[q]) ** 2, 0); if (dd < bd) { bd = dd; bp = { x: X - bs / 2, y: Y - bs / 2 }; } });
+        if (!bp) bp = { x: cell.x + cell.w / 2 - bs / 2, y: cell.y + cell.h / 2 - bs / 2 };
+        boxes[k] = { ...bp, w: bs, h: bs }; cell.ox = ox; cell.oy = oy; cell.dw = dw; cell.dh = dh;
+        if (a.obj) {
+          const [ox0, oy0, ow, oh] = a.obj.bbox, f = dw / a.iw;
+          const x0 = Math.max(cell.x + 4, cell.x + ox + ox0 * f), y0 = Math.max(cell.y + 4, cell.y + oy + oy0 * f);
+          const x1 = Math.min(cell.x + cell.w - 4, cell.x + ox + (ox0 + ow) * f), y1 = Math.min(cell.y + cell.h - 4, cell.y + oy + (oy0 + oh) * f);
+          if (x1 - x0 > 8 && y1 - y0 > 8) boxes[k] = { x: x0, y: y0, w: x1 - x0, h: y1 - y0, obj: true, label: (OBJ_ZH[a.obj.cls] || a.obj.cls) + ' ' + Math.round(a.obj.score * 100) + '%' };
+        }
+        if (a.skyPos) { const X = cell.x + ox + a.skyPos.u * dw, Y = cell.y + oy + a.skyPos.v * dh; skyBoxes[k] = { x: Math.min(Math.max(X - bs / 2, cell.x + 6), cell.x + cell.w - bs - 6 - 5 * 9), y: Math.min(Math.max(Y - bs / 2, cell.y + 22), cell.y + cell.h - bs - 6), s: bs }; }
+      }
+      return cell;
+    });
+    const legend = plants.map(p => ({ act: p.act, n: p.U.length, c: p.cl[0] }));
+    // 天空：選んだ記録の写真の 5 色
+    let keys = order.map(i => ({ i, min: mins[i], b: an[i] && an[i].sky ? an[i].sky : null }));
+    keys.forEach((k, j) => { if (k.b) return; for (let d = 1; d < keys.length; d++) { const a = keys[j - d], b = keys[j + d]; if (a && a.b) { k.b = a.b; break; } if (b && b.b) { k.b = b.b; break; } } if (!k.b) k.b = ['#8fb0d6', '#a6bfdc', '#b7cbe0', '#cbd8e6', '#dde5ec']; });
+    keys = keys.map(k => ({ i: k.i, min: k.min, raw: k.b, b: k.b.map((c, j) => mix(tone(c, .85, .55, .82), '#f3f1ee', .4 + j * .05)) }));
+    // 種パック：選んだ記録で育った節
+    const packUnits = plants.flatMap(p => p.U.map((U, u) => ({ U, u, p })).filter(o => o.U.rid === sel).map(({ U, u, p }) => ({ i: U.mem[0], members: U.mem, act: p.act, rs: U.rs, H: 165, cl: U.cl, stemCol: U.stemCol, leafCol: U.leafCol, v2: U.f, base: U.base, node: u + 1 })));
+    this._k = key;
+    this._m = { cells, boxes, skyBoxes, plants, pOf, pUnit, legend, mins, keys, recs, units, sel, pos, T, Tmin, Tmax, packUnits, view };
+    return this._m;
+  }
+  // 自动切换：在每张照片的天空停 4.5 秒（这一株清晰），用 2.5 秒过渡到下一张；最后经过夜晚回到第一张
+  skyNow(m, el) {
+    const K = m.keys; if (!K.length) return { c: 0, b: ['#c9d3de', '#d3dbe4', '#dde3ea', '#e6eaef', '#eef0f2'], day: false, w: [] };
+    const HOLD = 4.5, MOVE = 2.5, NIGHT = 7, n = K.length, total = n * HOLD + (n - 1) * MOVE + NIGHT;
+    let t = ((el % total) + total) % total;
+    for (let i = 0; i < n; i++) {
+      if (t < HOLD) return { c: K[i].min, b: K[i].b, day: true, w: [{ i: K[i].i, a: 1 }] };
+      t -= HOLD;
+      if (i < n - 1) { if (t < MOVE) { const e = ease(t / MOVE) * .5 + (1 - Math.pow(1 - t / MOVE, 2)) * .0, q = (1 - Math.cos(Math.PI * t / MOVE)) / 2; return { c: K[i].min + (K[i + 1].min - K[i].min) * q, b: mixB(K[i].b, K[i + 1].b, q), day: true, w: [{ i: K[i].i, a: 1 - q }, { i: K[i + 1].i, a: q }] }; } t -= MOVE; }
+    }
+    const w = t / NIGHT, last = K[n - 1].b, night = last.map(x => mix(x, '#1c2232', .62)), m0 = K[0].min, m1 = K[n - 1].min;
+    return { c: m1 + (m0 + 1440 - m1) * w, b: w < .5 ? mixB(last, night, ease(w * 2)) : mixB(night, K[0].b, ease((w - .5) * 2)), day: false, w: [] };
+  }
+  layers() {
+    if (this.lc || !this.pc) return this.lc;
+    const cs = this.pc.querySelectorAll('canvas'); if (cs.length < 10) return null;
+    const [base, leaf, stem, flower, glow, leafS, stemS, flowerS, glowS, grain] = Array.from(cs).map(c => c.getContext('2d'));
+    this.lc = { base, leaf, stem, flower, glow, leafS, stemS, flowerS, glowS, grain };
+    return this.lc;
+  }
+  frame() {
+    const m = this.model(), now = performance.now(), t = now / 1000, el = this.t0 ? (now - this.t0) / 1000 : 0;
+    const ready = this.state.an.length > 0, sk = this.skyNow(m, ready ? el : 0);
+    const { hp, hg } = this.state;
+    const cur = (sk.w || []).filter(o => o.a >= .5)[0], ak = cur ? cur.i : null; if (ak !== this.state.autoK) this.setState({ autoK: ak });
+    // 鼠标放在照片或植物上：天空渐变到那张照片的颜色，并高亮那张照片
+    const hov = hp != null ? hp : hg != null && m.plants[hg] ? m.plants[hg].members[0] ?? null : null;
+    this._hm = Math.max(0, Math.min(1, (this._hm || 0) + (hov != null ? .08 : -.06))); if (hov != null) this._hi = hov;
+    if (this._hm > 0 && this._hi != null) { const K = m.keys.find(k => k.i === this._hi); if (K) { const e = ease(this._hm); sk.b = mixB(sk.b, K.b, e); sk.w = [{ i: this._hi, a: e }].concat((sk.w || []).filter(o => o.i !== this._hi).map(o => ({ i: o.i, a: o.a * (1 - e) }))); sk.day = true; } }
+    const pulse = i => { if (!sk.day) return 0; const d = (sk.c - m.mins[i]) / 9; return Math.exp(-d * d); };
+    const L = this.layers(), W = 276, H = 436;
+    const focusOf = gi => { const g = m.plants[gi]; if (gi === hg) return 1; const wk = (sk.w || []).filter(o => g.members.includes(o.i)).sort((a, b) => b.a - a.a)[0]; return wk ? ease(wk.a) : 0; };
+    const V = this.view = this.view && this.view.phi != null ? this.view : { phi: RIG.phi0, zoom: RIG.zoom0, vphi: 0 };
+    if (!this._vdrag) { const lim = RIG.arc / 2; V.phi += V.vphi; if (Math.abs(V.phi) > lim) { V.phi = Math.sign(V.phi) * lim; V.vphi = 0; } V.vphi *= .93; }
+    const cam = rigCam(V.phi, V.zoom);
+    // 各株：根元を地面から投影 → 奥行きで大きさ・ぼけ
+    m.plants.forEach(g => { const q = rigProj(cam, g.gx, 0, g.gz); g.X = q[0]; g.Y = q[1]; g.depth = q[2]; g.heads = g.sp.heads.map(h => rigProj(cam, h[0] + g.gx, h[1], h[2] + g.gz)); });
+    const dmin = Math.min(...m.plants.map(g => g.depth)), dmax = Math.max(dmin + 1, ...m.plants.map(g => g.depth));
+    if (L) {
+      Object.values(L).forEach(x => { x.globalAlpha = 1; x.clearRect(0, 0, x.canvas.width, x.canvas.height); x.lineCap = x.lineJoin = 'round'; });
+      // 背景：天空 5 色渐变（从上到下）
+      const g0 = L.base.createLinearGradient(0, 0, 0, H);
+      sk.b.forEach((c, j) => g0.addColorStop([0, .22, .45, .7, .9][j], c)); g0.addColorStop(1, mix(sk.b[4], '#ffffff', .35));
+      L.base.fillStyle = g0; L.base.fillRect(0, 0, W, H);
+      // 植物：奥から手前へ。対焦中ははっきり（sharp 層）、それ以外・奥・休眠はぼける（blur 層）
+      const blurSet = { leaf: L.leaf, stem: L.stem, flower: L.flower }, sharpSet = { leaf: L.leafS, stem: L.stemS, flower: L.flowerS };
+      if (ready) m.plants.map((g, gi) => [g, gi]).filter(([g]) => g.depth > 40).sort((a, b) => b[0].depth - a[0].depth).forEach(([g, gi]) => {
+        const far = (g.depth - dmin) / (dmax - dmin), sp = g.sp, dim = hg != null && hg !== gi ? .35 : 1, f = focusOf(gi), sharp = Math.max(f, 1 - .95 * far) * (1 - .45 * g.fade), rot = Math.sin(t * .5 + g.ph) * .02;
+        const put = (Ls, al) => drawPlant3D(Ls, g, cam, al);
+        put(blurSet, (1 - sharp) * dim * (1 - .2 * g.fade)); put(sharpSet, sharp * dim);
+        g.uh = g.heads; const tp = rigProj(cam, g.gx, sp.top, g.gz), mc = rigProj(cam, g.gx, sp.top / 2, g.gz); g.hx = mc[0]; g.hy = mc[1]; g.ry = Math.max(24, Math.abs(g.Y - tp[1]) / 2 + 8); g.rx = Math.max(30, g.ry * .7); g.e = 1;
+      });
+      if (this.props.grain ?? true) { const ox = Math.random() * 256, oy = Math.random() * 256, x = L.grain; x.save(); x.translate(-ox, -oy); x.fillStyle = x.createPattern(this.grain, 'repeat'); x.fillRect(0, 0, 552 + 256, 872 + 256); x.restore(); }
+    }
+    if (this.oc) {
+      const c = this.oc.getContext('2d'), bc = { accent: '#ec3013', blue: '#4a58b8', ink: INK }[this.props.boxColor ?? 'accent'];
+      c.clearRect(0, 0, 1600, 1000); c.globalAlpha = 1;
+      const linksAll = (this.props.links ?? 'all') === 'all';
+      // 照片 → 自分の株の、その日の節
+      const placed = [], labels = [], labeled = new Set();
+      let fg = hg; if (fg == null) { let bd = Infinity; m.plants.forEach((g, gi) => { if (g.uh && MAIN_ACTS.includes(g.act) && g.depth != null && g.depth < bd) { bd = g.depth; fg = gi; } }); } // ピントの合っている株
+      this.state.items.forEach((_, i) => {
+        const bx = m.boxes[i]; if (!bx || m.pOf[i] == null || this.state.pending) return;
+        const gi = m.pOf[i], g = m.plants[gi]; if (gi !== fg) return; // ほかの株の写真には線も枠も出さない
+        const on = hp != null ? hp === i : true, dim = hp != null && !on;
+        c.globalAlpha = dim ? .3 : 1;
+        if (!MAIN_ACTS.includes(this.state.items[i].act)) return; // 活動を識別できた写真だけ線を引く
+        c.strokeStyle = bc; c.lineWidth = on ? 3 : 2; c.strokeRect(bx.x, bx.y, bx.w, bx.h);
+        c.fillStyle = bc; c.fillRect(bx.x + bx.w + 3, bx.y + bx.h / 2 - 3, 6, 6);
+        if (!g || !g.uh) return;
+        const hx = PX + g.hx * PS, hy = PY + g.hy * PS; // 線はすべて株の正中心へ
+        const a = (on ? .9 : .25) * Math.min(1, g.e * 1.5);
+        if (!a) return;
+        const sx = bx.x + bx.w + 9, sy = bx.y + bx.h / 2;
+        c.globalAlpha = a; c.strokeStyle = bc; c.lineWidth = on ? 1.8 : 1.2; c.setLineDash([5, 6]);
+        c.beginPath(); c.moveTo(sx, sy); c.bezierCurveTo(sx + 240, sy, hx - 200, hy, hx, hy); c.stroke(); c.setLineDash([]);
+        c.fillStyle = bc; c.fillRect(hx - 4, hy - 4, 8, 8);
+        const word = labeled.has(gi) ? '' : (labeled.add(gi), this.whatOf(i)); if (word) {
+          c.font = '500 14px "Noto Sans JP", "Noto Sans SC", sans-serif'; const tw = c.measureText(word).width;
+          const at = T => { const u = 1 - T; return [u * u * u * sx + 3 * u * u * T * (sx + 240) + 3 * u * T * T * (hx - 200) + T * T * T * hx, u * u * u * sy + 3 * u * u * T * sy + 3 * u * T * T * hy + T * T * T * hy]; };
+          labels.push({ word, tw, at, on, a: Math.max(a, .8), col: bc });
+        }
+      });
+      labels.sort((x, y) => y.on - x.on).forEach(L => {
+        for (const T of [.45, .35, .55, .28, .62, .4, .5, .3, .68, .24, .72]) { const [px, py] = L.at(T), r = [px - L.tw / 2 - 4, py - 21, L.tw + 8, 21];
+          if (px - L.tw / 2 < 530 || px + L.tw / 2 > PX - 6) continue;
+          if (placed.some(q => r[0] < q[0] + q[2] && q[0] < r[0] + r[2] && r[1] < q[1] + q[3] && q[1] < r[1] + r[3])) continue;
+          placed.push(r); c.globalAlpha = L.a; c.font = '500 14px "Noto Sans JP", "Noto Sans SC", sans-serif'; c.textAlign = 'center'; c.fillStyle = L.col; c.fillText(L.word, px, py - 6); c.textAlign = 'start'; return; }
+      });
+      c.globalAlpha = 1;
+    }
+    this.drawTimeline(m);
+    this.seedFrame(m, hp != null ? hp : hg != null && m.plants[hg] ? m.plants[hg].i : null);
+  }
+  seedFrame(m, hl) {
+    if (!this.sb) return;
+    const key = m.plants.map(p => p.i + ':' + p.rs + ':' + p.act + ':' + p.base).join('|');
+    if (key !== this._seedKey) { this._seedKey = key; this.sb.set(this.state.an.length ? m.plants : []); }
+    // 电脑上没有重力感应：鼠标在种子栏里的位置当作「倾斜」
+    this.sb.step(); this.sb.draw(hl);
+  }
+  onMove = e => {
+    if (!this.wrap) return;
+    const r = this.wrap.getBoundingClientRect(), s = this.state.scale, X = (e.clientX - r.left) / s, Y = (e.clientY - r.top) / s, m = this.model();
+    let hp = null, hg = null;
+    m.cells.forEach(c => { if (X >= c.x && X <= c.x + c.w && Y >= c.y && Y <= c.y + c.h) { hp = c.k; hg = m.pOf[c.k]; } });
+    if (hp == null && this.sb) { const o = this.sb.off || [0, 0], sx = (X - PACK.x - o[0]) * 2, sy = (Y - PACK.y - o[1]) * 2; if (sx > 0 && sy > 0 && sx < 380 && sy < 380) { const sd = this.sb.hit(sx, sy); if (sd) { hp = sd.i; hg = m.pOf[sd.i]; } } }
+    let hov = null; if (hp == null) { let bd = Infinity; m.plants.forEach((g, gi) => { if (g.hx == null || !MAIN_ACTS.includes(g.act)) return; const dx = (X - (PX + g.hx * PS)) / (g.rx * PS), dy = (Y - (PY + g.hy * PS)) / (g.ry * PS), d = Math.hypot(dx, dy); if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1 && d < bd) { bd = d; hov = gi; } }); hg = hov; }
+    this._hov = hov; if (hp == null && hg == null && this._pin != null && m.plants[this._pin]) hg = this._pin; // クリックで固定した株
+    if (hp !== this.state.hp || hg !== this.state.hg) this.setState({ hp, hg });
+  };
+  onLeave = () => { const hg = this._pin != null ? this._pin : null; if (this.state.hp != null || this.state.hg !== hg) this.setState({ hp: null, hg }); };
+
+  // 植物下方的关键词：天气（来自天空色）＋识别到的物体和场景
+  whatOf(i) {
+    const it = this.state.items[i], m = this._m, g = m && m.plants[m.pOf[i]], A = ACTS[g ? g.act : it && it.act] || ACTS.other;
+    const n = g ? g.U.length : 1, u = m ? m.pUnit[i] : null;
+    return A.name.split('（')[0];
+  }
+  tagOf(i) {
+    const a = this.state.an[i]; if (!a) return '';
+    const obj = a.obj && a.obj.cls !== 'person' ? (OBJ_ZH[a.obj.cls] || a.obj.cls) : null, ct = a.clip;
+    const what = obj || (ct ? ct.scene : null); const parts = [weatherOf(a), what].filter(Boolean);
+    return parts.join(' · ');
+  }
+  tagWords(m) {
+    const st = this.state; if (!st.an.length) return [];
+    const words = [], add = w => { if (w && !words.includes(w)) words.push(w); };
+    const sk = m.keys.flatMap(k => k.raw.slice(0, 2)).map(h => hsl(h2r(h))), sat = sk.reduce((a, x) => a + x[1], 0) / sk.length, warm = sk.filter(x => x[0] < 50 && x[1] > .2).length / sk.length;
+    add(warm > .25 ? '夕方' : sat > .22 ? '晴れ' : 'くもり');
+    m.plants.forEach(p => add((ACTS[p.act] || ACTS.other).short));
+    const R = rng(words.join('').length * 977 + words.length);
+    return words.map((t, k) => ({ t, f: 15 + Math.round(R() * 5), x: Math.round(548 + R() * 150), y: Math.round(420 + (k % 5) * 30 + R() * 12) }));
+  }
+  renderVals() {
+    const st = this.state, m = this.model(), items = st.items, an = st.an;
+    const sv = st.save || { mode: 'none' }, hm = ms => { const d = new Date(ms); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+    const SAVE = { ok: ['✓ 保存しました', '#2f7a3a', sv.at ? `${hm(sv.at)} ・ 記録 ${sv.nRec} 回 ・ 写真 ${sv.nPh} 枚` : ''], saving: ['保存中…', '#8d8a84', 'このブラウザに保存しています'], error: ['× 保存できませんでした', '#ec3013', 'もう一度写真を入れるか、ページを開き直してください'], none: ['まだ記録がありません', '#8d8a84', '写真を入れると自動で保存されます'] }[sv.mode] || ['', '#8d8a84', ''];
+    const cells = (st.pending ? [] : m.cells).map(c => { const fk = st.hp != null ? st.hp : st.hg != null && m.plants[st.hg] ? m.plants[st.hg].i : st.autoK, mine = fk == null || m.pOf[c.k] === m.pOf[fk]; return { x: c.x - 40, y: c.y - 90, w: c.w, h: c.h, bs: c.dw ? `${c.dw}px ${c.dh}px` : 'cover', bp: c.dw ? `${c.ox}px ${c.oy}px` : 'center', bgi: 'url("' + items[c.k].src + '")', label: items[c.k].name + ' · ' + items[c.k].time, op: mine ? 1 : .5, sc: st.pressK === c.k ? .86 : 1, tr: st.pressK === c.k ? '.6s ease-in' : '.2s' }; });
+    const acts = m.legend.map(g => ({ name: (ACTS[g.act] || ACTS.other).name, form: (ACTS[g.act] || ACTS.other).form, n: g.n, c: an.length ? g.c : 'var(--color-neutral-300)' }));
+    const seedBlobs = an.length ? m.plants.map(p => p.cl[0]).slice(0, 6).map((c, i) => ({ x: 86 + (i % 2) * 40, y: 22 + i * 20, r: 64, c })) : [];
+    return {
+      cells, acts, seedBlobs,
+      photoFilter: (this.props.photosBW ?? false) ? 'grayscale(1)' : 'none',
+      scale: st.scale, stageW: Math.floor(1600 * st.scale), stageH: Math.floor(936 * st.scale), wrapRef: this.wrapRef, plantRef: this.plantRef, overRef: this.overRef, tlRef: this.tlRef,
+      tags: this.tagWords(m), packDate: (() => { const r = m.recs[m.sel], d = r ? new Date(r.t0) : null; return d ? d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0') + ' · ' + r.mem.length : '—'; })(),
+      onMove: this.onMove, newRecord: this.newRecord, saveTitle: SAVE[0], saveCol: SAVE[1], saveSub: SAVE[2], newBg: st.pending ? 'var(--color-text)' : 'transparent', newFg: st.pending ? '#f3f2f2' : 'var(--color-text)', recHint: st.pending ? '待機中：選んだ写真・ドロップした写真が新しい記録になります' : '押すと写真を選べます。今の記録に足すときは、写真をページにドロップ', emptyText: st.pending ? '新しい記録：写真を入れてください' : '写真を入れてください', onLeave: this.onLeave, seedRef: this.seedRef, savePlant: this.savePlant, saveLog: this.saveLog, gyro: this.gyro, gyroDisp: window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission && navigator.maxTouchPoints > 0 && !st.gyroOn ? 'block' : 'none', clear: this.clear, save: this.save, hintDisp: items.length && !st.busy ? 'block' : 'none', recogDisp: st.recog ? 'block' : 'none', recogOff: (163.36 * (1 - (st.recog || 0))).toFixed(1), emptyDisp: (items.length && !st.pending) || st.busy ? 'none' : 'flex', progDisp: st.busy ? 'flex' : 'none', progW: Math.round((st.prog || 0) * 100) + '%', progOff: (163.36 * (1 - (st.prog || 0))).toFixed(1), progText: st.progText, noteDisp: !st.busy && st.progText ? 'block' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>
