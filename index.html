@@ -285,7 +285,7 @@ const CLIP_SCENE = [['the sea', '海', 'sea'], ['a river bank', '川辺', 'natur
 const CLIP_WEATHER = [['a clear blue sky', '晴れ'], ['a cloudy overcast sky', 'くもり'], ['a sunset sky', '夕暮れ'], ['a night sky', '夜']];
 let clipP = null;
 // 模型和运行库都放在本地文件夹 app/lib、app/models（不再从网上下载）
-const getClip = () => IOS ? Promise.resolve(null) : clipP || (clipP = import('./lib/transformers/transformers.min.js').then(T => { T.env.allowRemoteModels = true; T.env.allowLocalModels = false; // web 版：CLIP は Hugging Face から読む（147MB は GitHub に置けない） T.env.backends.onnx.wasm.wasmPaths = new URL('lib/transformers/', location.href).href; return T.pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch32', { dtype: 'q8' }); }).catch(e => { console.warn('CLIP', e); return null; }));
+const getClip = () => IOS ? Promise.resolve(null) : clipP || (clipP = import('./lib/transformers/transformers.min.js').then(T => { T.env.allowRemoteModels = true; T.env.allowLocalModels = false; /* web 版：CLIP は Hugging Face から読む（147MB は GitHub に置けない） */ T.env.backends.onnx.wasm.wasmPaths = new URL('lib/transformers/', location.href).href; return T.pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch32', { dtype: 'q8' }); }).catch(e => { console.warn('CLIP', e); return null; }));
 window.getClip = () => getClip();
 // 天气：CLIP 分不清晴和阴，所以先看照片天空的颜色——天空是饱和的蓝就是「晴」；暖色的天空或 CLIP 很确定是黄昏/夜时用那个；其余为「阴」
 // 天气：只看照片天空的颜色（上面 3 色）
