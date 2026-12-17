@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liflora・connect</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;1,300&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+SC:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f3f2f2; font-family: Jost, "Noto Sans JP", "Noto Sans SC", sans-serif; color: #201e1d; user-select: none; }
+  #board { position: fixed; left: 0; top: 0; width: 1600px; height: 936px; transform-origin: 0 0; } /* v4.0.19：fixed = 手機で 1600 幅がページを広げない */
+  #cv { position: absolute; left: 0; top: 0; width: 1600px; height: 936px; cursor: grab; touch-action: none; }
+  #month { position: absolute; left: 60px; bottom: 50px; font: 300 30px Jost, "Noto Sans JP", "Noto Sans SC", sans-serif; }
+  #hint { position: absolute; left: 60px; bottom: 30px; font: 400 12px 'IBM Plex Mono', 'Noto Sans SC', monospace; color: #8d8a84; }
+  #tray { position: absolute; z-index: 5; right: 87.88px; top: 151.86px; width: 190px; display: flex; flex-direction: column; gap: 26.85px; transform: scale(0.7583); transform-origin: top right; } /* v4.0.6：カード 144（中身は 190 のまま） */
+  .card { position: relative; width: 190px; height: 190px; border-radius: 30px; background: #fbfbf9; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 10px 28px rgba(30,30,25,.12); cursor: grab; touch-action: none; transition: opacity .3s; }
+  .card canvas { position: absolute; left: 0; top: 0; width: 190px; height: 190px; pointer-events: none; }
+  .card .lb { position: absolute; left: 18px; top: 15px; font: 500 11px 'IBM Plex Mono', monospace; line-height: 1.35; pointer-events: none; }
+  .card .lb span { color: #8d8a84; }
+  .card.empty { opacity: .35; }
+  .card.dragging { z-index: 50; cursor: grabbing; transition: none; }
+  .card canvas { pointer-events: none; }
+  #btns { position: absolute; left: 65.25px; top: 93px; display: flex; gap: 10px; }
+  .pill { height: 38px; padding: 0 22px; border-radius: 19px; font: 500 14px "IBM Plex Mono", "Noto Sans JP", "Noto Sans SC", monospace; cursor: pointer; border: 1.5px solid #201e1d; background: transparent; color: #201e1d; display: flex; align-items: center; }
+  .pill.dark { background: #201e1d; color: #f3f2f2; border: 0; }
+  #msg { position: absolute; right: 50px; top: 20px; font: 400 14px "Noto Sans JP", "Noto Sans SC"; color: #a0532e; z-index: 60; }
+  /* 植物を選んだとき：その写真の「気配」（空の色・色のかたまり・物体の位置）。合言葉で本物の写真 */
+  /* 植物を選んだとき：その写真と、つながっている植物の写真の「気配」。持ち主の番号で本物の写真 */
+  #kehai { position: absolute; left: 50px; top: 156px; width: 300px; max-height: 590px; overflow-y: auto; display: none; flex-direction: column; gap: 12px; z-index: 30; padding: 4px 6px 20px 4px; scrollbar-width: none; }
+  #kehai::-webkit-scrollbar { display: none; }
+  #kehai.on { display: flex; }
+  #kehai .kcard { display: flex; flex-direction: column; gap: 6px; }
+  #kehai .fr { position: relative; width: 100%; border-radius: 18px; overflow: hidden; background: #fbfbf9; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 22px rgba(30,30,25,.14); cursor: pointer; }
+  #kehai .fr canvas, #kehai .fr img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  #kehai .blob { filter: blur(12px); transform: scale(1.14); }
+  #kehai .fr img { object-fit: cover; opacity: 0; transition: opacity 1.2s; }
+  #kehai .fr img.on { opacity: 1; }
+  #kehai .meta { display: flex; align-items: center; gap: 6px; font: 500 11px 'IBM Plex Mono', 'Noto Sans JP', monospace; }
+  #kehai .main .kcard .meta { font-size: 13px; }
+  #kehai .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  #kehai .tm { color: #8d8a84; margin-left: auto; }
+  #kehai .kw { font: 400 11px 'Noto Sans JP', sans-serif; color: #605d5d; }
+  #kehai .main .kcard .kw { font-size: 13px; }
+  #kehai .ph { align-self: flex-start; font: 600 11px 'Noto Sans JP', sans-serif; padding: 4px 12px; border: 1.5px solid #201e1d; border-radius: 13px; cursor: pointer; background: transparent; }
+  #kehai .sec { display: none; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(32,30,29,.15); } #kehai .sec.on { display: flex; }
+  #kehai .hd { display: flex; align-items: center; gap: 8px; font: 500 12px 'Noto Sans JP', sans-serif; color: #201e1d; margin-top: 6px; }
+  #kehai .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 10px; }
+  #kehai .pass { display: none; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 2; background: rgba(243,242,242,.92); padding: 6px; border-radius: 22px; }
+  #kehai .pass.on { display: flex; }
+  #kehai .pw { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  #kehai .pass input { flex: 1; min-width: 0; height: 36px; border-radius: 18px; border: 1.5px solid #201e1d; background: #fbfbf9; padding: 0 12px; font: 500 14px 'IBM Plex Mono', monospace; letter-spacing: .2em; outline: none; }
+  #kehai .note { font: 400 12px 'Noto Sans JP', sans-serif; color: #a0532e; min-height: 0; }
+  #kehai .shake { animation: shake .35s; } @keyframes shake { 25% { transform: translateX(-6px) } 75% { transform: translateX(6px) } }
+  /* v3.0.5：UI を隠す（左の写真・右の種パック・上のボタン）→ 植物だけを見る */
+  #btns, #kehai, #tray, #msg { transition: opacity .35s; }
+  body.clean #btns, body.clean #kehai, body.clean #tray, body.clean #msg { opacity: 0; pointer-events: none; }
+  #uiToggle { position: absolute; right: 44.75px; bottom: 43px; z-index: 70; background: #f3f2f2; }
+  /* v4.0.19：縦画面 */
+  body.port #btns { left: 32px; top: 93px; }
+  body.port #uiToggle { right: 32px; bottom: auto; top: 93px; }
+  body.port #tray { right: auto; left: 32px; top: 150px; bottom: auto; width: auto; flex-direction: row; gap: 22px; transform-origin: top left; } /* v4.0.21：上に */
+  body.port #kehai { left: 20px; right: 20px; width: auto; top: auto; bottom: 84px; max-height: 50%; }
+  body.port #month { left: 32px; bottom: 36px; font-size: 24px; }
+  body.port #hint { display: none; }
+  /* v4.0.19：横にした小さい画面：押せる大きさに */
+  body.small #btns { transform: scale(1.5); transform-origin: left top; }
+  body.small #uiToggle { transform: scale(1.5); transform-origin: right bottom; }
+  #trayHint { font: 400 12px 'IBM Plex Mono', 'Noto Sans SC', monospace; color: #8d8a84; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div id="skybg" style="position:fixed;inset:0;opacity:0;pointer-events:none;"></div>
+<div id="board">
+  <canvas id="cv" width="3200" height="1872"></canvas>
+  <div id="btns">
+    <input id="file" type="file" accept=".png,.json,image/png,application/json" multiple hidden>
+    <button class="pill" id="sample10">sample</button>
+    <button class="pill" id="sample2">sample2</button>
+    <button class="pill" id="clearAll">クリア</button>
+  </div>
+  <div id="msg"></div>
+  <div id="kehai">
+    <div class="pass"><span class="pw"></span><input id="passIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="パスワード（6 けた）" autocomplete="off"><button class="pill dark" id="passGo">開く</button></div>
+    <div class="note"></div>
+    <div class="main"></div>
+    <div class="sec same"><div class="grid"></div></div>
+    <div class="sec near"><div class="grid"></div></div>
+  </div>
+  <div id="tray"></div>
+  <button class="pill" id="uiToggle" title="H キーでも切り替え">UI非表示</button>
+</div>
+
+<script src="lib/seedcore_lsys1.js"></script>
+<script src="lib/seedpack_png.js?v=2"></script>
+<script src="lib/seedvault.js"></script>
+<!-- connect v4.0.21（2026-12-18）：竖屏时种子包排在上方（按钮下面），地面往下移；气配卡片・月份放到下面 -->
+<!-- connect v4.0.20（2026-12-17）：内容同 connect v4.0.19（generate v4.0.20 = 文字的小修改；connect 跟着版本号） -->
+<!-- connect v4.0.19（2026-12-17）：响应式。竖屏（宽 < 高）= 画板 600 宽、高度 = 窗口的比例（铺满、不滑动）；庭院在中间偏上（相机 F 1080 → 600），种子包在下面排成一行，照片（気配）面板从下面出，「UI非表示」移到右上；手机横放（画板缩到 0.6 倍以下）= 按钮 1.5 倍、种子包 1.35 倍 -->
+<!-- connect v4.0.18（2026-12-17）：内容同 connect v4.0.17（generate v4.0.18 = 上线用；connect 跟着版本号） -->
+<!-- connect v4.0.17（2026-12-17）：提示字（「この種パックはすでに右側にあります（まだ n 粒）」「種パックを補充しました」「読み込めません」等）都不显示（say() 不做事）。其余同 connect v4.0.16 -->
+<!-- connect v4.0.16（2026-12-17）：按钮分开 ——「sample」= packs/sample_v4.seedpack.png（全部 8 种植物的展示・FLORA，同 v4.0.14 以前）；「sample2」= packs/sample_lofra.seedpack.png（朋友 Lofra・合言葉 123456） -->
+<!-- connect v4.0.15（2026-12-17）：「sample」= 两个种子包：packs/sample_v4.seedpack.png（8 种植物的展示・FLORA）＋ packs/sample_lofra.seedpack.png（用户朋友 12/17 的记录：22 张・6 种植物；名字 Lofra・合言葉 123456；照片人脸已高斯模糊、长边 480） -->
+<!-- connect v4.0.14（2026-12-17）：内容同 connect v4.0.13（generate v4.0.14 打开时空白；connect 跟着版本号）。sample 仍是 8 种植物的展示（packs/sample_v4.seedpack.png） -->
+<!-- connect v4.0.13（2026-12-17）：植物 = lib/flora_v5.18：①一个种的「人数」（→ 芒的穗・各属的花茎和分枝数）= 这个种到目前为止记录里最多的人数，只增不减（以前 = 最近一次的人数，芒会从 2 根穗变回 1 根）②芒的穗茎 = 叶丛的颜色（以前 = 照片的蓝茎，和天空一样 → 穗像飘着）、没 ★ 的未开穗 = 稻草色（以前 = 照片主体色，常是蓝天） -->
+<!-- connect v4.0.12（2026-12-16）：植物 = lib/flora_v5.17（苔毛茸茸）。修正：种子里存着的具体活动（sd.sp：散步・跑步・旅行・骑行 等）以前没读 → 每一株都按默认的种长（苔全是散步）；现在每次记录都按种子的具体活动长 -->
+<!-- connect v4.0.11（2026-12-16）：植物 = lib/flora_v5.16（和 generate v4.0.11 同一份）；「sample」= packs/sample_v4.seedpack.png（v4.0.11 的示例记录 8 个属・FLORA / 000000 做的新种子包；旧的 sample_10 = v3 的 10 个活动，留着不用） -->
+<!-- connect v4.0.10（2026-12-16）：种子形状 v4 = lib/flora_v5.15/seeds.js（规范作图；generate v4.0.10 也读同一份）。植物 = flora_v5.15（和 5.12 相同） -->
+<!-- connect v4.0.7（2026-12-16）：「種パックを入れる」ボタンをなくす（種パックは generate の「まく」で入る。ファイルのドロップは今まで通り、input は隠して残す）。「10 種」→「sample」 -->
+<!-- connect v4.0.6（2026-12-16）：版面 = 用户在 Illustrator 里调好的样子：左上按钮行 (65.25, 93)；右边种子包列 = 0.758 倍（卡片 144，右上角在 (1512.1, 151.9)，卡片间 20.4）；UI非表示 = 右 44.75・下 43。种子包缩小后，拖动和撒出的位置按比例换算 -->
+<!-- connect v4.0.4（2026-12-16）：「ユーザー A」「ユーザー B」のサンプルをなくす；右下のボタン =「UI非表示」/「UI表示」；種の植物の色に記録ごとの濃淡（古い記録 = 深い緑 → 新しい = 明るい黄緑、写真の地の色を少し）→ コケは一枚ずつ色が変わり、イチョウの葉は下から上へグラデーション -->
+<!-- connect v4.0.3（2026-12-16）：植物 = generate と同じ lib/flora_v5.12（以前は v5.9 のまま → 海辺の海藻が古い形・水たまりつき）、水たまりなし、★ 一個 = 実一つ。選んだ植物のカード：「写真を見る」ボタンと天気・場面の文字（くもり・林）をなくし、写真を押す → パスワード → 写真 -->
+<!-- connect v4.0.2（2026-12-16）：generate 的「まく」撒进来的种子包出现在右边（由外层调用 readPackFile → addPack，这个文件本身只改了文字）；照片的「番号」改叫「パスワード」，和 generate 的小窗口一致 -->
+<!-- connect v4.0.1（2026-12-16）：Liflora v4 的交流部分（v4.0.1.html 里点右上的 connect，用 iframe 显示，背景铺满窗口）。= garden v3.0.6，去掉自己的版本菜单（版本跟着 Liflora v4）；左上的按钮和左边的照片卡片往下移，让出 v4 左上的种子 icon -->
+<!-- v3.0.6（2026-12-16）：时间轴和 Liflora v3.1.6 统一（lib/daytimeline_v1.js）：单位 = 日期（不再按时刻 13:20），点 = 种子的代表色（color.base），间隔 = 日期间隔（√ 天数＋最小间隔），同一天的点横着排；选中的点上方写日期。「前后 30 分钟」的灰带去掉（连线的规则没变：同种 = 实线，拍摄时刻相近 = 点线） -->
+<!-- v3.0.5（2026-12-14）：名前を Liflora・connect に。「UI を隠す」ボタン（右下、H キーでも）：左の写真・右の種パック・上のボタンを一時的に消して植物を見る -->
+<!-- v3.0.4（2026-12-13）：苔贴着地面画（跟着地面转动・倾斜）；去掉植物下面的圆形影子 -->
+<!-- v3.0.3（2026-12-13）：修好「长出植物后地面消失・クリア 后卡住」（drawPlant 的影子少了 restore）；示例改成两个人（ユーザー A・B） -->
+<!-- v3.0.1（2026-12-13）：植物 = 图鉴 v5 的 8 个属（lib/flora_v5.9 = Liflora v3.0.9 的 v5.8 + 匍匐的种不再被拉高）；种子形状 = 图鉴的种子 -->
+<script src="lib/flora_v5.18/sketch.js"></script>
+<script src="lib/flora_v5.18/genera.js"></script>
+<script src="lib/flora_v5.18/bridge.js"></script>
+<script src="lib/flora_v5.18/seeds.js"></script>
+<script src="lib/daytimeline_v1.js"></script>
+<script>
+// ===== 种子花园 v0.3：透视的地面；种子包先放在旁边，由每个人自己拖到地面上撒 =====
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), DPR = 2; let CW = 1600, CH = 936; // v4.0.19：縦画面では 600 × 窓の比率
+const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+// ---------- 透视相机（有消失点） ----------
+// 地面是边长 1 的正方形，中心在原点；相机在距离 R、仰角 elev 处看着中心
+const cam = { yaw: .5, elev: 32 * Math.PI / 180, R: 1.75, F: 1080, vyaw: 0, zoom: 1 };
+const C0 = { x: 800, y: 500 };
+function proj(u, v, h = 0) {
+  const x = u - .5, y = v - .5, c = Math.cos(cam.yaw), s = Math.sin(cam.yaw), X = x * c - y * s, Z = x * s + y * c, e = cam.elev;
+  const depth = cam.R - h * Math.sin(e) - Z * Math.cos(e), up = h * Math.cos(e) - Z * Math.sin(e), k = cam.F * cam.zoom / depth;
+  return [C0.x + X * k, C0.y - up * k, depth, k];
+}
+// 画面上的点 → 地面上的 (u,v)（撒种子用）
+function unproj(sx, sy) {
+  const e = cam.elev, F = cam.F * cam.zoom, a = (sy - C0.y) / F, Z = a * cam.R / (Math.sin(e) + a * Math.cos(e)), depth = cam.R - Z * Math.cos(e), X = (sx - C0.x) * depth / F;
+  if (depth <= .1) return null;
+  const c = Math.cos(cam.yaw), s = Math.sin(cam.yaw), x = X * c + Z * s, y = -X * s + Z * c;
+  return [x + .5, y + .5];
+}
+
+
+// ===== v3.0.1：种子 → 图鉴 v5 的植物（lib/flora_v5.8）=====
+// 活动 → 属和种：Flora5Bridge.ACT_MAP（和 Liflora v3 一样）。v1 种子包（サンプル A・B）的活动按植物形态最接近的换过去
+const OLD_ACT = { ride: 'move', food: 'cook', nature: 'craft', sea: 'water', climb: 'hike' };
+const actV3 = a => Flora5Bridge.ACT_MAP[a] ? a : (OLD_ACT[a] || 'other');
+const genusOf = a => Flora5Bridge.ACT_MAP[actV3(a)][0];
+// 种子形状 = 图鉴 v5 第 2 页的种子（按属）：种子包卡片里的、落到地上的都一样
+[...new Set([...Object.keys(SEED_SHAPE), ...Object.keys(Flora5Bridge.ACT_MAP), ...Object.keys(OLD_ACT)])].forEach(a => { const f = Flora5Seeds[genusOf(a)]; if (f) SEED_SHAPE[a] = f; });
+// 一颗种子 = 这株植物的第 node 次记录（Liflora v3 的种子包 v2.node）。之前几次记录的颜色不在种子里 → 都用这颗种子的照片色
+// v1 的种子没有 node：按旧的高度 plant.h 换算（h 0.5 → 6 次）
+function plantOfSeed(sd) {
+  const v = sd.v2, n = Math.max(1, Math.min(12, v ? (v.node || 1) : Math.round(2 + (sd.plant.h || .5) * 8))), bloom = v ? (v.highlights || 0) > 0 : true;
+  const f = v ? { peopleMax: v.people || 1, newCount: v.newScenes || 0, durationMin: v.durationMin || 60 } : {};
+  const U = Array.from({ length: n }, (_, k) => ({ rs: k ? (sd.plant.seed ^ Math.imul(k, 0x9e3779b1)) >>> 0 : sd.plant.seed >>> 0, age: n - k, branchK: (v && v.branchK) || 1, bloom: k === n - 1 && bloom, f, sp: sd.sp || null })); // v4.0.12：具体活动 = 种
+  return { act: actV3(sd.act), fade: 0, U };
+}
+// v4.0.4：記録 k（全 n 回）ごとの葉の色 = 古い記録ほど深い緑、新しいほど明るい黄緑（写真の地の色を少し混ぜる）。1 回分に 2 色 → コケは一枚ずつ、イチョウ等は下から上へグラデーション
+const shadeOf = (lf, base, k, n) => { const dk = mix(lf, '#26422a', .58), lt = mix(lf, '#f2e272', .68); if (n <= 4) return [mix(dk, lt, k / n), mix(mix(dk, lt, (k + 1) / n), base || lf, .2)]; const k0 = Math.max(0, n - 8), t = Math.max(0, (k - k0) / Math.max(1, n - 1 - k0)); return [mix(mix(dk, lt, t), base || lf, k % 2 ? .18 : 0)]; }; // 深い緑 → 黄緑。4 回までは 1 回 2 色。それ以上は 1 回 1 色で、植物が使う最後の 8 回に深い緑〜黄緑の全部を割り当てる
+const palOfSeed = (sd, k = 0, n = 1) => { const fl = (sd.color.flower || []).filter(Boolean), lf = sd.color.leaf || '#7fa05a'; return { seq: shadeOf(lf, sd.color.base, k, n), hi: fl.length ? fl : [lf], star: fl, flower: fl, leaf: lf, stem: sd.color.stem || '#6b8fd8' }; }; // v4.0.3：flora_v5.12 の色の渡し方（葉 = seq、花・実 = star / hi）
+// 画成一张立着的图（精灵）：宽 480、高 560，根在 (240, 470)；1 世界单位 = 1.9 px（Liflora v3 庭院的比例尺：竹・银杏高，苔・海藻低）；稍微俯视 18°
+const SPR = { W: 480, H: 560, BX: 240, BY: 470, PX: 1.9, E: 18 * Math.PI / 180 };
+const FLAT_GENUS = { Hypnum: 1 }; // v3.0.4：贴着地面画的属
+const GARDEN_K = { Hormosira: 2 }; // 庭里离得远：海藻（高 30）只有约 30 px、几乎看不见 → 放大 2 倍（其他属照 Liflora 的比例尺）
+function plantFromSeedV5(sd) {
+  const P0 = plantOfSeed(sd), g = Flora5Bridge.gardenForLiflora([P0], (pi, k) => palOfSeed(sd, k, P0.U.length), { posScale: 1, sizeScale: 1, style: 'v2', groundCover: false, pond: false }); // v4.0.3：generate と同じく水たまりなし
+  const sp = g.sprites[0], PX = SPR.PX * (GARDEN_K[sp.genus] || 1), yaw = rng(sd.plant.seed ^ 0x51ed)() * Math.PI * 2, cy = Math.cos(yaw), sy = Math.sin(yaw), ce = Math.cos(SPR.E), se = Math.sin(SPR.E), D0 = 1000;
+  if (FLAT_GENUS[sp.genus]) return { flat: true, sp, yaw, genus: sp.genus }; // v3.0.4：苔 = 贴地的一片 → 不做立着的精灵，每帧用花园的透视相机画（drawFlat）
+  const proj = q => { const x = q[0] * cy - q[2] * sy, z = q[0] * sy + q[2] * cy; return [SPR.BX + x * PX, SPR.BY - (q[1] * ce - z * se) * PX, D0 - z * ce - q[1] * se]; };
+  const cv = document.createElement('canvas'); cv.width = SPR.W * 2; cv.height = SPR.H * 2; const x = cv.getContext('2d'); x.scale(2, 2);
+  Flora5Bridge.draw(x, sp, proj, D0 * PX, 1, 'seed', null);
+  let top = SPR.BY, x0 = SPR.BX, x1 = SPR.BX; sp.items.forEach(o => (o.pts || [o.p]).forEach(q => { const p = proj(q); if (p[1] < top) top = p[1]; if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; }));
+  return { cv, W: SPR.W, H: SPR.H, baseX: SPR.BX, baseY: SPR.BY, topY: Math.max(2, top), x0, x1, genus: sp.genus };
+}
+
+// ---------- 状态 ----------
+// 每个人一种笔触颜色（按来到花园的先后分配）
+const OWNER_COLS = ['#d9734e', '#4f86c6', '#d6a833', '#7a9e5a', '#a8679e', '#3f9c96', '#c45b6b', '#7d6fb8'];
+const owners = new Map(); // owner id → 颜色
+const ownerOf = pack => (pack.owner && pack.owner.id) || ('pack-' + pack.id);
+// 種パックに持ち主の色があればそれを使う（同じ色の人がもういれば、空いている色に）
+const ownerCol = (oid, want) => { if (!owners.has(oid)) { const used = [...owners.values()]; owners.set(oid, want && !used.includes(want) ? want : OWNER_COLS.find(c => !used.includes(c)) || OWNER_COLS[owners.size % OWNER_COLS.length]); } return owners.get(oid); };
+const packs = [];   // { pack, left: 还没撒的种子, el }
+const items = [];   // 撒到地上的种子
+let TRAY_K = 0.7583; // v4.0.6：右の種パック列の縮尺（#tray の transform と同じ）
+
+function fit() { // v4.0.19：縦 = 600 幅（高さは窓に合わせる）、横 = 1600×936
+  const P = innerWidth < innerHeight, b = document.getElementById('board'), W = P ? 600 : 1600, s = P ? innerWidth / 600 : Math.min(innerWidth / 1600, innerHeight / 936), H = P ? Math.round(innerHeight / s) : 936;
+  if (W !== CW || H !== CH) { CW = W; CH = H; b.style.width = W + 'px'; b.style.height = H + 'px'; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cv.width = W * DPR; cv.height = H * DPR; C0.x = W / 2; C0.y = P ? Math.round(300 + (H - 300) * .42) : 500; /* v4.0.21：種パックの下 */ cam.F = P ? 600 : 1080; }
+  const small = !P && s < .6; TRAY_K = small ? 0.7583 * 1.35 : 0.7583; document.getElementById('tray').style.transform = `scale(${TRAY_K})`;
+  document.body.classList.toggle('port', P); document.body.classList.toggle('small', small);
+  b.style.transform = P ? `scale(${s})` : `translate(${(innerWidth - 1600 * s) / 2}px, ${(innerHeight - 936 * s) / 2}px) scale(${s})`; }
+addEventListener('resize', fit); fit();
+const boardScale = () => document.getElementById('board').getBoundingClientRect().width / CW;
+const toBoard = (cx, cy) => { const r = document.getElementById('board').getBoundingClientRect(), k = r.width / CW; return [(cx - r.left) / k, (cy - r.top) / k]; };
+function say(t) { return; /* v4.0.17：提示字不要 */ const m = document.getElementById('msg'); m.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => m.textContent = '', 2600); }
+
+// ---------- 种子包放到旁边待机 ----------
+function addPack(pack) {
+  if (!pack || pack.format !== 'seedpack') return say('種パックのファイルではありません');
+  if (pack.lsys !== 1) return say('この種パックの描画バージョン（lsys ' + pack.lsys + '）には対応していません');
+  const same = packs.find(p => p.pack.id === pack.id);
+  if (same) { // 同一个种子包：撒完了就重新装满；还没撒完就提示
+    if (same.left.length) return say('この種パックはすでに右側にあります（まだ ' + same.left.length + ' 粒）');
+    same.left = pack.seeds.slice(); same.bySeed = new Map(same.left.map(sd => [sd.plant.seed + '|' + sd.act, sd]));
+    same.sb.set(same.left.map(sd => ({ i: sd.id, rs: sd.plant.seed, act: sd.act, base: sd.color.base || '#9aa090', cl: sd.color.flower }))); drawCard(same); return say('種パックを補充しました');
+  }
+  const P = { pack, left: pack.seeds.slice(), oid: ownerOf(pack) }; P.col = ownerCol(P.oid, pack.owner && pack.owner.color);
+  const el = document.createElement('div'); el.className = 'card';
+  el.innerHTML = `<canvas width="380" height="380"></canvas><i style="position:absolute;right:18px;top:17px;width:10px;height:10px;border-radius:50%;background:${P.col}"></i><div class="lb">${(pack.owner && pack.owner.name) ? pack.owner.name.replace(/[<>&]/g, '') : 'seed pack'}<br><span>${pack.day ? pack.day.replace(/-/g, '.') : ''} · <b class="n">${pack.seeds.length}</b></span></div>`;
+  P.el = el; packs.push(P); document.getElementById('tray').appendChild(el); drawCard(P); bindCard(P);
+}
+// 卡片里：用种子生成器的重力效果（SeedBox：0.2g 浮力、碰撞、惯性），种子在包里晃
+function drawCard(P) { P.el.querySelector('.n').textContent = P.left.length; P.el.classList.toggle('empty', !P.left.length); }
+function bindCard(P) {
+  const el = P.el, cvs = el.querySelector('canvas'), sb = new SeedBox(cvs); P.sb = sb;
+  const toPlant = sd => ({ i: sd.id, rs: sd.plant.seed, act: sd.act, base: sd.color.base || '#9aa090', cl: sd.color.flower });
+  P.bySeed = new Map(P.left.map(sd => [sd.plant.seed + '|' + sd.act, sd]));
+  sb.set(P.left.map(toPlant));
+  sb.onMove = (off, rot) => { el.style.transform = `translate(${off[0]}px, ${off[1]}px) rotate(${rot}rad)`; };
+  let drag = null;
+  el.addEventListener('pointerdown', e => { if (!P.left.length) return; try { el.setPointerCapture(e.pointerId); } catch (err) {} drag = { x: e.clientX, y: e.clientY, o: sb.off.slice() }; sb.cardDrag = drag; el.classList.add('dragging'); });
+  el.addEventListener('pointermove', e => { if (!drag) return; const k = boardScale(); sb.off = [drag.o[0] + (e.clientX - drag.x) / (k * TRAY_K), drag.o[1] + (e.clientY - drag.y) / (k * TRAY_K)]; });
+  const up = () => { if (!drag) return; drag = null; sb.cardDrag = null; el.classList.remove('dragging'); };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  P.tick = now => {
+    // 包的中心在不在地面上方
+    const r = el.getBoundingClientRect(), [bx, by] = toBoard(r.left + r.width / 2, r.top + r.height / 2), g = unproj(bx, by + 140) || [-1, -1];
+    const over = drag && g[0] > -.05 && g[0] < 1.05 && g[1] > -.05 && g[1] < 1.05;
+    // 在地面上方停留时慢慢倾斜（最多约 115°），移开就回正；回正由 SeedBox 的弹簧负责
+    if (drag) sb.rot += ((over ? -2 : 0) - sb.rot) * (over ? .012 : .12); // 倾斜得慢一点，让人能控制撒多少
+    sb.step(); sb.draw(null);
+    // 左边开口：种子滑到左边、而且重力朝左时，就从包里掉出去
+    const gx = -Math.sin(-sb.rot); // 包坐标里重力的横向分量（负＝朝左）
+    if (!over || gx > -.35 || now - (P.lastOut || 0) < 170) return;
+    const sd0 = sb.seeds.filter(x => x.x < x.r * 1.6).sort((a, b) => a.x - b.x)[0]; if (!sd0) return;
+    P.lastOut = now; sb.seeds.splice(sb.seeds.indexOf(sd0), 1);
+    const sd = P.bySeed.get(sd0.key); P.left.splice(P.left.indexOf(sd), 1); drawCard(P);
+    // 掉出去的位置（包的左边）换算到画面坐标
+    const lx = sd0.x / 2 - 95, ly = sd0.y / 2 - 95, c = Math.cos(sb.rot), s = Math.sin(sb.rot), hx = (r.left + r.width / 2), hy = (r.top + r.height / 2), k = boardScale();
+    const [ex, ey] = toBoard(hx + (lx * c - ly * s) * k * TRAY_K, hy + (lx * s + ly * c) * k * TRAY_K);
+    const tgt = unproj(ex, ey + 90 + Math.random() * 60) || [.5, .5];
+    sow(sd, Math.min(.97, Math.max(.03, tgt[0])), Math.min(.97, Math.max(.03, tgt[1])), ex, ey, now, sd0.vx / 2, sd0.vy / 2); items[items.length - 1].pk = P.pack.id; items[items.length - 1].oid = P.oid; items[items.length - 1].ocol = P.col;
+  };
+}
+function sow(sd, u, v, sx, sy, now, vx = 0, vy = 0) {
+  const R = rng(sd.plant.seed), spr = plantFromSeedV5(sd); // v3.0.1
+  const strokes = []; for (let q = 0; q < 26; q++) { const a = R() * Math.PI * 2, d = Math.sqrt(R()) * .085, uu = u + Math.cos(a) * d, vv = v + Math.sin(a) * d; if (uu < .02 || uu > .98 || vv < .02 || vv > .98) continue; strokes.push([uu, vv, R() * Math.PI, .012 + R() * .018, 'OWNER']); }
+  const p = proj(u, v);
+  items.push({ sd, u, v, spr, strokes, sx, sy, dx: sx - p[0], fall: Math.max(0, p[1] - sy), vy: -vy, landed: 0, grow: 0, scale: .55 + R() * .15, sway: R() * 6, rot: (R() - .5) * .6, t0: now });
+}
+
+// ---------- 文件 ----------
+async function loadFiles(files) { for (const f of files) { try { addPack(await readPackFile(f)); } catch (e) { say(f.name + ' を読み込めません'); } } }
+document.getElementById('file').addEventListener('change', e => { loadFiles(e.target.files); e.target.value = ''; });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); loadFiles(e.dataTransfer.files); });
+const loadUrl = u => fetch(u, { cache: 'no-store' }).then(r => r.blob()).then(readPackFile).then(addPack);
+// v3.0.2（12/13）：サンプル A・B（旧い v1 の種パック）は入れると不具合が出るので外した（ファイルも削除）
+document.getElementById('sample10').onclick = () => loadUrl('packs/sample_v4.seedpack.png'); // v4.0.16：sample = 8 種の展示だけ（v4.0.15 は Lofra もいっしょだった） // v4.0.11：新 sample
+document.getElementById('sample2').onclick = () => loadUrl('packs/sample_lofra.seedpack.png'); // v4.0.16：sample2 = 友だち Lofra（123456） // v3.0.1：10 个活动各一颗（Liflora v3 全活動デモ最后一次记录，3/28 的照片色）
+// v3.0.3：两个人的示例（同一天 12/13）。A：7 个活动 → 6 种植物；B：6 个活动 → 5 种植物；共同的活动 4 个（登山・滑雪・做饭・读书）；合起来 8 种植物全有。没有真照片（只有气配）
+// v3.0.3：クリア = 地面上的植物、右边的种子包、选中状态、气配、天空色都回到初始
+document.getElementById('clearAll').onclick = () => {
+  items.length = 0; sel = null; owners.clear(); packs.forEach(P => P.el.remove()); packs.length = 0;
+  khSel = null; khPack = null; clearTimeout(khTimer); kh.classList.remove('on'); kh.querySelector('.main').innerHTML = ''; kh.querySelectorAll('.sec').forEach(x => x.classList.remove('on'));
+  sky.a = 0; sky.cols = null; const sb = document.getElementById('skybg'); sb.style.opacity = 0; sb.style.background = ''; delete sb.dataset.g;
+  rot = null; cam.vyaw = 0; cv.style.cursor = 'grab';
+};
+
+// ---------- 画面 ----------
+function ground(c) {
+  const P = [proj(0, 0), proj(1, 0), proj(1, 1), proj(0, 1)];
+  c.save(); c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath();
+  c.fillStyle = '#ffffff'; c.fill(); // 白色底板，和背景（天空色）分开 c.strokeStyle = 'rgba(32,30,29,.55)'; c.lineWidth = 1; c.stroke();
+  c.strokeStyle = 'rgba(32,30,29,.3)';
+  for (let i = 0; i < 4; i++) { const a = P[i], b = P[(i + 1) % 4], dx = b[0] - a[0], dy = b[1] - a[1]; c.beginPath(); c.moveTo(b[0], b[1]); c.lineTo(b[0] + dx * .03, b[1] + dy * .03); c.stroke(); }
+  c.restore();
+}
+function drawSeed(c, it, x, y) {
+  const sd = it.sd, R = rng(sd.plant.seed ^ 0x9e3779b9), r = (14 + R() * 6) * cam.zoom;
+  c.save(); c.translate(x, y); c.rotate(it.rot); c.fillStyle = sd.color.base || '#9aa090';
+  c.beginPath(); (SEED_SHAPE[sd.act] || SEED_SHAPE.other)(c, r, rng(sd.plant.seed)); c.fill(); c.restore();
+}
+const dimOf = it => sel && sel.oid !== it.oid && !sameOf(sel).includes(it) && !nearOf(sel).includes(it) ? .28 : 1; // 点选时：同一个人的植物保持清楚，其他人的淡下去
+// v3.0.4：苔直接画在地面上（植物自己的 3D 坐标 → 地面的 (u, v, 高)，再用花园的相机投影），跟着地面转动和倾斜
+function drawFlat(c, it, p) {
+  const S = it.spr, g = it.grow, K = SPR.PX * it.scale * (.55 + .45 * g) * cam.R / cam.F, cy = Math.cos(S.yaw), sy = Math.sin(S.yaw); // 1 世界单位 = 精灵里同样的大小
+  const pr = q => { const x = q[0] * cy - q[2] * sy, z = q[0] * sy + q[2] * cy; return proj(it.u + x * K, it.v + z * K, q[1] * K); };
+  const key = cam.yaw.toFixed(4) + ',' + cam.elev.toFixed(4) + ',' + cam.zoom.toFixed(4) + ',' + g.toFixed(3); // 相机不动、长好了就用上次投影的结果
+  Flora5Bridge.draw(c, S.sp, pr, K * cam.F * cam.zoom, Math.min(1, g * 1.6) * dimOf(it), key, null);
+  if (S.sp._key !== key) { it.box = null; return; } // 还太淡（刚发芽）时 draw 不投影
+  if (S.bk !== key) { S.bk = key; let x0 = p[0], x1 = p[0], y0 = p[1], y1 = p[1]; for (const L of S.sp._list) (Array.isArray(L.q[0]) ? L.q : [L.q]).forEach(v => { if (v[0] < x0) x0 = v[0]; if (v[0] > x1) x1 = v[0]; if (v[1] < y0) y0 = v[1]; if (v[1] > y1) y1 = v[1]; }); S.bb = [x0, y0, x1, y1]; }
+  const [x0, y0, x1, y1] = S.bb; it.box = [x0 - 4, y0 - 4, x1 - x0 + 8, y1 - y0 + 8]; it.head = [p[0], Math.min(p[1] - 6, (y0 + p[1]) / 2)];
+}
+function drawPlant(c, it, p, now) {
+  if (it.spr.flat) return drawFlat(c, it, p);
+  const dimA = dimOf(it);
+  const g = it.grow, k = p[3] / (cam.F / cam.R), s = it.scale * (.55 + .45 * g) * k, sp = it.spr, vy = s * Math.cos(cam.elev) / Math.cos(32 * Math.PI / 180);
+  const w = sp.W * s, up = sp.baseY * vy, dn = (sp.H - sp.baseY) * vy, ht = (sp.baseY - sp.topY) * vy; // v3.0.1：精灵 480×560，根在 (240, 470)
+  const sway = Math.sin(now / 1000 * .6 + it.sway) * .02 * g;
+  // v3.0.4：不画圆形的影子（用户：不要）
+  c.save(); c.translate(p[0], p[1]); c.rotate(sway);
+  c.beginPath(); c.rect(-w / 2 - 20, -up * g - 10, w + 40, up * g + dn + 10); c.clip(); // 从地面往上长出来
+  c.globalAlpha = Math.min(1, g * 1.6) * dimA;
+  c.drawImage(sp.cv, -sp.baseX * s, -up, w, sp.H * vy);
+  c.restore();
+  const bx0 = (sp.x0 - sp.baseX) * s, bx1 = (sp.x1 - sp.baseX) * s;
+  it.box = [p[0] + Math.min(bx0, -10), p[1] - ht * g - 4, Math.max(20, bx1 - bx0), ht * g + 10]; it.head = [p[0], p[1] - ht * .8 * g];
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!rot) { cam.yaw += cam.vyaw; cam.vyaw *= .94; }
+  packs.forEach(P => P.tick && P.tick(now));
+  if (ctx.reset) ctx.reset(); else { ctx.globalAlpha = 1; ctx.clearRect(0, 0, cv.width, cv.height); } // v3.0.3：每帧从干净的状态开始
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, CW, CH);
+  // 点到的植物：页面背景慢慢变成那张照片的天空色（5 色，从上到下）
+  sky.a += ((sel && sel.sd.sky ? 1 : 0) - sky.a) * .06;
+  if (sel && sel.sd.sky) sky.cols = sel.sd.sky.map((c, j) => mix(tone(c, .85, .55, .82), '#f3f2f2', .3 + j * .06));
+  const sb = document.getElementById('skybg'); sb.style.opacity = sky.a.toFixed(3); if (sky.cols) { const css = 'linear-gradient(180deg,' + sky.cols.map((c, j) => c + ' ' + (j * 22) + '%').join(',') + ',#f3f2f2 100%)'; if (sb.dataset.g !== css) { sb.style.background = css; sb.dataset.g = css; } } // 天空铺满整个窗口
+  ground(ctx);
+  // 地面上的彩铅笔触
+  ctx.save(); ctx.lineCap = 'round';
+  for (const it of items) { if (!it.grow) continue; for (const [su, sv, a, l, col] of it.strokes) { const d = l / 2 * it.grow, p0 = proj(su - Math.cos(a) * d, sv - Math.sin(a) * d), p1 = proj(su + Math.cos(a) * d, sv + Math.sin(a) * d); ctx.globalAlpha = .6 * it.grow * (sel && sel.oid !== it.oid ? .25 : 1); ctx.strokeStyle = col === 'OWNER' ? (it.ocol || '#9aa090') : col; ctx.lineWidth = 1.6 * p0[3] / (cam.F / cam.R); ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke(); } }
+  ctx.restore();
+  // 种子落下 → 停稳 → 发芽 → 长成；远的先画
+  const list = items.map(it => {
+    const p = proj(it.u, it.v);
+    if (!it.landed) { it.vy += .55; it.fall -= it.vy; it.rot += .03; it.dx *= .9; if (it.fall <= 0) { it.fall = 0; if (Math.abs(it.vy) > 3) it.vy = -it.vy * .3; else { it.landed = now; it.vy = 0; } } }
+    else it.grow = ease(Math.min(1, (now - it.landed - 500) / 2600));
+    return { it, p };
+  }).sort((a, b) => b.p[2] - a.p[2]);
+  for (const { it, p } of list) {
+    if (it.grow > 0) drawPlant(ctx, it, p, now);
+    if (it.grow < .6) { ctx.save(); ctx.globalAlpha = 1 - it.grow / .6; drawSeed(ctx, it, p[0] + it.dx * 1, p[1] - it.fall); ctx.restore(); }
+  }
+  links(ctx, now); timeline(ctx);
+  if (sel !== khSel) showKehai(sel);
+}
+// ---------- 方案 5：时间的重合 ----------
+// 点一株植物 → 天空变成它那张照片的天空；别人（其他种子包）在前后 30 分钟内拍下的植物，和它之间连起一条细线；下方时间轴标出拍摄时刻
+let sel = null; const sky = { a: 0, cols: null }, NEAR = 30;
+const minOf = sd => { const m = /T(\d\d):(\d\d)/.exec(sd.t || ''); return m ? +m[1] * 60 + +m[2] : null; };
+// 同一种植物（同一种活动）的别人的植物
+const sameOf = it => items.filter(o => o !== it && o.oid !== it.oid && o.grow > .9 && o.sd.act === it.sd.act);
+const nearOf = it => items.filter(o => o !== it && o.oid !== it.oid && o.grow > .9 && minOf(o.sd) != null && Math.abs(minOf(o.sd) - minOf(it.sd)) <= NEAR);
+// 两种线：同一种植物＝实线（从地面根部之间连），拍摄时间相近＝流动的点线（从花头之间连）
+function links(c, now) {
+  if (!sel || !sel.head) return;
+  const t = (now / 1000) % 100, root = it => proj(it.u, it.v);
+  sameOf(sel).forEach(o => {
+    const a = root(sel), b = root(o), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 + 18;
+    c.save(); c.globalAlpha = .85; const lg = c.createLinearGradient(a[0], a[1], b[0], b[1]); lg.addColorStop(0, sel.ocol || '#201e1d'); lg.addColorStop(1, o.ocol || '#201e1d');
+    c.strokeStyle = lg; c.lineWidth = 1.6; c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(mx, my, b[0], b[1]); c.stroke();
+    c.beginPath(); c.arc(b[0], b[1], 4.5, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = o.ocol || '#201e1d'; c.lineWidth = 1.6; c.stroke(); c.restore();
+  });
+  nearOf(sel).forEach(o => {
+    if (!o.head) return; const [x0, y0] = sel.head, [x1, y1] = o.head, mx = (x0 + x1) / 2, my = Math.min(y0, y1) - 60 - Math.abs(x1 - x0) * .15;
+    c.save(); c.globalAlpha = .9; const lg = c.createLinearGradient(x0, y0, x1, y1); lg.addColorStop(0, sel.ocol || '#201e1d'); lg.addColorStop(1, o.ocol || '#201e1d'); c.strokeStyle = lg; c.lineWidth = 1.6; c.setLineDash([2, 5]); c.lineDashOffset = -t * 20;
+    c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(mx, my, x1, y1); c.stroke(); c.setLineDash([]);
+    c.beginPath(); c.arc(x1, y1, 4, 0, Math.PI * 2); c.fillStyle = o.ocol || '#201e1d'; c.fill(); c.restore();
+  });
+  const r0 = root(sel); c.save(); c.beginPath(); c.arc(r0[0], r0[1], 5, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = sel.ocol || '#201e1d'; c.lineWidth = 2; c.stroke();
+  c.beginPath(); c.arc(sel.head[0], sel.head[1], 6, 0, Math.PI * 2); c.stroke(); c.restore();
+}
+// v3.0.6：時間軸 = Liflora と同じ（lib/daytimeline_v1.js）。単位は日付（sd.t の日付の部分）、点 = 種の代表色、間隔 = 日付の間隔、同じ日は横に並ぶ
+const dayOf = sd => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(sd.t || ''); return m ? Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5) : null; };
+function timeline(c) {
+  if (!window.DayTimeline) return;
+  const its = items.filter(it => it.grow > .2 && dayOf(it.sd) != null).sort((a, b) => (a.sd.t < b.sd.t ? -1 : a.sd.t > b.sd.t ? 1 : 0)); if (!its.length) return;
+  const DT = DayTimeline, X0 = 560, X1 = 1040, Y = 880, near = sel ? nearOf(sel) : [];
+  const dots = its.map(it => ({ it, day: dayOf(it.sd) })), k = DT.layout(dots, X0, X1).k;
+  dots.forEach(q => { const on = q.it === sel, nr = near.includes(q.it); q.col = q.it.sd.color.base || '#9aa090'; q.alpha = sel && !on && !nr ? .35 : 1; q.r = (on ? 6 : nr ? 4.5 : 3.5) * k; q.ring = on || nr ? (q.it.ocol || '#201e1d') : null; });
+  const ds = dots.map(q => q.day), d0 = Math.min(...ds), d1 = Math.max(...ds), yr = new Date(d0 * 864e5).getUTCFullYear() !== new Date(d1 * 864e5).getUTCFullYear(), s = sel && dots.find(q => q.it === sel);
+  DT.draw(c, dots, { X0, X1, Y, label: s ? { x: s.x, text: DT.label(s.day, yr) } : null, ends: s || d1 === d0 ? null : [DT.label(d0, yr), DT.label(d1, yr)] });
+}
+// ---------- 気配と写真 ----------
+const KW = { '晴': '晴れ', '阴': 'くもり', '黄昏': '夕暮れ', '池塘': '池', '自行车': '自転車', '野餐': 'ピクニック', '街道': '街', '河边': '川辺', '鸟': '鳥', '树林': '林', '公园': '公園', '食物': '食べ物', '动物': '動物' };
+const OBJ_JA = { bicycle: '自転車', bird: '鳥', person: '人', pizza: 'ピザ', cup: 'カップ', bowl: 'お椀', 'dining table': 'テーブル', dog: '犬', cat: '猫', motorcycle: 'バイク', bottle: 'ボトル', cake: 'ケーキ', sandwich: 'サンドイッチ' };
+// v3.0.5：UI を隠す／表示する
+const uiBtn = document.getElementById('uiToggle'), setClean = on => { document.body.classList.toggle('clean', on); uiBtn.textContent = on ? 'UI表示' : 'UI非表示'; };
+uiBtn.onclick = e => { e.stopPropagation(); setClean(!document.body.classList.contains('clean')); };
+addEventListener('keydown', e => { if ((e.key === 'h' || e.key === 'H') && !/INPUT|TEXTAREA/.test((e.target.tagName || ''))) setClean(!document.body.classList.contains('clean')); });
+const kh = document.getElementById('kehai'); let khSel = null, khPack = null, khTimer = null;
+function packOf(it) { const P = packs.find(p => p.pack.id === it.pk); return P && P.pack; }
+// 写真の「気配」を描いたカードを 1 枚つくる
+function makeCard(it, big) {
+  const sd = it.sd, pk = packOf(it) || {}, fr = sd.frame || { aspect: 1.333 }, W = big ? 280 : 135, H = Math.round(Math.max(W * .62, Math.min(W * 1.3, W / fr.aspect)));
+  const el = document.createElement('div'); el.className = 'kcard'; el._it = it;
+  el.innerHTML = `<div class="fr" style="height:${H}px"><canvas class="blob" width="260" height="260"></canvas><canvas class="line" width="260" height="260"></canvas><img alt=""></div><div class="meta"><i class="dot"></i><span class="who"></span><span class="tm"></span></div>`;
+  const b = el.querySelector('.blob').getContext('2d'), l = el.querySelector('.line').getContext('2d'), S = 260;
+  const sky = sd.sky || ['#cfd8e2', '#d8dfe7', '#e2e7ec', '#ebeef1', '#f1f2f3'], g = b.createLinearGradient(0, 0, 0, S * .55);
+  sky.forEach((c, i) => g.addColorStop(i / (sky.length - 1), c)); b.fillStyle = g; b.fillRect(0, 0, S, S * .6);
+  const cols = [sd.color.base, sd.color.leaf, sd.color.stem, ...(sd.color.flower || [])].filter(Boolean), R = rng(sd.plant.seed);
+  b.fillStyle = sd.color.base || '#a9a59a'; b.fillRect(0, S * .5, S, S * .5);
+  for (let i = 0; i < 14; i++) { b.fillStyle = cols[i % cols.length]; b.globalAlpha = .75; b.beginPath(); b.ellipse(R() * S, S * (.5 + R() * .5), 20 + R() * 45, 12 + R() * 25, 0, 0, Math.PI * 2); b.fill(); }
+  b.globalAlpha = 1;
+  if (fr.obj) { const [x, y, w, h] = fr.obj; l.strokeStyle = it.ocol || '#201e1d'; l.lineWidth = big ? 2.5 : 3; l.setLineDash([6, 6]); l.strokeRect(x * S, y * S, w * S, h * S); }
+  el.querySelector('.dot').style.background = it.ocol || '#999'; el.querySelector('.who').textContent = (pk.owner && pk.owner.name) || 'seed pack';
+  const m = /T(\d\d:\d\d)/.exec(sd.t || ''); el.querySelector('.tm').textContent = m ? m[1] : '';
+  const hasPh = !!(pk.vault && pk.vault.photos[sd.id]), fr0 = el.querySelector('.fr'); // v4.0.3：「写真を見る」ボタンはなし。大きいカードの写真を押す → パスワード → 写真
+  if (big && hasPh) fr0.style.cursor = 'pointer';
+  fr0.onclick = () => { if (big && hasPh) askPass(pk, it.ocol); else sel = it; }; // 小さいカードを押すと、その植物を選ぶ
+  return el;
+}
+function showKehai(it) {
+  khSel = it; clearTimeout(khTimer); kh.querySelector('.pass').classList.remove('on'); kh.querySelector('.note').textContent = '';
+  if (!it) { kh.classList.remove('on'); return; }
+  const main = kh.querySelector('.main'); main.innerHTML = ''; main.appendChild(makeCard(it, true));
+  const same = sameOf(it), near = nearOf(it).filter(o => !same.includes(o));
+  [['.same', same], ['.near', near]].forEach(([c, list]) => { const sec = kh.querySelector(c), grid = sec.querySelector('.grid'); grid.innerHTML = ''; list.forEach(o => grid.appendChild(makeCard(o, false))); sec.classList.toggle('on', list.length > 0); });
+  kh.classList.add('on'); kh.scrollTop = 0;
+}
+function askPass(pk, col) { khPack = pk; const ps = kh.querySelector('.pass'); ps.classList.add('on'); ps.querySelector('.pw').style.background = col || '#999'; kh.querySelector('.note').textContent = ((pk.owner && pk.owner.name) || 'seed pack') + ' のパスワード'; const i = document.getElementById('passIn'); i.value = ''; i.focus(); kh.scrollTop = 0; }
+// 番号が合えば、表示中のカードのうち、その種パックの写真を全部開く（20 秒後に気配へもどる）
+async function tryOpen() {
+  const pk = khPack, inp = document.getElementById('passIn'), note = kh.querySelector('.note'); if (!pk) return;
+  const key = await vaultKey(pk, inp.value);
+  if (!key) { note.textContent = 'パスワードが違います'; inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); return; }
+  inp.value = ''; kh.querySelector('.pass').classList.remove('on'); note.textContent = '';
+  const urls = [];
+  for (const card of kh.querySelectorAll('.kcard')) { const it = card._it; if (packOf(it) !== pk) continue; const url = await vaultPhoto(pk, key, it.sd.id); if (!url) continue; urls.push(url); const img = card.querySelector('img'); img.src = url; img.onload = () => img.classList.add('on'); }
+  clearTimeout(khTimer); khTimer = setTimeout(() => { kh.querySelectorAll('.fr img').forEach(im => im.classList.remove('on')); setTimeout(() => urls.forEach(u => URL.revokeObjectURL(u)), 1300); }, 20000);
+}
+document.getElementById('passGo').onclick = tryOpen;
+document.getElementById('passIn').addEventListener('keydown', e => { if (e.key === 'Enter') tryOpen(); });
+function pick(bx, by) {
+  const hit = items.filter(it => it.box && it.grow > .5 && bx >= it.box[0] && bx <= it.box[0] + it.box[2] && by >= it.box[1] && by <= it.box[1] + it.box[3]);
+  if (!hit.length) return null;
+  return hit.sort((a, b) => Math.abs(a.head[0] - bx) - Math.abs(b.head[0] - bx))[0];
+}
+requestAnimationFrame(frame);
+
+// ---------- 转动地面 ----------
+let rot = null;
+cv.addEventListener('pointerdown', e => { if (e.button) return; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; rot = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY }; cam.vyaw = 0; });
+cv.addEventListener('pointermove', e => {
+  if (!rot) return; const k = boardScale(), dx = (e.clientX - rot.x) / k, dy = (e.clientY - rot.y) / k;
+  const d = dx * .006; cam.yaw += d; cam.vyaw = d; cam.elev = Math.max(10 * Math.PI / 180, Math.min(70 * Math.PI / 180, cam.elev + dy * .004));
+  rot.x = e.clientX; rot.y = e.clientY;
+});
+const endRot = e => { if (rot && e && e.type === 'pointerup' && Math.hypot(e.clientX - rot.x0, e.clientY - rot.y0) < 5) { const [bx, by] = toBoard(e.clientX, e.clientY), it = pick(bx, by); sel = it && it !== sel ? it : null; } rot = null; cv.style.cursor = 'grab'; };
+cv.addEventListener('pointerup', endRot); cv.addEventListener('pointercancel', endRot);
+cv.addEventListener('wheel', e => { e.preventDefault(); cam.zoom = Math.max(.6, Math.min(2.2, cam.zoom * Math.exp(-e.deltaY * .0015))); }, { passive: false });
+cv.addEventListener('dblclick', () => { cam.yaw = .5; cam.elev = 32 * Math.PI / 180; cam.zoom = 1; cam.vyaw = 0; });
+</script>
+<!-- v4：版本菜单は Liflora v4 側（左下）だけ -->
+</body>
+</html>
